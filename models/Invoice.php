@@ -1,0 +1,155 @@
+<?php
+
+namespace app\models;
+
+use Psy\Util\Json;
+use Yii;
+use yii\behaviors\TimestampBehavior;
+use yii\db\ActiveRecord;
+use yii\db\Expression;
+
+/**
+ * This is the model class for table "invoice".
+ *
+ * @property int $id
+ * @property int $customer_id
+ * @property int $project_id
+ * @property string|null $po
+ * @property string|null $note
+ * @property string|null $start_date
+ * @property string|null $end_date
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ * @property string|null $created_by
+ * @property string|null $updated_by
+ *
+ * @property Customer $customer
+ * @property Project $project
+ */
+class Invoice extends \yii\db\ActiveRecord
+{
+       public function behaviors()
+       {
+       return [
+       'timestamp' => [
+       'class' => TimestampBehavior::className(),
+       'attributes' => [
+       ActiveRecord::EVENT_BEFORE_INSERT => ['created_at', 'updated_at'],
+       ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
+       ],
+       'value' => new Expression('NOW()'),
+       ],
+       ];
+       }
+
+    public  $services ;
+    public $project_name;
+    public static function tableName()
+    {
+        return 'invoice';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['customer_id', 'project_id','invoice_number'], 'required'],
+            [['customer_id', 'created_at', 'updated_at'], 'integer'],
+            [['start_date', 'end_date'], 'safe'],
+            [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
+            [['customer_id'], 'exist', 'skipOnError' => true, 'targetClass' => Customer::class, 'targetAttribute' => ['customer_id' => 'id']],
+            [['services','project_name'], 'safe'],
+
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'customer_id' => 'Customer Name',
+            'project_id' => 'Project Name',
+            'po' => 'Po',
+            'note' => 'Note',
+            'start_date' => 'Start Date',
+            'end_date' => 'End Date',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+        ];
+    }
+
+
+    public function getCustomer()
+    {
+        return $this->hasOne(Customer::class, ['id' => 'customer_id']);
+    }
+    public function getInvoiceDetails()
+    {
+      return $this->hasMany(InvoiceDetails::class, ['invoice_id' => 'id']);
+    }
+    public function getProject()
+    {
+        return $this->hasOne(Project::class, ['id' => 'project_id']);
+    }
+    //depdrop
+    public static function getlistOfProject($customer_id)
+    {
+
+        $project = Project::find()
+            ->leftJoin('invoice', 'project.id = invoice.project_id')
+            ->where(['project.customer_id' => $customer_id])
+            ->select(['project.id', 'project.name'])
+            ->asArray()
+            ->all();
+        return $project;
+    }
+     // update depdrop
+    public static function getProjects($customer_id)
+    {
+        return Project::find()->where(['customer_id' => $customer_id])->select(['project.name', 'project.id'])->indexBy('id')->column();
+    }
+
+    public static function getListOfServices($project_id)
+    {
+       $services = ProjectService::find()
+        ->innerJoin(['service' => 'service'], 'project_service.service_id = service.id')
+        ->innerJoin(['currency' => 'currency'], 'currency.id = project_service.currency_id')
+        ->where(['project_id' => $project_id])
+        ->select(['service.name', 'service.id', 'price', 'currency.name AS cur'])
+        ->asArray()
+        ->all();
+
+     return Json::encode($services);
+    }
+
+    public static function getListofInvoiceDetails($invoice_id){
+      $details = InvoiceDetails::find()->where(['invoice_id'=>$invoice_id])->asArray()->all();
+       return Json::encode($details);
+    }
+
+    public static function generateInvoiceNumber()
+    {
+
+    $lastInvoice = self::find()->orderBy(['id' => SORT_DESC])->one();
+
+    if ($lastInvoice === null) {
+       $newNumber = 1;
+    } else {
+
+    $lastNumber = substr($lastInvoice->invoice_number, 4);
+    $newNumber = $lastNumber + 1;
+
+    }
+    // if i have the new number is 5 using str_pad they add 6 zero before this number if up to 7 nothing change
+    return 'INV-' . str_pad($newNumber, 7, '0', STR_PAD_LEFT);
+    }
+
+
+}
