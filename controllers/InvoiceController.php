@@ -62,57 +62,76 @@ class InvoiceController extends Controller
             if ($model->load($this->request->post()) && $model->save()) {
 
                 // Get project name and services from POST request
-                $projectName = isset($_POST['Invoice']['project_name']) ? $_POST['Invoice']['project_name'] : null;
+                $project = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
                 $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
-                // Debugging statements removed to avoid headers already sent issue
-                /*
-echo '
-<pre>';
-            print_r($_POST);
-            echo '</pre>';
-var_dump($_POST);
-*/
+
+                 echo '<pre>';
+                   print_r($_POST['Invoice']);
+                 echo'</pre>';
+
+
 
                 // Handling project details
-                if ($projectName) {
-                    $project = $this->findProject($model->project);
-
-                    // Debugging removed
-                    /*
-echo 'test';
-var_dump($model->project);
-*/
+                if (isset($project['name'])) {
+                    $projectObject = $this->findProject($project['name']);
 
                     $invoiceDetails = new InvoiceDetails();
                     $invoiceDetails->invoice_id = $model->id;
-                    $invoiceDetails->item = $project->name;
-                    $invoiceDetails->rate = $project->quotation->getLatestVersion()->amount;
-                    $invoiceDetails->currency = $project->quotation->getLatestVersion()->currency->name;
-                    $invoiceDetails->qty = '1';
+                    $invoiceDetails->item = $project['name'];
+                    $invoiceDetails->rate = $project['rate'];
+                    $invoiceDetails->currency = $projectObject->quotation->getLatestVersion()->currency->name;
+                    $invoiceDetails->qty = $project['qty'];
+                    $invoiceDetails->tax = $project['tax'];
+
+                    $project['amount'] = str_replace(',', '', $project['amount']);
+                    $invoiceDetails->amount = $project['amount'];
+                    $invoiceDetails->discount = $project['discount'];
                     $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
                     $invoiceDetails->save();
+
+                }
+
+                foreach ($services as $serviceName => $serviceDetails){
+
+                echo $serviceName;
+                if(isset($serviceDetails['name'])){
+                       $service = $this->findService($serviceDetails['name']);
+                       $invoiceDetails = new InvoiceDetails();
+                        $invoiceDetails->invoice_id = $model->id;
+                        $invoiceDetails->item = $serviceDetails['name'];
+                        $invoiceDetails->rate = $serviceDetails['rate'];
+                        $invoiceDetails->currency = $service->currency_name;
+                        $invoiceDetails->qty = $serviceDetails['qty'];
+                        $invoiceDetails->tax = $serviceDetails['tax'];
+
+                        $serviceDetails['amount'] = str_replace(',', '', $project['amount']);
+                        $invoiceDetails->amount = $serviceDetails['amount'];
+                        $invoiceDetails->discount = $serviceDetails['discount'];
+                        $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
+                        $invoiceDetails->save();
+                }
                 }
 
                 // Handling service details
-                if ($services) {
-                    foreach ($model->services as $service) {
-                        $service = $this->findService($service);
+                // if ($services) {
+                //     foreach ($model->services as $service) {
+                //         $service = $this->findService($service);
 
-                        if ($service) {
+                //         if ($service) {
 
-                            $invoiceDetails = new InvoiceDetails();
-                            $invoiceDetails->invoice_id = $model->id;
-                            $invoiceDetails->item = $service->name;
-                            $invoiceDetails->rate = $service->price;
+                //             $invoiceDetails = new InvoiceDetails();
+                //             $invoiceDetails->invoice_id = $model->id;
+                //             $invoiceDetails->item = $service->name;
+                //             $invoiceDetails->rate = $service->price;
 
-                            $invoiceDetails->currency = $service->currency_name;
-                            $invoiceDetails->qty = '1';
-                            $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
-                            $invoiceDetails->save();
-                        }
-                    }
-                }
+                //             $invoiceDetails->currency = $service->currency_name;
+                //             $invoiceDetails->qty = '1';
+                //             $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
+                //             $invoiceDetails->save();
+                //         }
+                //     }
+                // }
 
                 return $this->redirect(['view', 'id' => $model->id]);
             }
@@ -141,8 +160,15 @@ var_dump($model->project);
 
 
                 // check if project and services are availble in post request
-                $projectName = isset($_POST['Invoice']['project_name']) ? $_POST['Invoice']['project_name'] : null;
+                $projectName = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
                 $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
+
+                  echo '
+                  <pre>';
+                   print_r($_POST['Invoice']);
+                 echo'</pre>';
+                 var_dump($_POST['Invoice']);
+
 
                 // Combine project name and services into a single array
                 $newItems = [];
@@ -151,7 +177,8 @@ var_dump($model->project);
                 }
                 // add array of services in array of newItems
                 $newItems = array_merge($newItems, $services);
-
+                  var_dump($projectName);
+                  die();
                 // Remove unchecked items (those in the database but not in the form submission)
                 foreach ($items as $item) {
                     if (!in_array($item->item, $newItems)) {

@@ -29,10 +29,16 @@ use yii\widgets\ActiveForm;
                 <?= $form->field($model, 'invoice_date')->widget(DateTimePicker::classname(), [
                     'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
                     'pluginOptions' => [
+
                         'autoclose' => true,
                         'format' => 'yyyy-MM-dd',
+
+                    ],
+                    'options' => [
+                    'disabled' => $model->invoice_date ? 'disabled': null,
                     ],
                     'convertFormat' => true,
+
                 ]); ?>
             </div>
             <div>
@@ -99,11 +105,42 @@ use yii\widgets\ActiveForm;
 
 
 
+ <div id="services-container">
+
+ </div>
 
 
+  <div class='row'>
+      <div class="col-md-5">
+         <?= $form->field($model, 'note')->textarea() ?>
+      </div>
+      <div class="col-md-7">
+          <div class="bg-white rounded p-4 mt-4">
+              <div>
+                <p>
+                    Sub Total
+                </p>
+              </div>
+              <div>
+                <p>
+                    Discount
+                </p>
+                 </div>
+              <div>
+                <p>
+                     TAX
+                </p>
+              </div>
+              <div class="border-top">
+                <div class="mt-2">
+                    Total
+                </div>
+              </div>
+          </div>
+      </div>
 
+   </div>
 
-    <?= $form->field($model, 'note')->textarea() ?>
 
     <?php if ($isUpdate) : ?>
         <?= $form->field($model, 'status')->dropDownList(
@@ -112,9 +149,7 @@ use yii\widgets\ActiveForm;
             }),
         ) ?>
     <?php endif ?>
-    <div id="services-container">
 
-    </div>
 
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>

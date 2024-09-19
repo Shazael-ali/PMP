@@ -49,10 +49,7 @@ $(document).ready(function () {
 	}
 
     function loadSelectedService (invoiceId, projectId) {
-              if (!invoiceId || !projectId) {
-        console.error("Invoice ID or Project ID is missing!");
-        return;
-    }
+
 
 	        $.ajax({
 	            url: '/invoice/get-invoice-details',
@@ -63,48 +60,93 @@ $(document).ready(function () {
 	            },
 	        })
 	    }
+
+
 })
 
-// $(document).ready(function () {
-//     const projectId = $("#sub_project").val()
 
-//     if (projectId) {
-//         loadServices(projectId)
-//         //loadSelectedService(projectId)
-//     }
+const calculateAmount = (element) => {
+        console.log('auto')
+			const row = element.closest("tr")
+			const qtyInput = row.querySelector(".qty")
+			const rateElement = row.querySelector(".rate").value
+			const discountInput = row.querySelector(".discount")
+			const taxInput = row.querySelector(".tax")
+            const amountInput = row.querySelector(".amount")
+             function calculateTax(originalAmount, taxRate) {
+					const taxAmount = originalAmount * (taxRate / 100)
+					return taxAmount
+				}
 
-//     // Handle project selection on change (works for both create and update)
-//     $("#sub_project").on("select2:select", function () {
-//         const selectedProjectId = $(this).val()
-//         if (selectedProjectId) {
-//             // loadServices(selectedProjectId)
-//              loadSelectedService(projectId)
-//         } else {
-//             $("#services-container").html("") // Clear services if no project selected
-//         }
-//     })
+			let qty = 0
+			let rate = 0
+			let discount = 0
+            let tax = 0
+            let amount
 
-//     // Function to load services via AJAX
-//     function loadServices (projectId) {
-//         $.ajax({
-//             url: "/invoice/get-services",
-//             type: "GET",
-//             data: { project_id: projectId },
-//             success: function (response) {
-//                 $("#services-container").html(response) // Populate services container
-//             },
-//             error: function (xhr, status, error) {
-//                 console.error("Error loading services: ", status, error) // Log errors
-//             },
-//         })
-//     }
-//     function loadSelectedService (projectId) {
-//         $.ajax({
-//             url: '/invoice/get-invoiceDetails',
-//             type: 'GET',
-//             data: { project_id: projectId },
-//             success: function (response) {
-//                 $("#services-container").html(response)
-//             },
-//         })
-//     }
+    if (qtyInput) {
+        qty = +qtyInput.value;
+         amount = rateElement * qty;
+        console.log(`Amount: ${amount}`)
+        if (amount) {
+            amountInput.value = amount.toLocaleString()
+
+            console.log(amountInput);
+
+				}
+    }
+    if (discountInput) {
+        console.log(amount);
+        console.log(discountInput.value);
+        // const discountAmount = (originalAmount * discountPercentage) / 100
+
+		// 		// Calculate the final amount after discount
+		// 		const finalAmount = originalAmount - discountAmount
+        discount = (discountInput.value * amount) / 100
+        console.log(`discount: ${discount}`)
+        amount = amount - discount
+        amountInput.value = amount.toLocaleString()
+        console.log(`amount: ${amount}`)
+
+    }
+
+    if (taxInput.value != 0) {
+          console.log(`tax: ${taxInput.value}`)
+        console.log(taxInput.value)
+
+        amount = amount + calculateTax(amount, taxInput.value);
+        amountInput.value = amount.toLocaleString()
+         console.log(amount.toLocaleString())
+        console.log(amountInput.value);
+
+		}
+
+    // // console.log(rateElement);
+	// // 		if (rateElement) {
+    // //             rate = +rateElement.textContent
+    // //             console.log(`rate: ${rate}`)
+    // // 		}
+    // console.log(`rate: ${rateElement}`)
+    // console.log(discountInput);
+	// 		if (discountInput) {
+	// 			discount = +discountInput.value
+    //         }
+    // console.log(`discount: ${discount}`);
+	// 		if (taxInput) {
+	// 			tax = +taxInput.value
+	// 		}
+    //         // console.log(`qty: ${qty}`)
+    //         // console.log(`rate: ${rate}`)
+    //         // console.log(`discount: ${discount}`)
+    //         // console.log(`tax: ${tax}`)
+    // // Calculate the amount
+    //        //  console.log(`Amount: ${amountInput}`)
+	// 		const amount =
+	// 			qty * rate - qty * rate * (discount / 100) + qty * rate * (tax / 100)
+    //           //  console.log(`Amount: ${amount}`);
+	// 		// Update the amount field
+
+	// 		if (amountInput) {
+	// 			amountInput.value = amount.toFixed(2)
+	// 		}
+		}

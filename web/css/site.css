@@ -204,3 +204,12 @@ form div.required label.control-label:after {
 .action-button .btn {
 	padding: 7px;
 }
+
+.hidden_inputs {
+	background-color: transparent;
+	border: 0;
+	font-size: 1em;
+	box-shadow: none;
+	outline: none;
+	cursor: context-menu;
+}

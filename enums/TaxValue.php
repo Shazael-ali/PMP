@@ -1,8 +1,9 @@
 <?php
 namespace app\enums;
 
-enum ServiceStatus: int{
-    case TAX = 11;
+enum TaxValue:string{
+    case ZERO = '0';
+    case ELEVEN = '11';
 }
 
 ?>

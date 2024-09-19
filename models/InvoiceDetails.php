@@ -51,6 +51,7 @@ class InvoiceDetails extends \yii\db\ActiveRecord
             // [['invoice_id', 'item', 'qty'], 'required'],
             [['invoice_id', 'qty', 'created_at', 'updated_at'], 'integer'],
             [['rate'], 'number'],
+            [['qty'], 'default', 'value'=> 1],
             [['item', 'created_by', 'updated_by'], 'string', 'max' => 255],
             [['invoice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Invoice::class, 'targetAttribute' => ['invoice_id' => 'id']],
         ];
