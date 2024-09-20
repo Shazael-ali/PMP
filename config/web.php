@@ -5,6 +5,8 @@ use app\components\UploadManager;
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
+$env = require(dirname(__DIR__).DIRECTORY_SEPARATOR.'.env.php');
+
 $config = [
     'id' => 'basic',
     'name' => 'Notify',
@@ -33,7 +35,7 @@ $config = [
             'class' => \yii\symfonymailer\Mailer::class,
             'viewPath' => '@app/mail',
             // send all mails to a file by default.
-            'useFileTransport' => true,
+            'useFileTransport' => $env['email.save.file'],
         ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
