@@ -37,7 +37,8 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                         <td>
                             <!-- Checkbox for the project -->
                             <input
-                                class="form-check-input"
+                                class="form-check-input checkbox"
+                                oninput="calculateAmount(this)"
                                 type="checkbox"
                                 name="Invoice[project][name]"
                                 value="<?= $project->name ?>"
@@ -60,20 +61,34 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                         </td>
                         <td>
                             <?= number_format($project->quotation->getLatestVersion()->amount) ?>
+                            <span class="discount-value ms-2 fw-bolder fs-6 text-danger"></span>
                             <input
                                 type="hidden"
                                 class="rate"
-                                  name="Invoice[project][rate]"
+                                name="Invoice[project][rate]"
                                 value="<?= $project->quotation->getLatestVersion()->amount ?>" />
                         </td>
-                        <td style="width: 120px">
-                            <input
-                                type="number"
-                                class="form-control discount"
-                                name="Invoice[project][discount]"
-                                min="0"
-                                value="<?= isset($invoiceDetails['discount']) ? $invoiceDetails['discount'] : 0 ?>"
-                                oninput="calculateAmount(this)" />
+                        <td  style="width:180px">
+                            <div class="row">
+                               <div class="d-flex" >
+
+                                     <input
+                                         type="number"
+                                         class="form-control discount"
+                                         name="Invoice[project][discount]"
+
+                                         value="<?= isset($invoiceDetails['discount']) ? $invoiceDetails['discount'] : '' ?>"
+                                         oninput="calculateAmount(this)"
+                                     />
+
+                                     <select class="form-select w-50 ms-1 unit"  oninput="calculateAmount(this)">
+                                         <option value="%">%</option>
+                                         <option value="$">$</option>
+                                     </select>
+                                 </div>
+                            </div>
+
+
                         </td>
                         <td>
                             <select
@@ -83,7 +98,9 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                                 <?php foreach (TaxValue::cases() as $tax): ?>
                                     <option value="<?= $tax->value ?>"><?= $tax->value ?></option>
                                 <?php endforeach; ?>
+
                             </select>
+
                         </td>
                         <td>
                             <?= htmlspecialchars($project->quotation->getLatestVersion()->currency->name) ?>
@@ -92,7 +109,7 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                             <input
                                 readonly
 
-                                class=" amount hidden_inputs"
+                                class=" amount hidden_inputs  text-warning fw-bold fst-italic"
                                 name="Invoice[project][amount]"
                                 value="<?=
                                 number_format($project->quotation->getLatestVersion()->amount)
@@ -109,19 +126,21 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                             <td>
                                 <!-- Checkbox for each service -->
                                 <input
-                                    class="form-check-input"
+                                    class="form-check-input checkbox"
                                     type="checkbox"
                                     name="Invoice[services][<?= $service['name'] ?>][name]"
                                     value="<?= $service['name'] ?>"
+                                     oninput="calculateAmount(this)"
                                     id="service-<?= $service['id'] ?>"
-                                    <?php if (in_array($service['name'], $selectedItems)) echo 'checked'; ?>>
+                                    <?php if (in_array($service['name'], $selectedItems)) echo 'checked'; ?>
+                                    >
                             </td>
                             <td>
                                 <label class="form-check-label" for="service-<?= htmlspecialchars($service['name']) ?>">
                                     <?= htmlspecialchars($service['name']) ?>
                                 </label>
                             </td>
-                            <td style="width: 120px">
+                            <td >
                                 <input
 
                                     type="number"
@@ -135,7 +154,8 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                                 />
                             </td>
                             <td>
-                                   <?= number_format($service['price']) ?>
+                                   <?= number_format($service['price'])  ?>
+                                   <span class="discount-value ms-2 fw-bolder fs-6 text-danger"></span>
                                  <input
                                      type="hidden"
                                      class="rate"
@@ -143,17 +163,27 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
                                      value="<?=  $service['price'] ?>"
                                  />
 
+
                             </td>
-                            <td style="width: 120px">
+                            <td>
+                             <div class="row">
+                                 <div class="d-flex">
 
                                   <input
                                       type="number"
                                       class="form-control discount"
-                                      name="Invoice[services][<?= $service['name'] ?>][discount]
-                                      min="0"
-                                      value="<?= isset($invoiceDetails['discount']) ? $invoiceDetails['discount'] : 0 ?>"
+                                      name="Invoice[services][<?= $service['name'] ?>][discount]"
+
+                                      value="<?= isset($invoiceDetails['discount']) ? $invoiceDetails['discount'] : '' ?>"
                                       oninput="calculateAmount(this)"
                                   />
+
+                                    <select class="form-select w-50 ms-1 unit">
+                                         <option value="%">%</option>
+                                         <option value="$">$</option>
+                                     </select>
+                                </div>
+                                </div>
                             </td>
                             <td>
 
@@ -176,7 +206,7 @@ $qty = array_column($invoiceDetails, 'qty'); // Get all item names from invoiceD
 
                                  <input
                                      readonly
-                                     class=" amount hidden_inputs"
+                                     class=" amount hidden_inputs text-warning fw-bold fst-italic"
                                      name="Invoice[services][<?= $service['name'] ?>][amount]"
                                      value="<?=number_format($service['price'])?>"
                                  />

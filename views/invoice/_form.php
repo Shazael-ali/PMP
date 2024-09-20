@@ -111,35 +111,39 @@ use yii\widgets\ActiveForm;
 
 
   <div class='row'>
-      <div class="col-md-5">
-         <?= $form->field($model, 'note')->textarea() ?>
-      </div>
-      <div class="col-md-7">
-          <div class="bg-white rounded p-4 mt-4">
-              <div>
+    <div class="col-md-5">
+        <?= $form->field($model, 'note')->textarea() ?>
+    </div>
+    <div class="col-md-7">
+        <div class="bg-white rounded p-4 mt-4">
+            <div>
                 <p>
-                    Sub Total
+                    Sub Total: <span class="sub-total"></span>
                 </p>
-              </div>
-              <div>
-                <p>
-                    Discount
-                </p>
-                 </div>
-              <div>
-                <p>
-                     TAX
-                </p>
-              </div>
-              <div class="border-top">
-                <div class="mt-2">
-                    Total
-                </div>
-              </div>
-          </div>
-      </div>
+            </div>
 
-   </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        Discount :
+                     </div>
+                       <div class="col-md-6">
+                        <?= $form->field($model, 'discount')->textInput(['type' => 'number','min'=> '1'])->label(false) ?>
+                     </div>
+               </div>
+
+            <div>
+                <p>
+                    TAX: <span class="tax">0.00</span>
+                </p>
+            </div>
+            <div class="border-top">
+                <div class="mt-2">
+                    Total: <span class="total">0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
     <?php if ($isUpdate) : ?>
