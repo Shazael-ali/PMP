@@ -1,6 +1,9 @@
 <?php
 
 use app\components\UploadManager;
+use yii\web\Request;
+
+$baseUrl = str_replace('/web', '', (new Request())->getBaseUrl());
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
@@ -18,6 +21,7 @@ $config = [
     ],
     'components' => [
         'request' => [
+            'baseUrl' => $baseUrl,
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'Cnepd6rBKWGFhAlfiV89kj5ltgbBoWB2',
         ],
@@ -49,6 +53,7 @@ $config = [
         'db' => $db,
 
         'urlManager' => [
+            'baseUrl' => $baseUrl,
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
