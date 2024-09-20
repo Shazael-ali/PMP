@@ -18,7 +18,7 @@ class m240918_063440_create_invoice_table extends Migration
       'note' => $this->text(),
       'terms'=> $this->string(),
       'discount' => $this->integer(),
-      'total_amount' => $this->decimal(20),
+      'total_amount' => $this->decimal(20,0),
       'invoice_date' => $this->date(),
       'due_date' => $this->date(),
       'status' => $this->string(),
