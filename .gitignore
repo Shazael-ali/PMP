@@ -1,3 +1,12 @@
+/.htaccess
+/yii
+/web/index.php
+/web/index-test.php
+/web/robots.txt
+/web/.htaccess
+
+*.log
+
 # phpstorm project files
 .idea
 
