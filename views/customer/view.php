@@ -78,7 +78,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'updated_at',
                         'value' => function ($model) {
                             $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-                            return $datetime?$datetime->format('Y-m-d H:i:s'):null;
+                            return $datetime?$datetime->format('Y-m-d H:i:s'):'';
                         }
                     ],
                     'created_by',

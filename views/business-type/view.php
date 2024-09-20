@@ -42,7 +42,7 @@ $this->params['breadcrumbs'][] = $this->title;
              [
              'attribute' => 'update_at',
              'value' => function ($model) {
-             $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+             $datetime = DateTime::createFromFormat('YmdHis', $model->update_at);
              return $datetime->format('Y-m-d H:i:s');
              },
              ],
