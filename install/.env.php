@@ -8,7 +8,7 @@ return [
   'email.admin' =>'',
   'email.sender' =>'',
   'email.sender.name' =>'',
-  'email.access' => true
+  'email.save.file' => true
 
 
 ];
