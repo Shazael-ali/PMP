@@ -72,6 +72,7 @@ class InvoiceController extends Controller
 
 
 
+
                 // Handling project details
                 if (isset($project['name'])) {
                     $projectObject = $this->findProject($project['name']);
@@ -80,7 +81,7 @@ class InvoiceController extends Controller
                     $invoiceDetails->invoice_id = $model->id;
                     $invoiceDetails->item = $project['name'];
                     $invoiceDetails->rate = $project['rate'];
-                    $invoiceDetails->currency = $projectObject->quotation->getLatestVersion()->currency->name;
+                    $invoiceDetails->currency = $project['currency'];
                     $invoiceDetails->qty = $project['qty'];
                     $invoiceDetails->tax = $project['tax'];
 
@@ -88,6 +89,9 @@ class InvoiceController extends Controller
                     $invoiceDetails->amount = $project['amount'];
                     $invoiceDetails->discount = $project['discount'];
                     $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
+                    $invoiceDetails->target = $project ['target'];
+                     $invoiceDetails->discount_rate = $project ['discount_rate'];
+
                     $invoiceDetails->save();
 
                 }
@@ -101,37 +105,22 @@ class InvoiceController extends Controller
                         $invoiceDetails->invoice_id = $model->id;
                         $invoiceDetails->item = $serviceDetails['name'];
                         $invoiceDetails->rate = $serviceDetails['rate'];
-                        $invoiceDetails->currency = $service->currency_name;
+                        $invoiceDetails->currency = $serviceDetails['currency'];
                         $invoiceDetails->qty = $serviceDetails['qty'];
+
                         $invoiceDetails->tax = $serviceDetails['tax'];
 
-                        $serviceDetails['amount'] = str_replace(',', '', $project['amount']);
+
+                        $serviceDetails['amount'] = str_replace(',', '', $serviceDetails['amount']);
                         $invoiceDetails->amount = $serviceDetails['amount'];
+
                         $invoiceDetails->discount = $serviceDetails['discount'];
+                         $invoiceDetails->target = $serviceDetails['target'];
+                        $invoiceDetails->discount_rate = $serviceDetails ['discount_rate'];
                         $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
                         $invoiceDetails->save();
                 }
                 }
-
-                // Handling service details
-                // if ($services) {
-                //     foreach ($model->services as $service) {
-                //         $service = $this->findService($service);
-
-                //         if ($service) {
-
-                //             $invoiceDetails = new InvoiceDetails();
-                //             $invoiceDetails->invoice_id = $model->id;
-                //             $invoiceDetails->item = $service->name;
-                //             $invoiceDetails->rate = $service->price;
-
-                //             $invoiceDetails->currency = $service->currency_name;
-                //             $invoiceDetails->qty = '1';
-                //             $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
-                //             $invoiceDetails->save();
-                //         }
-                //     }
-                // }
 
                 return $this->redirect(['view', 'id' => $model->id]);
             }
@@ -149,6 +138,7 @@ class InvoiceController extends Controller
 
     public function actionUpdate($id)
     {
+
         $model = $this->findModel($id);
         $model->updated_by =Yii::$app->user->identity->firstname;
         if ($this->request->isPost) {
@@ -163,11 +153,12 @@ class InvoiceController extends Controller
                 $projectName = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
                 $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
-                  echo '
-                  <pre>';
-                   print_r($_POST['Invoice']);
-                 echo'</pre>';
-                 var_dump($_POST['Invoice']);
+                //   echo '
+                //   <pre>';
+                //    print_r($_POST['Invoice']);
+                //  echo'</pre>';
+                //  var_dump($_POST['Invoice']);
+
 
 
                 // Combine project name and services into a single array
@@ -177,8 +168,8 @@ class InvoiceController extends Controller
                 }
                 // add array of services in array of newItems
                 $newItems = array_merge($newItems, $services);
-                  var_dump($projectName);
-                  die();
+                  print_r($newItems);
+
                 // Remove unchecked items (those in the database but not in the form submission)
                 foreach ($items as $item) {
                     if (!in_array($item->item, $newItems)) {
@@ -191,29 +182,34 @@ class InvoiceController extends Controller
 
                 // Add newly checked items (those in the form submission but not in the database)
                 foreach ($newItems as $newItem) {
-                    if (!in_array($newItem, $existingItems)) {
-
+                    if (!in_array($newItem, $existingItems) ) {
+                       if(isset($newItem['name'])){
                         $invoiceDetail = new InvoiceDetails();
                         $invoiceDetail->invoice_id = $model->id;
-                        $invoiceDetail->item = $newItem;
+                        $invoiceDetail->item = $newItem['name'];
+
+
+
+                        $invoiceDetail->rate = $newItem['rate'];
+                        $invoiceDetail->currency = $newItem['currency'];
+                        $invoiceDetail->qty = $newItem['qty'];
+
+                        $invoiceDetail->tax = $newItem['tax'];
+
+
+                        $serviceDetail['amount'] = str_replace(',', '', $newItem['amount']);
+                        $invoiceDetail->amount =  $serviceDetail['amount'];
+
+                        $invoiceDetail->discount = $newItem['discount'];
+                         $invoiceDetail->target =  $newItem['target'];
+                        $invoiceDetail->discount_rate = $newItem['discount_rate'];
+
+
                         $invoiceDetail->created_by =Yii::$app->user->identity->firstname;
                         $invoiceDetail->updated_by =Yii::$app->user->identity->firstname;
-                        // Retrieve pricing information for both project and services to get the model object for each them
-                        if ($newItem === $projectName) {
-                            $project = Project::findOne(['name' => $newItem]);
-                            $invoiceDetail->rate = $project ? $project->quotation->getLatestVersion()->amount : null;
-                            $invoiceDetail->currency = $project->quotation->getLatestVersion()->currency->name;
 
-
-                        } else {
-
-                            $service = $this->findService($newItem);
-                            $invoiceDetail->rate = $service ? $service->price : null;
-                            $invoiceDetail->currency = $service->currency_name;
-
-                        }
-                        $invoiceDetail->qty = 1;
                         $invoiceDetail->save();
+                    }
                     }
                 }
 
@@ -304,6 +300,8 @@ class InvoiceController extends Controller
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
         $invoiceDetails = Invoice::getListofInvoiceDetails($invoice_id);
+
+
         return $this->renderPartial('_services', [
             'services' => $services,
             'project' => $project,

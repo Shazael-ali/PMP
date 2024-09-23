@@ -118,7 +118,10 @@ use yii\widgets\ActiveForm;
         <div class="bg-white rounded p-4 mt-4">
             <div>
                 <p>
-                    Sub Total: <span class="sub-total"></span>
+                    Sub Total: <span
+                        class="sub-total"
+                        id="sub-total"
+                    ></span>
                 </p>
             </div>
 
@@ -133,12 +136,15 @@ use yii\widgets\ActiveForm;
 
             <div>
                 <p>
-                    TAX: <span class="tax">0.00</span>
+                    TAX: <span
+                        class="tax"
+                        id="ta_tax"
+                    >0.00</span>
                 </p>
             </div>
             <div class="border-top">
                 <div class="mt-2">
-                    Total: <span class="total">0.00</span>
+                    Total: <span class="total" id="total">0.00</span>
                 </div>
             </div>
         </div>

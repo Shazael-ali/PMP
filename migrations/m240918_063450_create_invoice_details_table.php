@@ -17,6 +17,8 @@ class m240918_063450_create_invoice_details_table extends Migration
         'discount' => $this->integer(),
         'rate'=> $this->decimal(20,0),
         'amount' => $this->decimal(20,0),
+        'target' => $this->string(),
+        'discount_rate' => $this->string(),
         'tax'=> $this->integer(),
         'currency' => $this->string(),
         'created_at' => $this->bigInteger(),
