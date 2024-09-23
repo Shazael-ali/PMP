@@ -5,9 +5,9 @@ use yii\db\Migration;
 /**
  * Handles the creation of table `{{%invoice_details}}`.
  */
-class m240918_063450_create_invoice_details_table extends Migration
+class m240923_134111_create_invoice_details_table extends Migration
 {
-        public function safeUp()
+    public function safeUp()
         {
         $this->createTable('{{%invoice_details}}', [
         'id' => $this->primaryKey(),
