@@ -44,6 +44,7 @@
                   <input
                      class="form-check-input checkbox"
                      oninput="calculateAmount(this)"
+                     onchange="updateTotalAmount()"
                      type="checkbox"
                      name="Invoice[project][name]"
                      value="<?= $project->name ?>"
@@ -213,15 +214,18 @@
                      name="Invoice[services][<?= $service['name'] ?>][tax]"
                      oninput="calculateAmount(this)">
                      <?php
-                        $selectedTax = $invoiceDetails['$service:' . $service['id']]['tax'] ?? 0;
+                        $selectedTax = $invoiceDetails['service:' . $service['id']]['tax'] ?? 0;
                         foreach (TaxValue::cases() as $tax): ?>
                      <option
                         value="<?= $tax->value ?>"
-                        <?= ($selectedTax == $tax->value) ? 'selected' : $tax->value ?>>
+                        <?= ($selectedTax == $tax->value) ? 'selected' : "" ?>
+                        >
                         <?= $tax->value ?>
                      </option>
                      <?php endforeach; ?>
                   </select>
+
+
                </td>
                <td>
                   <?= htmlspecialchars($service['cur']) ?>

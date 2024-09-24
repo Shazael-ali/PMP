@@ -54,72 +54,73 @@ class InvoiceController extends Controller
     public function actionCreate()
     {
         $model = new Invoice();
-        $model->created_by =Yii::$app->user->identity->firstname;
+        $model->created_by = Yii::$app->user->identity->firstname;
         $model->invoice_number = $model->generateInvoiceNumber();
         $model->invoice_date = date("Y-m-d");
-        $model->terms='Due on receipt';
+        $model->terms = 'Due on receipt';
+
+
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-
+            if ($model->load($this->request->post())) {
+                $model->total_amount = str_replace(',', '', $model->total_amount);
+                $model->sub_total = str_replace(',', '', $model->sub_total);
+                $model->tax = str_replace(',', '', $model->tax);
                 // Get project name and services from POST request
-                $project = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
-                $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
+                if ($model->save()) {
+                    $project = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
+                    $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
 
-                 echo '<pre>';
-                   print_r($_POST['Invoice']);
-                 echo'</pre>';
+                    echo '<pre>';
+                    print_r($_POST['Invoice']);
+                    echo '</pre>';
 
 
 
+                    // Handling project details
+                    if (isset($project['name'])) {
+                        $projectObject = $this->findProject($project['name']);
 
-                // Handling project details
-                if (isset($project['name'])) {
-                    $projectObject = $this->findProject($project['name']);
-
-                    $invoiceDetails = new InvoiceDetails();
-                    $invoiceDetails->invoice_id = $model->id;
-                    $invoiceDetails->item = $project['name'];
-                    $invoiceDetails->rate = $project['rate'];
-                    $invoiceDetails->currency = $project['currency'];
-                    $invoiceDetails->qty = $project['qty'];
-                    $invoiceDetails->tax = $project['tax'];
-
-                    $project['amount'] = str_replace(',', '', $project['amount']);
-                    $invoiceDetails->amount = $project['amount'];
-                    $invoiceDetails->discount = $project['discount'];
-                    $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
-                    $invoiceDetails->target = $project ['target'];
-                     $invoiceDetails->discount_rate = $project ['discount_rate'];
-
-                    $invoiceDetails->save();
-
-                }
-
-                foreach ($services as $serviceName => $serviceDetails){
-
-                echo $serviceName;
-                if(isset($serviceDetails['name'])){
-                       $service = $this->findService($serviceDetails['name']);
-                       $invoiceDetails = new InvoiceDetails();
+                        $invoiceDetails = new InvoiceDetails();
                         $invoiceDetails->invoice_id = $model->id;
-                        $invoiceDetails->item = $serviceDetails['name'];
-                        $invoiceDetails->rate = $serviceDetails['rate'];
-                        $invoiceDetails->currency = $serviceDetails['currency'];
-                        $invoiceDetails->qty = $serviceDetails['qty'];
+                        $invoiceDetails->item = $project['name'];
+                        $invoiceDetails->rate = $project['rate'];
+                        $invoiceDetails->currency = $project['currency'];
+                        $invoiceDetails->qty = $project['qty'];
+                        $invoiceDetails->tax = $project['tax'];
 
-                        $invoiceDetails->tax = $serviceDetails['tax'];
-
-
-                        $serviceDetails['amount'] = str_replace(',', '', $serviceDetails['amount']);
-                        $invoiceDetails->amount = $serviceDetails['amount'];
-
-                        $invoiceDetails->discount = $serviceDetails['discount'];
-                         $invoiceDetails->target = $serviceDetails['target'];
-                        $invoiceDetails->discount_rate = $serviceDetails ['discount_rate'];
-                        $invoiceDetails->created_by =Yii::$app->user->identity->firstname;
+                        $project['amount'] = str_replace(',', '', $project['amount']);
+                        $invoiceDetails->amount = $project['amount'];
+                        $invoiceDetails->discount = $project['discount'];
+                        $invoiceDetails->created_by = Yii::$app->user->identity->firstname;
+                        $invoiceDetails->target = $project['target'];
+                        $invoiceDetails->discount_rate = $project['discount_rate'];
                         $invoiceDetails->save();
-                }
+                    }
+
+                    foreach ($services as $serviceName => $serviceDetails) {
+
+                        echo $serviceName;
+                        if (isset($serviceDetails['name'])) {
+                            $service = $this->findService($serviceDetails['name']);
+                            $invoiceDetails = new InvoiceDetails();
+                            $invoiceDetails->invoice_id = $model->id;
+                            $invoiceDetails->item = $serviceDetails['name'];
+                            $invoiceDetails->rate = $serviceDetails['rate'];
+                            $invoiceDetails->currency = $serviceDetails['currency'];
+                            $invoiceDetails->qty = $serviceDetails['qty'];
+                            $invoiceDetails->tax = $serviceDetails['tax'];
+
+                            $serviceDetails['amount'] = str_replace(',', '', $serviceDetails['amount']);
+                            $invoiceDetails->amount = $serviceDetails['amount'];
+
+                            $invoiceDetails->discount = $serviceDetails['discount'];
+                            $invoiceDetails->target = $serviceDetails['target'];
+                            $invoiceDetails->discount_rate = $serviceDetails['discount_rate'];
+                            $invoiceDetails->created_by = Yii::$app->user->identity->firstname;
+                            $invoiceDetails->save();
+                        }
+                    }
                 }
 
                 return $this->redirect(['view', 'id' => $model->id]);
@@ -140,78 +141,66 @@ class InvoiceController extends Controller
     {
 
         $model = $this->findModel($id);
-        $model->updated_by =Yii::$app->user->identity->firstname;
+        $model->updated_by = Yii::$app->user->identity->firstname;
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
 
+            if ($model->load($this->request->post())) {
+                $model->total_amount = str_replace(',', '', $model->total_amount);
+                $model->sub_total = str_replace(',', '', $model->sub_total);
+                $model->tax = str_replace(',', '', $model->tax);
+                if($model->save()){
+                        $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
+                        $existingItems = array_column($items, 'target'); // Get current items form database
 
-                $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
-                $existingItems = array_column($items, 'item'); // Get current items form database
+                        // check if project and services are availble in post request
+                        $projectName = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
+                        $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
+                        $newItems = [];
+                        if ($projectName) {
+                        $newItems[] = $projectName;
+                        }
+                        // add array of services in array of newItems
+                        $newItems = array_merge($newItems, $services);
+                        print_r($newItems);
 
-                // check if project and services are availble in post request
-                $projectName = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
-                $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
-
-                //   echo '
-                //   <pre>';
-                //    print_r($_POST['Invoice']);
-                //  echo'</pre>';
-                //  var_dump($_POST['Invoice']);
-
-
-
-                // Combine project name and services into a single array
-                $newItems = [];
-                if ($projectName) {
-                    $newItems[] = $projectName;
-                }
-                // add array of services in array of newItems
-                $newItems = array_merge($newItems, $services);
-                  print_r($newItems);
-
-                // Remove unchecked items (those in the database but not in the form submission)
-                foreach ($items as $item) {
-                    if (!in_array($item->item, $newItems)) {
+                        // Remove unchecked items (those in the database but not in the form submission)
+                        foreach ($items as $item) {
+                        if (!in_array($item->target, $newItems)) {
                         \Yii::$app->db->createCommand()->delete('invoice_details', [
-                            'invoice_id' => $model->id,
-                            'item' => $item->item
+                        'invoice_id' => $model->id,
+                        'item' => $item->item
                         ])->execute();
-                    }
-                }
+                        }
+                        }
 
-                // Add newly checked items (those in the form submission but not in the database)
-                foreach ($newItems as $newItem) {
-                    if (!in_array($newItem, $existingItems) ) {
-                       if(isset($newItem['name'])){
+                        // Add newly checked items (those in the form submission but not in the database)
+                        foreach ($newItems as $newItem) {
+                        if (!in_array($newItem, $existingItems)) {
+                        if (isset($newItem['name'])) {
                         $invoiceDetail = new InvoiceDetails();
                         $invoiceDetail->invoice_id = $model->id;
                         $invoiceDetail->item = $newItem['name'];
-
-
-
                         $invoiceDetail->rate = $newItem['rate'];
                         $invoiceDetail->currency = $newItem['currency'];
                         $invoiceDetail->qty = $newItem['qty'];
 
                         $invoiceDetail->tax = $newItem['tax'];
-
-
                         $serviceDetail['amount'] = str_replace(',', '', $newItem['amount']);
-                        $invoiceDetail->amount =  $serviceDetail['amount'];
-
+                        $invoiceDetail->amount = $serviceDetail['amount'];
                         $invoiceDetail->discount = $newItem['discount'];
-                         $invoiceDetail->target =  $newItem['target'];
+                        $invoiceDetail->target = $newItem['target'];
                         $invoiceDetail->discount_rate = $newItem['discount_rate'];
-
-
-                        $invoiceDetail->created_by =Yii::$app->user->identity->firstname;
-                        $invoiceDetail->updated_by =Yii::$app->user->identity->firstname;
+                        $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
+                        $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
 
                         $invoiceDetail->save();
-                    }
-                    }
+                        }
+                        }
+                        }
                 }
+
+
 
                 return $this->redirect(['view', 'id' => $model->id]);
             }
@@ -250,13 +239,13 @@ class InvoiceController extends Controller
                 'project_service.price',
                 'currency.name as currency_name'
             ])->asArray()->one();
-            \var_dump($service);
-            $resultObject = (object) $service;
-             \var_dump($resultObject);
+        \var_dump($service);
+        $resultObject = (object) $service;
+        \var_dump($resultObject);
 
 
 
-              return $resultObject;
+        return $resultObject;
     }
     private function findProject($name)
     {

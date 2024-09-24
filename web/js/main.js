@@ -179,86 +179,233 @@ $(document).ready(function () {
 
 // };
 
-    let checkedAmounts = []
+    // let checkedAmounts = []
+    // let subTotal = 0
+
+    // const calculateAmount = (element) => {
+    //     const row = element.closest("tr")
+    //     const checkboxEl = row.querySelector(".checkbox")
+    //     const qtyInput = row.querySelector(".qty")
+    //     const rateElement = parseFloat(row.querySelector(".rate").value) || 0
+    //     const discountInput = row.querySelector(".discount")
+    //     const rateDiscountEl = row.querySelector(".discount-value")
+    //     const unitEl = row.querySelector(".unit")
+    //     const taxInput = row.querySelector(".tax")
+    //     const amountInput = row.querySelector(".amount")
+
+    //     //invoice forms
+    //     let subtotale = document.querySelector(".invoice_Subtotal");
+    //     let amountTax =  document.querySelector(".invoice_tax");
+    //     let invoiceTotal = document.querySelector(".invoice_total");
+    //     let invoiceDiscount = document.querySelector("#invoice-discount");
+    //     console.log(subtotale);
+
+    //     // Helper function to calculate tax
+    //     const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
+
+    //     let qty = parseFloat(qtyInput.value) || 0
+    //     let amount = rateElement * qty
+    //     let taxAmount = 0
+
+    //     // Update the initial amount in the input
+    //     amountInput.value = amount.toLocaleString()
+
+    //     // Discount handling
+    //     if (discountInput) {
+    //         const discountValue = discountInput.value.trim()
+    //         const firstChar = discountValue[0]
+
+    //         unitEl.selectedIndex = firstChar === "-" ? 1 : 0
+
+    //         if (firstChar === "-" && unitEl.value !== "%") {
+    //             const discountAmount = parseFloat(discountValue)
+    //             if (!isNaN(discountAmount)) {
+    //                 amount += discountAmount
+    //                 amountInput.value = amount.toLocaleString()
+    //                 rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+    //             }
+    //         } else if (unitEl.value === "%") {
+    //             const discountPercentage = parseFloat(discountInput.value)
+    //             if (!isNaN(discountPercentage)) {
+    //                 const discount = (discountPercentage * amount) / 100
+    //                 amount -= discount
+    //                 amountInput.value = amount.toLocaleString()
+    //                 rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+    //             }
+    //         }
+    //     }
+
+    //     // Tax handling
+    //     const taxRate = parseFloat(taxInput.value) || 0
+    //     if (taxRate > 0) {
+    //         taxAmount = calculateTax(amount, taxRate)
+    //         amount += taxAmount
+    //         amountInput.value = amount.toLocaleString()
+    //     }
+
+    //     // Checkbox
+    //     const isChecked = checkboxEl.checked
+    //     if (isChecked) {
+    //        if (!checkedAmounts.includes(amount)) {
+    //            checkedAmounts.push(amount)
+    //            console.log(amount);
+    //            console.log(checkedAmounts)
+	// 			subTotal += amount - taxAmount
+	// 		}
+    //     } else {
+    //         const index = checkedAmounts.indexOf(amount)
+    //         if (index !== -1) {
+    //             checkedAmounts.splice(index, 1)
+    //             subTotal -= amount - taxAmount
+    //         }
+    //     }
+
+    //     // Update totals
+    //     const totalAmount = checkedAmounts.reduce((acc, curr) => acc + curr, 0)
+    //    // invoiceTotal.value = totalAmount - invoiceDiscount.value
+    //     invoiceTotal.value = totalAmount.toLocaleString()
+    //     document.getElementById("sub-total").innerText = subTotal.toLocaleString()
+    //     // invoice sub totale
+    //     subtotale.value = subTotal.toLocaleString()
+
+
+
+
+    //     if (taxRate > 0) {
+    //         document.getElementById("ta_tax").innerText = totalAmount.toLocaleString()
+    //        amountTax.value = totalAmount.toLocaleString()
+    //     }
+
+
+    // }
+
+let checkedAmounts = []
+let subTotal = 0
+
+
+const calculateAmount = (element) => {
+	const row = element.closest("tr")
+	const checkboxEl = row.querySelector(".checkbox")
+	const qtyInput = row.querySelector(".qty")
+	const rateElement = parseFloat(row.querySelector(".rate").value) || 0
+	const discountInput = row.querySelector(".discount")
+	const rateDiscountEl = row.querySelector(".discount-value")
+	const unitEl = row.querySelector(".unit")
+	const taxInput = row.querySelector(".tax")
+	const amountInput = row.querySelector(".amount")
+
+	// Invoice forms
+	let subtotale = document.querySelector(".invoice_Subtotal")
+	let amountTax = document.querySelector(".invoice_tax")
+	let invoiceTotal = document.querySelector(".invoice_total")
+	let invoiceDiscount = document.querySelector("#invoice-discount")
+
+	// Helper function to calculate tax
+	const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
+
+	let qty = parseFloat(qtyInput.value) || 0
+	let amount = rateElement * qty
+	let taxAmount = 0
+
+	// Update the initial amount in the input
+	amountInput.value = amount.toLocaleString()
+
+	// Discount handling
+	if (discountInput) {
+		const discountValue = discountInput.value.trim()
+		const firstChar = discountValue[0]
+
+		unitEl.selectedIndex = firstChar === "-" ? 1 : 0
+
+		if (firstChar === "-" && unitEl.value !== "%") {
+			const discountAmount = parseFloat(discountValue)
+			if (!isNaN(discountAmount)) {
+				amount += discountAmount
+				amountInput.value = amount.toLocaleString()
+				rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+			}
+		} else if (unitEl.value === "%") {
+			const discountPercentage = parseFloat(discountInput.value)
+			if (!isNaN(discountPercentage)) {
+				const discount = (discountPercentage * amount) / 100
+				amount -= discount
+				amountInput.value = amount.toLocaleString()
+				rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+			}
+		}
+	}
+
+	// Tax handling
+	const taxRate = parseFloat(taxInput.value) || 0
+	if (taxRate > 0) {
+		taxAmount = calculateTax(amount, taxRate)
+		amount += taxAmount
+		amountInput.value = amount.toLocaleString()
+	}
+
+	// After calculating the amount, update the total
+	updateTotalAmount(amount)
+}
+
+const updateTotalAmount = () => {
+    let totalAmount = 0
     let subTotal = 0
+    let invoiceDiscount = document.querySelector(".invoice_discount")
 
-    const calculateAmount = (element) => {
-        const row = element.closest("tr")
-        const checkboxEl = row.querySelector(".checkbox")
-        const qtyInput = row.querySelector(".qty")
-        const rateElement = parseFloat(row.querySelector(".rate").value) || 0
-        const discountInput = row.querySelector(".discount")
-        const rateDiscountEl = row.querySelector(".discount-value")
-        const unitEl = row.querySelector(".unit")
-        const taxInput = row.querySelector(".tax")
-        const amountInput = row.querySelector(".amount")
+	let rows = document.querySelectorAll("tr") // Select all rows
+    let anyCheckboxChecked = Array.from(rows).some(
+			(row) => row.querySelector(".checkbox")?.checked,
+		) // Check if any checkbox is checked
 
-        // Helper function to calculate tax
-        const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
+		if (!anyCheckboxChecked) {
+			// If no checkbox is checked, reset all fields
+			document.querySelector(".invoice_tax").value = "0"
+			document.querySelector(".invoice_discount").value = ""
+            document.querySelector(".invoice_total").value = "0"
+            document.querySelector(".invoice_Subtotal").value = "0"
+			return // Exit early
+		}
+	rows.forEach((row) => {
+        const checkbox = row.querySelector(".checkbox")
+        let taxInput = row.querySelector(".tax")
+        if (checkbox && checkbox.checked) {
+            const amountInput = row.querySelector(".amount")
+            const rateInput = row.querySelector(".rate")
 
-        let qty = parseFloat(qtyInput.value) || 0
-        let amount = rateElement * qty
-        let taxAmount = 0
+            // const amount = parseFloat(amountInput.value.replace(/,/g, "")) || 0
+            //  const taxRate = parseFloat(taxInput.value) || 0
+            //  const tax = amount * (taxRate / 100)
+            // subTotal = amount - tax
+            // console.log(subTotal)
+            // totalAmount += amount
+            const amount = parseFloat(amountInput.value.replace(/,/g, "")) || 0;
+            const taxRate = parseFloat(taxInput.value) || 0;
+            const tax = amount * (taxRate / 100);
 
-        // Update the initial amount in the input
-        amountInput.value = amount.toLocaleString()
+            subTotal += amount - tax // Add amount to subTotal without tax
+            totalAmount += amount -l tax; // Add amount and tax to totalAmount
 
-        // Discount handling
-        if (discountInput) {
-            const discountValue = discountInput.value.trim()
-            const firstChar = discountValue[0]
 
-            unitEl.selectedIndex = firstChar === "-" ? 1 : 0
+            if (taxInput.value > 0) {
+                document.querySelector(".invoice_tax").value =
+                    totalAmount.toLocaleString()
 
-            if (firstChar === "-" && unitEl.value !== "%") {
-                const discountAmount = parseFloat(discountValue)
-                if (!isNaN(discountAmount)) {
-                    amount += discountAmount
-                    amountInput.value = amount.toLocaleString()
-                    rateDiscountEl.innerText = `(${amount.toLocaleString()})`
-                }
-            } else if (unitEl.value === "%") {
-                const discountPercentage = parseFloat(discountInput.value)
-                if (!isNaN(discountPercentage)) {
-                    const discount = (discountPercentage * amount) / 100
-                    amount -= discount
-                    amountInput.value = amount.toLocaleString()
-                    rateDiscountEl.innerText = `(${amount.toLocaleString()})`
-                }
             }
+
         }
+	})
 
-        // Tax handling
-        const taxRate = parseFloat(taxInput.value) || 0
-        if (taxRate > 0) {
-            taxAmount = calculateTax(amount, taxRate)
-            amount += taxAmount
-            amountInput.value = amount.toLocaleString()
-        }
+      document.querySelector(".invoice_Subtotal").value =
+				subTotal.toLocaleString()
+    if (invoiceDiscount.value) {
+        totalAmount -= invoiceDiscount.value
+        	document.querySelector(".invoice_total").value =
+						totalAmount.toLocaleString()
+    } else {
 
-        // Checkbox
-        const isChecked = checkboxEl.checked
-        if (isChecked) {
-            checkedAmounts.push(amount)
-            subTotal += amount - taxAmount
-        } else {
-            const index = checkedAmounts.indexOf(amount)
-            if (index !== -1) {
-                checkedAmounts.splice(index, 1)
-                subTotal -= amount - taxAmount
-            }
-        }
-
-        // Update totals
-        const totalAmount = checkedAmounts.reduce((acc, curr) => acc + curr, 0)
-        document.getElementById("sub-total").innerText = subTotal.toLocaleString()
-        document.getElementById("total").innerText = (
-            totalAmount - 100
-        ).toLocaleString()
-
-        if (taxRate > 0) {
-            document.getElementById("ta_tax").innerText = totalAmount.toLocaleString()
-        }
-
-
+        	document.querySelector(".invoice_total").value =
+						totalAmount.toLocaleString()
     }
+			// You can also calculate the tax and other fields if needed
+
+}

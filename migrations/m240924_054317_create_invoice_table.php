@@ -5,9 +5,9 @@ use yii\db\Migration;
 /**
  * Handles the creation of table `{{%invoice}}`.
  */
-class m240923_134049_create_invoice_table extends Migration
+class m240924_054317_create_invoice_table extends Migration
 {
-       public function safeUp()
+    public function safeUp()
       {
       $this->createTable('{{%invoice}}', [
       'id' => $this->primaryKey(),
@@ -18,6 +18,8 @@ class m240923_134049_create_invoice_table extends Migration
       'note' => $this->text(),
       'terms'=> $this->string(),
       'discount' => $this->integer(),
+      'sub_total' => $this->decimal(20,0),
+      'tax' => $this->decimal(20,0),
       'total_amount' => $this->decimal(20,0),
       'invoice_date' => $this->date(),
       'due_date' => $this->date(),
@@ -47,9 +49,6 @@ class m240923_134049_create_invoice_table extends Migration
       'CASCADE'
       );
       }
-    /**
-     * {@inheritdoc}
-     */
     public function safeDown()
     {
         $this->dropTable('{{%invoice}}');

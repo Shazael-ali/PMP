@@ -9,12 +9,14 @@ use kartik\select2\Select2;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Inflector;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\widgets\ActiveForm;
 
 /** @var yii\web\View $this */
 /** @var app\models\Invoice $model */
 /** @var yii\widgets\ActiveForm $form */
+
 ?>
 
 <div class="invoice-form">
@@ -116,12 +118,17 @@ use yii\widgets\ActiveForm;
     </div>
     <div class="col-md-7">
         <div class="bg-white rounded p-4 mt-4">
-            <div>
-                <p>
-                    Sub Total: <span
-                        class="sub-total"
-                        id="sub-total"
-                    ></span>
+            <div class="row">
+                 <div class="col-md-6"> Sub Total: </div>
+                   <div class="col-md-6">
+                     <?= $form->field($model, 'sub_total', ['template' => '{input}'])->textInput([
+                      'readonly' => true,
+                      'class' => 'invoice_Subtotal hidden_inputs text-warning fw-bold fst-italic',
+                      'id' =>"sub-total",
+                      'value' => number_format($model->sub_total), // assuming you want to display the current value
+                      ])->label(false); ?>
+                   </div>
+
                 </p>
             </div>
 
@@ -130,21 +137,36 @@ use yii\widgets\ActiveForm;
                         Discount :
                      </div>
                        <div class="col-md-6">
-                        <?= $form->field($model, 'discount')->textInput(['type' => 'number','min'=> '1'])->label(false) ?>
+                        <?= $form->field($model, 'discount')->textInput(['type' => 'number','max'=> '-1','class'=>'invoice_discount form-control',
+                        'oninput' => 'validateNegative(this); updateTotalAmount();'])->label(false) ?>
+
                      </div>
                </div>
 
-            <div>
-                <p>
-                    TAX: <span
-                        class="tax"
-                        id="ta_tax"
-                    >0.00</span>
-                </p>
+            <div class="row">
+                 <div class="col-md-6"> TAX: </div>
+                 <div class="col-md-6">
+                     <?= $form->field($model, 'tax', ['template' => '{input}'])->textInput([
+                      'readonly' => true,
+                      'class' => 'invoice_tax hidden_inputs text-warning fw-bold fst-italic',
+                      'id' => 'ta_tax',
+                      'value' => number_format($model->tax), // assuming you want to display the current value
+                      ])->label(false); ?>
+                 </div>
+
             </div>
-            <div class="border-top">
-                <div class="mt-2">
-                    Total: <span class="total" id="total">0.00</span>
+            <div class=" border-top">
+                <div class="row mt-2">
+                     <div class="col-md-6"> Total: </div>
+                     <div class="col-md-6">
+                     <?= $form->field($model, 'total_amount', ['template' => '{input}'])->textInput([
+                      'readonly' => true,
+                      'class' => 'invoice_total hidden_inputs text-warning fw-bold fst-italic',
+                      'value' => number_format($model->total_amount), // assuming you want to display the current value
+                      ])->label(false); ?>
+                     </div>
+
+
                 </div>
             </div>
         </div>
