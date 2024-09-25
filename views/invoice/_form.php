@@ -125,7 +125,7 @@ use yii\widgets\ActiveForm;
                       'readonly' => true,
                       'class' => 'invoice_Subtotal hidden_inputs text-warning fw-bold fst-italic',
                       'id' =>"sub-total",
-                      'value' => !empty(number_format($model->sub_total)), // assuming you want to display the current value
+                      'value' => !empty($model->sub_total) ? number_format($model->sub_total) : 0, // assuming you want to display the current value
                       ])->label(false); ?>
                    </div>
 
@@ -156,7 +156,7 @@ use yii\widgets\ActiveForm;
                       'readonly' => true,
                       'class' => 'invoice_tax hidden_inputs text-warning fw-bold fst-italic',
                       'id' => 'ta_tax',
-                      'value' => !empty(number_format($model->tax)), // assuming you want to display the current value
+                      'value' => !empty($model->tax) ? number_format($model->tax) : 0, // assuming you want to display the current value
                       ])->label(false); ?>
                  </div>
 
@@ -168,7 +168,8 @@ use yii\widgets\ActiveForm;
                      <?= $form->field($model, 'total_amount', ['template' => '{input}'])->textInput([
                       'readonly' => true,
                       'class' => 'invoice_total hidden_inputs text-warning fw-bold fst-italic',
-                      'value' => !empty(number_format($model->total_amount)), // assuming you want to display the current value
+                      'value' => !empty($model->total_amount)? number_format($model->total_amount) : 0
+                      , // assuming you want to display the current value
                       ])->label(false); ?>
                      </div>
 
