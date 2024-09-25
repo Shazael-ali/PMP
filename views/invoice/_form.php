@@ -168,7 +168,7 @@ use yii\widgets\ActiveForm;
                      <?= $form->field($model, 'total_amount', ['template' => '{input}'])->textInput([
                       'readonly' => true,
                       'class' => 'invoice_total hidden_inputs text-warning fw-bold fst-italic',
-                      'value' => number_format($model->total_amount), // assuming you want to display the current value
+                      'value' => !empty(number_format($model->total_amount)), // assuming you want to display the current value
                       ])->label(false); ?>
                      </div>
 
