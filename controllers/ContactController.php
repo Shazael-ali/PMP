@@ -3,7 +3,7 @@
 namespace app\controllers;
 
 use app\enums\ContentStatus;
-use app\models\contact;
+use app\models\Contact;
 use app\models\ContactSearch;
 use Yii;
 use yii\data\ActiveDataProvider;

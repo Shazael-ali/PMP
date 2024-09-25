@@ -187,9 +187,9 @@ const updateTotalAmount = () => {
 				let discount = parseFloat(discountValue) || 0
 
 				// Check if discount is percentage or flat
-				if (unitEl.value === "%") {
-					discount = (discount / 100) * rowSubtotal
-				}
+                if (unitEl.value === "%") {
+                    discount = (discount / 100) * rowSubtotal
+                }
 
 				// Apply discount
 				rowSubtotal += discount

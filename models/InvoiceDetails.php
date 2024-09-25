@@ -3,9 +3,6 @@
 namespace app\models;
 
 use Yii;
-use yii\behaviors\TimestampBehavior;
-use yii\db\ActiveRecord;
-use yii\db\Expression;
 
 /**
  * This is the model class for table "invoice_details".
@@ -14,7 +11,13 @@ use yii\db\Expression;
  * @property int $invoice_id
  * @property string $item
  * @property int $qty
+ * @property int|null $discount
  * @property float|null $rate
+ * @property float|null $amount
+ * @property string|null $target
+ * @property string|null $discount_rate
+ * @property int|null $tax
+ * @property string|null $currency
  * @property int|null $created_at
  * @property int|null $updated_at
  * @property string|null $created_by
@@ -24,19 +27,9 @@ use yii\db\Expression;
  */
 class InvoiceDetails extends \yii\db\ActiveRecord
 {
-        public function behaviors()
-        {
-        return [
-        'timestamp' => [
-        'class' => TimestampBehavior::className(),
-        'attributes' => [
-        ActiveRecord::EVENT_BEFORE_INSERT => ['created_at', 'updated_at'],
-        ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
-        ],
-        'value' => new Expression('NOW()'),
-        ],
-        ];
-        }
+    /**
+     * {@inheritdoc}
+     */
     public static function tableName()
     {
         return 'invoice_details';
@@ -48,11 +41,10 @@ class InvoiceDetails extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            // [['invoice_id', 'item', 'qty'], 'required'],
-            [['invoice_id', 'qty', 'created_at', 'updated_at'], 'integer'],
-            [['rate'], 'number'],
-            [['qty'], 'default', 'value'=> 1],
-            [['item', 'created_by', 'updated_by'], 'string', 'max' => 255],
+            [['invoice_id', 'item', 'qty'], 'required'],
+            [['invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
+            [['rate', 'amount'], 'number'],
+            [['item', 'target', 'discount_rate', 'currency', 'created_by', 'updated_by'], 'string', 'max' => 255],
             [['invoice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Invoice::class, 'targetAttribute' => ['invoice_id' => 'id']],
         ];
     }
@@ -67,7 +59,13 @@ class InvoiceDetails extends \yii\db\ActiveRecord
             'invoice_id' => 'Invoice ID',
             'item' => 'Item',
             'qty' => 'Qty',
-            'price' => 'Price',
+            'discount' => 'Discount',
+            'rate' => 'Rate',
+            'amount' => 'Amount',
+            'target' => 'Target',
+            'discount_rate' => 'Discount Rate',
+            'tax' => 'Tax',
+            'currency' => 'Currency',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'created_by' => 'Created By',

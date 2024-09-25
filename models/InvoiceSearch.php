@@ -17,8 +17,8 @@ class InvoiceSearch extends Invoice
     public function rules()
     {
         return [
-            [['id', 'customer_id', 'project_id', 'discount', 'created_at', 'updated_at'], 'integer'],
-            [['invoice_number', 'po', 'note', 'terms', 'invoice_date', 'due_date', 'status', 'created_by', 'updated_by'], 'safe'],
+            [['id', 'discount', 'created_at', 'updated_at'], 'integer'],
+            [['invoice_number', 'po', 'note', 'terms', 'invoice_date', 'due_date', 'status', 'created_by', 'updated_by', 'customer_id', 'project_id'], 'safe'],
             [['total_amount'], 'number'],
         ];
     }
@@ -43,6 +43,8 @@ class InvoiceSearch extends Invoice
     {
         $query = Invoice::find();
 
+
+
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
@@ -56,12 +58,13 @@ class InvoiceSearch extends Invoice
             // $query->where('0=1');
             return $dataProvider;
         }
-
+        $query->joinWith('customer');
+        $query->joinWith('project');
         // grid filtering conditions
         $query->andFilterWhere([
-            'id' => $this->id,
-            'customer_id' => $this->customer_id,
-            'project_id' => $this->project_id,
+            'invoice.id' => $this->id,
+            'customer.name' => $this->customer_id,
+            'project.name' => $this->project_id,
             'discount' => $this->discount,
             'total_amount' => $this->total_amount,
             'invoice_date' => $this->invoice_date,

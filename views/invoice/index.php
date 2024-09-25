@@ -30,8 +30,16 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'customer_id',
-            'project_id',
+
+            [
+                'attribute' => 'customer_id',
+                'value' => 'customer.name'
+            ],
+            [
+                'attribute' => 'project_id',
+                'value' => 'project.name'
+            ],
+
             'invoice_number',
             'po',
             //'note:ntext',

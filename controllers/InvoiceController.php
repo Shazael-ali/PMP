@@ -58,6 +58,7 @@ class InvoiceController extends Controller
         $model->invoice_number = $model->generateInvoiceNumber();
         $model->invoice_date = date("Y-m-d");
         $model->terms = 'Due on receipt';
+        $model->status = 'draft';
 
 
         if ($this->request->isPost) {

@@ -17,9 +17,9 @@ class InvoiceDetailsSearch extends InvoiceDetails
     public function rules()
     {
         return [
-            [['id', 'invoice_id', 'qty', 'created_at', 'updated_at'], 'integer'],
-            [['item', 'created_by', 'updated_by'], 'safe'],
-            [['price'], 'number'],
+            [['id', 'invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
+            [['item', 'target', 'discount_rate', 'currency', 'created_by', 'updated_by'], 'safe'],
+            [['rate', 'amount'], 'number'],
         ];
     }
 
@@ -62,12 +62,18 @@ class InvoiceDetailsSearch extends InvoiceDetails
             'id' => $this->id,
             'invoice_id' => $this->invoice_id,
             'qty' => $this->qty,
-            'price' => $this->price,
+            'discount' => $this->discount,
+            'rate' => $this->rate,
+            'amount' => $this->amount,
+            'tax' => $this->tax,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
 
         $query->andFilterWhere(['like', 'item', $this->item])
+            ->andFilterWhere(['like', 'target', $this->target])
+            ->andFilterWhere(['like', 'discount_rate', $this->discount_rate])
+            ->andFilterWhere(['like', 'currency', $this->currency])
             ->andFilterWhere(['like', 'created_by', $this->created_by])
             ->andFilterWhere(['like', 'updated_by', $this->updated_by]);
 

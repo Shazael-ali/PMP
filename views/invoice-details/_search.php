@@ -26,7 +26,7 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'qty') ?>
 
-    <?= $form->field($model, 'price') ?>
+    <?= $form->field($model, 'amount') ?>
 
     <?php // echo $form->field($model, 'created_at') ?>
 

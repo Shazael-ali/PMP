@@ -55,12 +55,10 @@ class Invoice extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['customer_id', 'project_id','invoice_number'], 'required'],
-            [['customer_id', 'created_at', 'updated_at'], 'integer'],
-            [['start_date', 'end_date'], 'safe'],
-            [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
-            [['customer_id'], 'exist', 'skipOnError' => true, 'targetClass' => Customer::class, 'targetAttribute' => ['customer_id' => 'id']],
+            [['customer_id', 'project_id','invoice_number','status'], 'required'],
 
+            [['start_date', 'due_date'], 'safe'],
+            [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
 
             [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
 
@@ -86,7 +84,13 @@ class Invoice extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
         ];
     }
-
+   // validation date
+      public function validateEndDate($attribute, $params)
+      {
+      if (($this->start_date == $this->due_date) || ($this->end_date < $this->start_date)) {
+          $this->addError($attribute, 'End date must be greater than to start date');
+          }
+          }
 
     public function getCustomer()
     {
@@ -104,13 +108,16 @@ class Invoice extends \yii\db\ActiveRecord
     public static function getlistOfProject($customer_id)
     {
 
-        $project = Project::find()
-            ->leftJoin('invoice', 'project.id = invoice.project_id')
-            ->where(['project.customer_id' => $customer_id])
-            ->select(['project.id', 'project.name'])
-            ->asArray()
-            ->all();
-        return $project;
+     $projects = Project::find()
+     ->leftJoin('invoice', 'project.id = invoice.project_id')
+     ->where(['project.customer_id' => $customer_id])
+     ->andWhere(['invoice.id' => null]) // Only include projects without invoices
+     ->select(['project.id', 'project.name'])
+     ->asArray()
+     ->all();
+
+     return $projects;
+
     }
      // update depdrop
     public static function getProjects($customer_id)

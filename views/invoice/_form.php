@@ -143,6 +143,7 @@ use yii\widgets\ActiveForm;
                                'oninput' => 'positiveNumber(this);updateTotalAmount();',
                                'type' => 'number',
                                 'class' => 'invoice_discount form-control',
+                                 'placeholder'=>'only positive number'
 
                          ])->label(false) ?>
 

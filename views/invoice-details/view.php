@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'invoice_id',
             'item',
             'qty',
-            'price',
+            'amount',
             'created_at',
             'updated_at',
             'created_by',
