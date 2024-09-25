@@ -60,7 +60,8 @@ class Invoice extends \yii\db\ActiveRecord
             [['start_date', 'end_date'], 'safe'],
             [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
             [['customer_id'], 'exist', 'skipOnError' => true, 'targetClass' => Customer::class, 'targetAttribute' => ['customer_id' => 'id']],
-             [['discount'], 'number', 'max' => -1, 'message' => 'Discount must be a negative number.'],
+
+
             [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
 
         ];

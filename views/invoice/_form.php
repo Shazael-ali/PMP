@@ -137,8 +137,14 @@ use yii\widgets\ActiveForm;
                         Discount :
                      </div>
                        <div class="col-md-6">
-                        <?= $form->field($model, 'discount')->textInput(['type' => 'number','max'=> '-1','class'=>'invoice_discount form-control',
-                        'oninput' => 'validateNegative(this); updateTotalAmount();'])->label(false) ?>
+
+
+                           <?= $form->field($model, 'discount')->textInput([
+                               'oninput' => 'positiveNumber(this);updateTotalAmount();',
+                               'type' => 'number',
+                                'class' => 'invoice_discount form-control',
+
+                         ])->label(false) ?>
 
                      </div>
                </div>
