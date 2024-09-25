@@ -138,7 +138,7 @@ class ProjectController extends Controller
     private function checkAvailble($model)
     {
     return Customer::find()
-    ->innerJoin('Quotation', 'quotation.customer_id = customer.id')
+    ->innerJoin('quotation', 'quotation.customer_id = customer.id')
     ->innerJoin('quotation_type', 'quotation_type.id = Quotation.quotation_type_id')
     ->innerJoin('project', 'project.quotation_id = Quotation.id')
     ->where(['customer.id' => $model->customer_id, 'quotation.id' => $model->quotation_id])

@@ -1,5 +1,8 @@
 <?php
 
+use app\models\InvoiceDetailsSearch;
+use yii\bootstrap5\LinkPager;
+use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -61,3 +64,64 @@ $this->params['breadcrumbs'][] = $this->title;
     ]) ?>
 
 </div>
+
+
+    <div class="project-view my-5">
+        <?php
+        $searchModel = new InvoiceDetailsSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
+
+
+
+
+        ?>
+        <div class="col-md-12">
+            <h2> <i class="bi bi-receipt text-info"></i> Items : <?= $this->title ?> (<?= $model->project->name ?>)</h2>
+
+            <div>
+                <?= GridView::widget([
+                    'dataProvider' => $dataProvider,
+                    'filterModel' => $searchModel,
+                    'pager' => [
+                        'class' => LinkPager::class,
+                    ],
+                    'columns' => [
+
+
+                        'id',
+
+                        // [
+                        //    'attribute'=>'project_id' ,
+                        //    'value' => 'project.quotation.curn_reference'
+                        // ],
+
+                        'phase',
+                        'status',
+                        // [
+                        //     'attribute' => 'created_at',
+                        //     'value' => function ($model) {
+                        //         $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                        //         return $datetime->format('Y-m-d H:i:s');
+                        //     },
+                        // ],
+                        'created_by',
+                        // [
+                        //     'header' => '',
+                        //     'format' => 'raw',
+                        //     'value' => function ($model) {
+
+                        //         return Html::a('View History', ['project-history/view', 'id' => $model->id, 'project' => $model->project_id, 'customer' => $model->project->customer->id], ['class' => 'btn btn-success']);
+                        //     },
+                        // ],
+
+
+                    ],
+                ]);
+
+                ?>
+            </div>
+
+        </div>
+
+
+    </div>

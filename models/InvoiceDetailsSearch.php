@@ -39,9 +39,9 @@ class InvoiceDetailsSearch extends InvoiceDetails
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params,$id)
     {
-        $query = InvoiceDetails::find();
+        $query = InvoiceDetails::find()->where(['invoice_id'=>$id]);
 
         // add conditions that should always apply here
 

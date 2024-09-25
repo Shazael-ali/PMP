@@ -16,7 +16,7 @@ use yii\db\Expression;
  * @property int $project_id
  * @property string|null $po
  * @property string|null $note
- * @property string|null $start_date
+ * @property string|null $invoice_date
  * @property string|null $end_date
  * @property int|null $created_at
  * @property int|null $updated_at
@@ -55,12 +55,14 @@ class Invoice extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['customer_id', 'project_id','invoice_number','status'], 'required'],
+             [['customer_id', 'project_id','invoice_number','status','invoice_date'], 'required'],
+              [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
+              [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
 
-            [['start_date', 'due_date'], 'safe'],
-            [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
+             [['due_date'], 'compareDates'],
 
-            [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
+
+
 
         ];
     }
@@ -76,21 +78,30 @@ class Invoice extends \yii\db\ActiveRecord
             'project_id' => 'Project Name',
             'po' => 'Po',
             'note' => 'Note',
-            'start_date' => 'Start Date',
-            'end_date' => 'End Date',
+            'invoice_date' => 'Start Date',
+            'due_date' => 'End Date',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
         ];
     }
-   // validation date
-      public function validateEndDate($attribute, $params)
-      {
-      if (($this->start_date == $this->due_date) || ($this->end_date < $this->start_date)) {
-          $this->addError($attribute, 'End date must be greater than to start date');
-          }
-          }
+
+     public function compareDates()
+
+     {
+
+      $due_date = strtotime($this->due_date);
+      $invoice_date = strtotime($this->invoice_date);
+     if (!$this->hasErrors() && $this->due_date < $this->invoice_date)
+         {
+
+     $this->addError('due_date', 'End date is not valid.');
+
+     }
+
+     }
+
 
     public function getCustomer()
     {
