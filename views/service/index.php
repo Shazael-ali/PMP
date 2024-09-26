@@ -35,6 +35,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
             'id',
             'name',
+            'description:ntext',
             'status',
             'created_by',
 

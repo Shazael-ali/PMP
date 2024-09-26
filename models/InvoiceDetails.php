@@ -3,6 +3,9 @@
 namespace app\models;
 
 use Yii;
+use yii\behaviors\TimestampBehavior;
+use yii\db\ActiveRecord;
+use yii\db\Expression;
 
 /**
  * This is the model class for table "invoice_details".
@@ -27,9 +30,19 @@ use Yii;
  */
 class InvoiceDetails extends \yii\db\ActiveRecord
 {
-    /**
-     * {@inheritdoc}
-     */
+       public function behaviors()
+       {
+       return [
+       'timestamp' => [
+       'class' => TimestampBehavior::className(),
+       'attributes' => [
+       ActiveRecord::EVENT_BEFORE_INSERT => ['created_at', 'updated_at'],
+       ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
+       ],
+       'value' => new Expression('NOW()'),
+       ],
+       ];
+       }
     public static function tableName()
     {
         return 'invoice_details';
@@ -44,7 +57,7 @@ class InvoiceDetails extends \yii\db\ActiveRecord
             [['invoice_id', 'item', 'qty'], 'required'],
             [['invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
             [['rate', 'amount'], 'number'],
-            [['item', 'target', 'discount_rate', 'currency', 'created_by', 'updated_by'], 'string', 'max' => 255],
+            [['item', 'target', 'discount_rate','description','currency', 'created_by', 'updated_by'], 'string', 'max' => 255],
             [['invoice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Invoice::class, 'targetAttribute' => ['invoice_id' => 'id']],
         ];
     }
@@ -66,6 +79,7 @@ class InvoiceDetails extends \yii\db\ActiveRecord
             'discount_rate' => 'Discount Rate',
             'tax' => 'Tax',
             'currency' => 'Currency',
+            'description' => 'Description',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'created_by' => 'Created By',

@@ -45,6 +45,7 @@ class Service extends \yii\db\ActiveRecord
     {
         return [
             [['name', 'status'], 'required'],
+            ['description', 'safe']
         ];
     }
 
@@ -56,6 +57,7 @@ class Service extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'name' => 'Service Name',
+            'description' => 'Description',
             'status' => 'Status',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',

@@ -29,8 +29,9 @@ $this->params['breadcrumbs'][] = $this->title;
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'id',
-
+             'invoice_number',
+             'invoice_date',
+             'due_date',
             [
                 'attribute' => 'customer_id',
                 'value' => 'customer.name'
@@ -40,19 +41,13 @@ $this->params['breadcrumbs'][] = $this->title;
                 'value' => 'project.name'
             ],
 
-            'invoice_number',
+             [
+             'attribute' => 'total_amount',
+             'format' => ['decimal',1],
+             'label' => 'Total Amount',
+             ],
             'po',
-            //'note:ntext',
-            //'terms',
-            //'discount',
-            //'total_amount',
-            //'invoice_date',
-            //'due_date',
-            //'status',
-            //'created_at',
-            //'updated_at',
-            //'created_by',
-            //'updated_by',
+            'status',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Invoice $model, $key, $index, $column) {

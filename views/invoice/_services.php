@@ -7,7 +7,7 @@
 
 
    use yii\helpers\ArrayHelper;
-
+use yii\helpers\Html;
 
    $services = Json::decode($services ?? "[]");
 
@@ -33,7 +33,8 @@
                <th>Discount %</th>
                <th>TAX %</th>
                <th>Currency</th>
-               <th>Amount</th>
+               <th>Description</th>
+                <th>Amount</th>
             </tr>
          </thead>
          <tbody>
@@ -69,7 +70,7 @@
                      value="<?= $invoiceDetails['project:' . $project->id]['qty'] ?? $invoiceDetails['project:' . $project->id]['qty'] ?? 1 ?>"
                      oninput="calculateAmount(this)" />
                </td>
-               <td>
+               <td style="width:145px">
                   <?= number_format($project->quotation->getLatestVersion()->amount) ?>
                   <span class="discount-value ms-2 fw-bolder fs-6 text-danger"></span>
                   <input
@@ -78,12 +79,12 @@
                      name="Invoice[project][rate]"
                      value="<?= $project->quotation->getLatestVersion()->amount ?>" />
                </td>
-               <td style="width:180px">
+               <td >
                   <div class="row">
                      <div class="d-flex">
                         <input
                            type="number"
-                           class="form-control discount"
+                           class="form-control w-50 discount"
                            name="Invoice[project][discount]"
                            value="<?= $invoiceDetails['project:' . $project->id]['discount'] ?? '' ?>"
                            oninput="calculateAmount(this)" />
@@ -129,6 +130,14 @@
                      name="Invoice[project][currency]"
                      value="<?= $invoiceDetails['project:' . $project->id]['currency'] ?? $invoiceDetails['project:' . $project->id]['currency'] ?? $project->quotation->getLatestVersion()->currency->name ?>">
                </td>
+                <td>
+                        <textarea
+                            class="form-control"
+                            name = 'Invoice[project][description]'
+                            rows="2"
+                        ><?= $invoiceDetails['project:' . $project->id]['description'] ?? $invoiceDetails['project:' . $project->id]['description'] ?? $project->description?>
+                        </textarea>
+                </td>
                <td>
                   <input
                      readonly
@@ -138,6 +147,7 @@
                         ? number_format($invoiceDetails['project:' . $project->id]['amount'])
                         : number_format($project->quotation->getLatestVersion()->amount) ?>" />
                </td>
+
             </tr>
             <?php endif; ?>
             <?php if (!empty($services)) : ?>
@@ -186,7 +196,7 @@
                      <div class="d-flex">
                         <input
                            type="number"
-                           class="form-control discount"
+                           class="form-control w-50 discount"
                            name="Invoice[services][<?= $service['name'] ?>][discount]"
                            value="<?= $invoiceDetails['service:' . $service['id']]['discount'] ?? '' ?>"
                            oninput="calculateAmount(this)" />
@@ -235,15 +245,25 @@
                      value="<?= $invoiceDetails['service:' .$service['id']]['currency'] ?? $invoiceDetails['service:' .$service['id']]['currency'] ?? $service['cur'] ?>">
 
                </td>
+
                <td>
+                       <textarea
+                           class="form-control"
+                           name='Invoice[services][<?= $service['name'] ?>][description]'
+                           rows="2"
+                       ><?= $invoiceDetails['service:' .$service['id']]['description'] ?? $invoiceDetails['service:' .$service['id']]['description'] ?? $service['description']?>
+                        </textarea>
+             </td>
+              <td>
                   <input
-                     readonly
-                     class="amount hidden_inputs text-warning fw-bold fst-italic"
-                     name="Invoice[services][<?= $service['name'] ?>][amount]"
-                     value="<?= isset($invoiceDetails['service:' . $service['id']]['amount'])
+                      readonly
+                      class="amount hidden_inputs text-warning fw-bold fst-italic"
+                      name="Invoice[services][<?= $service['name'] ?>][amount]"
+                      value="<?= isset($invoiceDetails['service:' . $service['id']]['amount'])
                         ? number_format($invoiceDetails['service:' . $service['id']]['amount'])
-                        :  number_format($service['price']) ?>" />
-               </td>
+                        :  number_format($service['price']) ?>"
+                  />
+              </td>
             </tr>
             <?php endforeach; ?>
             <?php endif; ?>

@@ -96,6 +96,8 @@ class InvoiceController extends Controller
                         $invoiceDetails->created_by = Yii::$app->user->identity->firstname;
                         $invoiceDetails->target = $project['target'];
                         $invoiceDetails->discount_rate = $project['discount_rate'];
+                        $invoiceDetails->description = $project['description'];
+
                         $invoiceDetails->save();
                     }
 
@@ -118,6 +120,7 @@ class InvoiceController extends Controller
                             $invoiceDetails->discount = $serviceDetails['discount'];
                             $invoiceDetails->target = $serviceDetails['target'];
                             $invoiceDetails->discount_rate = $serviceDetails['discount_rate'];
+                            $invoiceDetails->description = $serviceDetails['description'];
                             $invoiceDetails->created_by = Yii::$app->user->identity->firstname;
                             $invoiceDetails->save();
                         }
@@ -163,7 +166,7 @@ class InvoiceController extends Controller
                         }
                         // add array of services in array of newItems
                         $newItems = array_merge($newItems, $services);
-                        print_r($newItems);
+
 
                         // Remove unchecked items (those in the database but not in the form submission)
                         foreach ($items as $item) {
@@ -192,6 +195,7 @@ class InvoiceController extends Controller
                         $invoiceDetail->discount = $newItem['discount'];
                         $invoiceDetail->target = $newItem['target'];
                         $invoiceDetail->discount_rate = $newItem['discount_rate'];
+                        $invoiceDetail->description = $newItem['description'];
                         $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
                         $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
 

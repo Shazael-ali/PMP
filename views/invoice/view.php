@@ -38,18 +38,18 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
-            'id',
+            'invoice_number',
+            'invoice_date',
+            'due_date',
             'customer.name',
             'project.name',
-            'invoice_number',
             'po',
-            'note:ntext',
             'terms',
-            'discount',
              [
              'attribute' => 'sub_total',
              'value'=> !empty($model->sub_total) ? number_format($model->sub_total) : 0.0
              ],
+             'discount',
               [
               'attribute' => 'tax',
               'value'=> !empty($model->tax) ? number_format($model->tax) : 0.0
@@ -58,12 +58,28 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attribute' => 'total_amount',
                 'value'=> !empty($model->total_amount) ? number_format($model->total_amount) : 0.0
             ],
-            'invoice_date',
-            'due_date',
             'note',
             'status',
-            'created_at',
-            'updated_at:datetime',
+
+              [ 'attribute' => 'created_at',
+                  'value' => function ($model) {
+                  if (!empty($model->created_at)) {
+                  $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                  return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                  }
+                  return '';
+
+                  }
+
+              ],[
+                'attribute' => 'updated_at',
+                'value' => function ($model){
+                    if(!empty($model->updated_at)){
+                        $datetime = DateTime::createFromFormat('YmdHis',$model->updated_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }return '';
+                }
+              ],
             'created_by',
             'updated_by',
         ],
@@ -94,12 +110,25 @@ $this->params['breadcrumbs'][] = $this->title;
                     'columns' => [
 
                          'item',
-                         'rate',
-                         'amount',
-                         'tax',
+                         'qty',
+                         [
+                            'attribute' =>'rate',
+                            'format' => ['decimal',0],
+                            'value' =>  'rate'
+
+                         ],
+                          'tax',
+
+                         [
+                            'attribute'=> 'amount',
+                            'format' => ['decimal',0],
+                            'value' => 'amount'
+
+                         ],
                          'discount',
                          'discount_rate',
                          'currency',
+                         'created_by',
 
                         [
                             'header' => '',

@@ -59,7 +59,7 @@ class Invoice extends \yii\db\ActiveRecord
               [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
               [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
             //   [['due_date'], 'compareDates'],
-              ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'End date must be greater than start date.'],
+              ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'Due Date must be greater than invoice date.'],
         ];
     }
 
@@ -72,10 +72,11 @@ class Invoice extends \yii\db\ActiveRecord
             'id' => 'ID',
             'customer_id' => 'Customer Name',
             'project_id' => 'Project Name',
+            'invoice_number' => 'Invoice Number',
             'po' => 'Po',
             'note' => 'Note',
             'invoice_date' => 'Start Date',
-            'due_date' => 'End Date',
+            'due_date' => 'due Date',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'created_by' => 'Created By',
@@ -83,15 +84,7 @@ class Invoice extends \yii\db\ActiveRecord
         ];
     }
 
-    public function compareDates()
-    {
-        $due_date = strtotime($this->due_date);
-        $invoice_date = strtotime($this->invoice_date);
-        if (!$this->hasErrors() && $due_date < $invoice_date) {
 
-            $this->addError('due_date', 'End date is not valid.');
-        }
-     }
 
 
     public function getCustomer()
@@ -133,7 +126,7 @@ class Invoice extends \yii\db\ActiveRecord
         ->innerJoin(['service' => 'service'], 'project_service.service_id = service.id')
         ->innerJoin(['currency' => 'currency'], 'currency.id = project_service.currency_id')
         ->where(['project_id' => $project_id])
-        ->select(['service.name', 'service.id', 'price', 'currency.name AS cur'])
+        ->select(['service.name', 'service.id', 'price','description','currency.name AS cur'])
         ->asArray()
         ->all();
 

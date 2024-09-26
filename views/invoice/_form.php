@@ -3,6 +3,7 @@
 use app\enums\InvoiceStatus;
 use app\models\Customer;
 use app\models\Invoice;
+use kartik\date\DatePicker;
 use kartik\datetime\DateTimePicker;
 use kartik\depdrop\DepDrop;
 use kartik\select2\Select2;
@@ -28,7 +29,7 @@ use yii\widgets\ActiveForm;
                 <div class='fs-3 fw-bolder'>Invoice# <?php echo $model->invoice_number ?></div>
             </div>
             <div>
-                <?= $form->field($model, 'invoice_date')->widget(DateTimePicker::classname(), [
+                <?= $form->field($model, 'invoice_date')->widget(DatePicker::classname(), [
                     'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
                     'pluginOptions' => [
 
@@ -41,13 +42,15 @@ use yii\widgets\ActiveForm;
                     ],
                     'convertFormat' => true,
 
+
                 ]); ?>
+
             </div>
             <div>
                 <?= $form->field($model, 'terms')->textInput(['disabled' => !empty($model->terms) ? true : false]) ?>
             </div>
             <div>
-                <?= $form->field($model, 'due_date')->widget(DateTimePicker::classname(), [
+                <?= $form->field($model, 'due_date')->widget(DatePicker::classname(), [
                     'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
                     'convertFormat' => true,
                     'options' => [

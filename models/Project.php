@@ -55,6 +55,7 @@ class Project extends \yii\db\ActiveRecord
         return [
             [['customer_id', 'quotation_id', 'name', 'status'], 'required'],
             ['description', 'string', 'max' => 255],
+             [['description'], 'trim'],
             ['curn_phase', 'string'],
             [['start_date', 'end_date'], 'safe', 'on' => 'update'],
             [['end_date'], 'validateEndDate'],

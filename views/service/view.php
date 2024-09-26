@@ -32,6 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'id',
             'name',
             'status',
+            'description',
              [
              'attribute' => 'created_at',
              'value' => function ($model) {

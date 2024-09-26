@@ -146,8 +146,7 @@ const updateTotalAmount = () => {
 	let totalAmount = 0
 	let subTotal = 0
 	let invoiceTax = 0
-	let invoiceDiscount =
-		parseFloat(document.querySelector(".invoice_discount").value) || 0
+	let invoiceDiscount = parseFloat(document.querySelector(".invoice_discount").value) || 0
 
 	let rows = document.querySelectorAll("tr") // Select all rows
 
@@ -157,10 +156,10 @@ const updateTotalAmount = () => {
 
 	if (!anyCheckboxChecked) {
 		// If no checkbox is checked, reset all fields
-		document.querySelector(".invoice_tax").value = "0"
+		document.querySelector(".invoice_tax").value = "0.0"
 		document.querySelector(".invoice_discount").value = ""
-		document.querySelector(".invoice_total").value = "0"
-		document.querySelector(".invoice_Subtotal").value = "0"
+		document.querySelector(".invoice_total").value = "0.0"
+		document.querySelector(".invoice_Subtotal").value = "0.0"
 		return // Exit early
 	}
 

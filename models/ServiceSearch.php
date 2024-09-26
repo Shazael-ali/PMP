@@ -18,7 +18,7 @@ class ServiceSearch extends Service
     {
         return [
             [['id', 'created_at', 'updated_at'], 'integer'],
-            [['name', 'status', 'created_by', 'updated_by'], 'safe'],
+            [['name', 'status', 'created_by', 'updated_by','description'], 'safe'],
         ];
     }
 
@@ -59,6 +59,7 @@ class ServiceSearch extends Service
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,
+            'description' => $this->description,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
