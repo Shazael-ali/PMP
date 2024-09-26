@@ -22,47 +22,47 @@ use yii\widgets\ActiveForm;
     <div class="row">
         <div class='col-md-8'>
 
-           <?= $form->field($model, 'name')->textInput(['style' => 'text-transform:capitalize', 'disabled' => !empty($model->name)]); ?>
+            <?= $form->field($model, 'name')->textInput(['style' => 'text-transform:capitalize', 'disabled' => !empty($model->name)]); ?>
         </div>
-        <div class='col-md-4'> <?= $form->field($model, 'code')->textInput(['maxlength' => true,'style' => 'text-transform: uppercase']) ?></div>
+        <div class='col-md-4'> <?= $form->field($model, 'code')->textInput(['maxlength' => true, 'style' => 'text-transform: uppercase']) ?></div>
     </div>
 
-    <?php if($isCreated): ?>
-    <div class="form-check form-switch">
-        <?= $form->field($model, 'lead')->checkbox([
-            'class' => 'form-check-input',
-            'id' => 'lead-switch',
+    <?php if ($isCreated): ?>
+        <div class="form-check form-switch">
+            <?= $form->field($model, 'lead')->checkbox([
+                'class' => 'form-check-input',
+                'id' => 'lead-switch',
 
-        ]) ?>
-    </div>
+            ]) ?>
+        </div>
     <?php endif; ?>
     <div class="row">
         <div class="col-md-6">
-        <?= $form->field($model, 'business_id')->widget(Select2::classname(), [
-        'data' => ArrayHelper::map(BusinessType::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
-        'language' => 'en',
-        'options' => ['placeholder' => 'Select a business ...'],
-        'pluginOptions' => [
-            'allowClear' => true
-        ],
-     ]); ?>
+            <?= $form->field($model, 'business_id')->widget(Select2::classname(), [
+                'data' => ArrayHelper::map(BusinessType::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
+                'language' => 'en',
+                'options' => ['placeholder' => 'Select a business ...'],
+                'pluginOptions' => [
+                    'allowClear' => true
+                ],
+            ]); ?>
         </div>
         <div class="col-md-6">
-             <?= $form->field($model, 'country_id')->widget(Select2::classname(), [
-        'data' => ArrayHelper::map(Country::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
-        'language' => 'en',
-        'options' => ['placeholder' => 'Select a Country ...'],
-        'pluginOptions' => [
-            'allowClear' => true
-        ],
-     ]); ?>
+            <?= $form->field($model, 'country_id')->widget(Select2::classname(), [
+                'data' => ArrayHelper::map(Country::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
+                'language' => 'en',
+                'options' => ['placeholder' => 'Select a Country ...'],
+                'pluginOptions' => [
+                    'allowClear' => true
+                ],
+            ]); ?>
         </div>
 
     </div>
 
 
     <?php if ($isUpdate) : ?>
-    <?= $form->field($model, 'status')->dropDownList(
+        <?= $form->field($model, 'status')->dropDownList(
             ArrayHelper::map(ContentStatus::cases(), 'value', function ($row) {
                 return Inflector::titleize($row->value);
             }),

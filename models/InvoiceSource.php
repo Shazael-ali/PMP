@@ -1,0 +1,61 @@
+<?php
+
+namespace app\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "invoice_source".
+ *
+ * @property int $id
+ * @property int $country_id
+ * @property string|null $name
+ * @property int|null $tax
+ * @property int|null $omit_tax
+ * @property string|null $status
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ * @property string|null $created_by
+ * @property string|null $updated_by
+ */
+class InvoiceSource extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'invoice_source';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['country_id'], 'required'],
+            [['country_id', 'tax', 'omit_tax', 'created_at', 'updated_at'], 'integer'],
+            [['name', 'status', 'created_by', 'updated_by'], 'string', 'max' => 255],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'country_id' => 'Country ID',
+            'name' => 'Name',
+            'tax' => 'Tax',
+            'omit_tax' => 'Omit Tax',
+            'status' => 'Status',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+        ];
+    }
+}
