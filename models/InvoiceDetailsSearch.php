@@ -17,8 +17,8 @@ class InvoiceDetailsSearch extends InvoiceDetails
     public function rules()
     {
         return [
-            [['id', 'invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
-            [['item', 'target', 'discount_rate', 'currency', 'created_by', 'updated_by'], 'safe'],
+            [[ 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
+            [['item', 'target', 'discount_rate', 'currency', 'created_by', 'updated_by','invoice_id'], 'safe'],
             [['rate', 'amount'], 'number'],
         ];
     }
@@ -60,7 +60,6 @@ class InvoiceDetailsSearch extends InvoiceDetails
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,
-            'invoice_id' => $this->invoice_id,
             'qty' => $this->qty,
             'discount' => $this->discount,
             'rate' => $this->rate,

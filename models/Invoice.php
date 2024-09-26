@@ -58,12 +58,8 @@ class Invoice extends \yii\db\ActiveRecord
              [['customer_id', 'project_id','invoice_number','status','invoice_date'], 'required'],
               [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
               [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
-
-             [['due_date'], 'compareDates'],
-
-
-
-
+            //   [['due_date'], 'compareDates'],
+              ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'End date must be greater than start date.'],
         ];
     }
 
@@ -87,19 +83,14 @@ class Invoice extends \yii\db\ActiveRecord
         ];
     }
 
-     public function compareDates()
+    public function compareDates()
+    {
+        $due_date = strtotime($this->due_date);
+        $invoice_date = strtotime($this->invoice_date);
+        if (!$this->hasErrors() && $due_date < $invoice_date) {
 
-     {
-
-      $due_date = strtotime($this->due_date);
-      $invoice_date = strtotime($this->invoice_date);
-     if (!$this->hasErrors() && $this->due_date < $this->invoice_date)
-         {
-
-     $this->addError('due_date', 'End date is not valid.');
-
-     }
-
+            $this->addError('due_date', 'End date is not valid.');
+        }
      }
 
 

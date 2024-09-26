@@ -5,6 +5,7 @@ use yii\bootstrap5\LinkPager;
 use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use yii\widgets\Pjax;
 
 /** @var yii\web\View $this */
 /** @var app\models\Invoice $model */
@@ -13,6 +14,11 @@ $this->title = $model->invoice_number;
 $this->params['breadcrumbs'][] = ['label' => 'Invoices', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
+ Pjax::begin([
+ 'id' => 'grid-pjax',
+ 'timeout' => 10000,
+ 'enablePushState' => false, // Disable browser URL change
+ ]);
 ?>
 <div class="invoice-view">
 
@@ -87,38 +93,29 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     'columns' => [
 
+                         'item',
+                         'rate',
+                         'amount',
+                         'tax',
+                         'discount',
+                         'discount_rate',
+                         'currency',
 
-                        'id',
+                        [
+                            'header' => '',
+                            'format' => 'raw',
+                            'value' => function ($model) {
 
-                        // [
-                        //    'attribute'=>'project_id' ,
-                        //    'value' => 'project.quotation.curn_reference'
-                        // ],
-
-                        'phase',
-                        'status',
-                        // [
-                        //     'attribute' => 'created_at',
-                        //     'value' => function ($model) {
-                        //         $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                        //         return $datetime->format('Y-m-d H:i:s');
-                        //     },
-                        // ],
-                        'created_by',
-                        // [
-                        //     'header' => '',
-                        //     'format' => 'raw',
-                        //     'value' => function ($model) {
-
-                        //         return Html::a('View History', ['project-history/view', 'id' => $model->id, 'project' => $model->project_id, 'customer' => $model->project->customer->id], ['class' => 'btn btn-success']);
-                        //     },
-                        // ],
+                                return Html::a('More', ['invoice-details/view', 'id' => $model->id, 'invoice_id' => $model->invoice_id], ['class' => 'btn btn-success']);
+                            },
+                        ],
 
 
                     ],
                 ]);
 
-                ?>
+                 Pjax::end();
+                 ?>
             </div>
 
         </div>
