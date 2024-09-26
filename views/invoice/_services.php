@@ -132,6 +132,7 @@ use yii\helpers\Html;
                </td>
                 <td>
                         <textarea
+                            readonly
                             class="form-control"
                             name = 'Invoice[project][description]'
                             rows="2"
@@ -248,6 +249,7 @@ use yii\helpers\Html;
 
                <td>
                        <textarea
+                            readonly
                            class="form-control"
                            name='Invoice[services][<?= $service['name'] ?>][description]'
                            rows="2"

@@ -55,14 +55,16 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                  ['label' => 'Quotation', 'url' => ['/quotation/index']],
                 ['label' => 'Users', 'url' => ['/user/index']],
                 ['label'=>'Project' ,'url'=>['/project/index']],
+                ['label' =>'Invoice', 'url'=>['/invoice/index']],
                 [
                 'label' => 'More',
                 'items' => [
                 ['label'=>'Business Type', 'url' => '/business-type/index'],
                 ['label'=>'Quotation Type', 'url' => '/quotation-type/index'],
-                ['label'=>'Currency', 'url' => '/currency/index?customer=USD'],
+                ['label'=>'Currency', 'url' => '/currency/index'],
                 ['label'=>'Phases', 'url' => '/phase/index'],
-                ['label'=>'Services','url'=>'/service/index']
+                ['label'=>'Services','url'=>'/service/index'],
+                ['label'=>'Country', 'url' =>'/country/index']
 
                 ],
                 ],

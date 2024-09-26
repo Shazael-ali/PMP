@@ -57,7 +57,8 @@ class ProjectService extends \yii\db\ActiveRecord
     {
         return [
             [['project_id', 'service_id', 'currency_id', 'price', 'duration', 'status', 'start_date'], 'required'],
-            [['start_date','next_due_date','name'], 'safe']
+            [['start_date','next_due_date','name'], 'safe'],
+              ['next_due_date', 'compare', 'compareAttribute' => 'start_date', 'operator' => '>', 'message' => 'next due date  must be greater than start date.'],
 
 
         ];

@@ -24,22 +24,23 @@ use yii\db\Expression;
  * @property string|null $updated_by
  *
  * @property BusinessType $business
+ * @property Country $business
  * @property Contact[] $contacts
  */
 class Customer extends \yii\db\ActiveRecord
 {
     public function behaviors()
     {
-    return [
-    'timestamp' => [
-    'class' => TimestampBehavior::className(),
-    'attributes' => [
-    ActiveRecord::EVENT_BEFORE_INSERT => ['created_at'],
-    ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
-    ],
-    'value' => new Expression('NOW()'),
-    ],
-    ];
+        return [
+            'timestamp' => [
+                'class' => TimestampBehavior::className(),
+                'attributes' => [
+                    ActiveRecord::EVENT_BEFORE_INSERT => ['created_at'],
+                    ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
+                ],
+                'value' => new Expression('NOW()'),
+            ],
+        ];
     }
     public static function tableName()
     {
@@ -52,12 +53,12 @@ class Customer extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name','business_id','code','status'], 'required'],
-            ['name','uppercaseFirstLetter'],
-            ['code','uppercaseLetter'],
+            [['name', 'business_id', 'code', 'status','country_id'], 'required'],
+            ['name', 'uppercaseFirstLetter'],
+            ['code', 'uppercaseLetter'],
 
-            [['lead'],'default','value'=> true],
-            ['code','string', 'min'=>3 ,'max'=>3]
+            [['lead'], 'default', 'value' => true],
+            ['code', 'string', 'min' => 3, 'max' => 3]
         ];
     }
 
@@ -73,6 +74,7 @@ class Customer extends \yii\db\ActiveRecord
             'lead' => 'Lead',
             'status' => 'Status',
             'business_id' => 'Business Type',
+            'country_id' => 'Country Name',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'created_by' => 'Created By',
@@ -90,35 +92,34 @@ class Customer extends \yii\db\ActiveRecord
         return $this->hasOne(BusinessType::class, ['id' => 'business_id']);
     }
 
-    /**
-     * Gets query for [[Contacts]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
+    public function getCountry()
+    {
+        return $this->hasOne(Country::class, ['id' => 'country_id']);
+    }
     public function getContacts()
     {
         return $this->hasMany(Contact::class, ['customer_id' => 'id']);
     }
-  public function getQuotations()
-  {
-  return $this->hasMany(Quotation::class, ['customer_id' => 'id']);
-  }
-  public function getProjects()
-  {
-  return $this->hasMany(Project::class, ['customer_id' => 'id']);
-  }
+    public function getQuotations()
+    {
+        return $this->hasMany(Quotation::class, ['customer_id' => 'id']);
+    }
+    public function getProjects()
+    {
+        return $this->hasMany(Project::class, ['customer_id' => 'id']);
+    }
     public function uppercaseFirstLetter($attribute, $params)
-      {
-      $this->$attribute = ucfirst($this->$attribute);
-      }
-     public function uppercaseLetter($attribute, $params)
-     {
+    {
+        $this->$attribute = ucfirst($this->$attribute);
+    }
+    public function uppercaseLetter($attribute, $params)
+    {
         $this->$attribute = strtoupper($this->$attribute);
     }
     //dep drop function
-public static function getCustomers(){
+    public static function getCustomers()
+    {
 
-    return self::find()->where(['status'=> ContentStatus::ACTIVE])->select(['name','id'])->indexBy('id')->column();
-
-}
+        return self::find()->where(['status' => ContentStatus::ACTIVE])->select(['name', 'id'])->indexBy('id')->column();
+    }
 }

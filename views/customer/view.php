@@ -67,6 +67,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     'status',
                     'business.name',
+                    'country.name',
                     [
                         'attribute' => 'created_at',
                         'value' => function ($model) {

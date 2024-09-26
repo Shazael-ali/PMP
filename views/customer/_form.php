@@ -2,6 +2,7 @@
 
 use app\enums\ContentStatus;
 use app\models\BusinessType;
+use app\models\Country;
 use kartik\select2\Select2;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -35,15 +36,30 @@ use yii\widgets\ActiveForm;
         ]) ?>
     </div>
     <?php endif; ?>
-
-    <?= $form->field($model, 'business_id')->widget(Select2::classname(), [
+    <div class="row">
+        <div class="col-md-6">
+        <?= $form->field($model, 'business_id')->widget(Select2::classname(), [
         'data' => ArrayHelper::map(BusinessType::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
         'language' => 'en',
         'options' => ['placeholder' => 'Select a business ...'],
         'pluginOptions' => [
             'allowClear' => true
         ],
-    ]); ?>
+     ]); ?>
+        </div>
+        <div class="col-md-6">
+             <?= $form->field($model, 'country_id')->widget(Select2::classname(), [
+        'data' => ArrayHelper::map(Country::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
+        'language' => 'en',
+        'options' => ['placeholder' => 'Select a Country ...'],
+        'pluginOptions' => [
+            'allowClear' => true
+        ],
+     ]); ?>
+        </div>
+
+    </div>
+
 
     <?php if ($isUpdate) : ?>
     <?= $form->field($model, 'status')->dropDownList(
