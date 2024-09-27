@@ -28,21 +28,21 @@ use yii\db\Expression;
  */
 class Invoice extends \yii\db\ActiveRecord
 {
-       public function behaviors()
-       {
-       return [
-       'timestamp' => [
-       'class' => TimestampBehavior::className(),
-       'attributes' => [
-       ActiveRecord::EVENT_BEFORE_INSERT => ['created_at', 'updated_at'],
-       ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
-       ],
-       'value' => new Expression('NOW()'),
-       ],
-       ];
-       }
+    public function behaviors()
+    {
+        return [
+            'timestamp' => [
+                'class' => TimestampBehavior::className(),
+                'attributes' => [
+                    ActiveRecord::EVENT_BEFORE_INSERT => ['created_at', 'updated_at'],
+                    ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
+                ],
+                'value' => new Expression('NOW()'),
+            ],
+        ];
+    }
 
-    public  $services ;
+    public  $services;
     public $project_name;
     public static function tableName()
     {
@@ -55,11 +55,11 @@ class Invoice extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-             [['customer_id', 'project_id','invoice_number','status','invoice_date'], 'required'],
-              [['services','project_name','discount','total_amount','sub_total','tax'], 'safe'],
-              [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
+            [['customer_id', 'project_id', 'invoice_source_id', 'invoice_number', 'status', 'invoice_date'], 'required'],
+            [['services', 'project_name', 'discount', 'total_amount', 'sub_total', 'tax'], 'safe'],
+            [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
             //   [['due_date'], 'compareDates'],
-              ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'Due Date must be greater than invoice date.'],
+            ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'Due Date must be greater than invoice date.'],
         ];
     }
 
@@ -76,6 +76,7 @@ class Invoice extends \yii\db\ActiveRecord
             'po' => 'Po',
             'note' => 'Note',
             'invoice_date' => 'Start Date',
+            'invoice_source_id' => 'Source',
             'due_date' => 'due Date',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
@@ -93,7 +94,11 @@ class Invoice extends \yii\db\ActiveRecord
     }
     public function getInvoiceDetails()
     {
-      return $this->hasMany(InvoiceDetails::class, ['invoice_id' => 'id']);
+        return $this->hasMany(InvoiceDetails::class, ['invoice_id' => 'id']);
+    }
+    public function getInvoiceSource()
+    {
+        return $this->hasOne(InvoiceSource::class, ['id' => 'invoice_source_id']);
     }
     public function getProject()
     {
@@ -103,18 +108,17 @@ class Invoice extends \yii\db\ActiveRecord
     public static function getlistOfProject($customer_id)
     {
 
-     $projects = Project::find()
-     ->leftJoin('invoice', 'project.id = invoice.project_id')
-     ->where(['project.customer_id' => $customer_id])
-     ->andWhere(['invoice.id' => null]) // Only include projects without invoices
-     ->select(['project.id', 'project.name'])
-     ->asArray()
-     ->all();
+        $projects = Project::find()
+            ->leftJoin('invoice', 'project.id = invoice.project_id')
+            ->where(['project.customer_id' => $customer_id])
+            ->andWhere(['invoice.id' => null]) // Only include projects without invoices
+            ->select(['project.id', 'project.name'])
+            ->asArray()
+            ->all();
 
-     return $projects;
-
+        return $projects;
     }
-     // update depdrop
+    // update depdrop
     public static function getProjects($customer_id)
     {
         return Project::find()->where(['customer_id' => $customer_id])->select(['project.name', 'project.id'])->indexBy('id')->column();
@@ -122,38 +126,36 @@ class Invoice extends \yii\db\ActiveRecord
 
     public static function getListOfServices($project_id)
     {
-       $services = ProjectService::find()
-        ->innerJoin(['service' => 'service'], 'project_service.service_id = service.id')
-        ->innerJoin(['currency' => 'currency'], 'currency.id = project_service.currency_id')
-        ->where(['project_id' => $project_id])
-        ->select(['service.name', 'service.id', 'price','description','currency.name AS cur'])
-        ->asArray()
-        ->all();
+        $services = ProjectService::find()
+            ->innerJoin(['service' => 'service'], 'project_service.service_id = service.id')
+            ->innerJoin(['currency' => 'currency'], 'currency.id = project_service.currency_id')
+            ->where(['project_id' => $project_id])
+            ->select(['service.name', 'service.id', 'price', 'description', 'currency.name AS cur'])
+            ->asArray()
+            ->all();
 
-     return Json::encode($services);
+        return Json::encode($services);
     }
 
-    public static function getListofInvoiceDetails($invoice_id){
-      $details = InvoiceDetails::find()->where(['invoice_id'=>$invoice_id])->asArray()->all();
-       return Json::encode($details);
+    public static function getListofInvoiceDetails($invoice_id)
+    {
+        $details = InvoiceDetails::find()->where(['invoice_id' => $invoice_id])->asArray()->all();
+        return Json::encode($details);
     }
 
     public static function generateInvoiceNumber()
     {
 
-    $lastInvoice = self::find()->orderBy(['id' => SORT_DESC])->one();
+        $lastInvoice = self::find()->orderBy(['id' => SORT_DESC])->one();
 
-    if ($lastInvoice === null) {
-       $newNumber = 1;
-    } else {
+        if ($lastInvoice === null) {
+            $newNumber = 1;
+        } else {
 
-    $lastNumber = substr($lastInvoice->invoice_number, 4);
-    $newNumber = $lastNumber + 1;
-
+            $lastNumber = substr($lastInvoice->invoice_number, 4);
+            $newNumber = $lastNumber + 1;
+        }
+        // if i have the new number is 5 using str_pad they add 6 zero before this number if up to 7 nothing change
+        return 'INV-' . str_pad($newNumber, 7, '0', STR_PAD_LEFT);
     }
-    // if i have the new number is 5 using str_pad they add 6 zero before this number if up to 7 nothing change
-    return 'INV-' . str_pad($newNumber, 7, '0', STR_PAD_LEFT);
-    }
-
-
 }

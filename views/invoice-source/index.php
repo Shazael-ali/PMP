@@ -28,11 +28,12 @@ $this->params['breadcrumbs'][] = $this->title;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
 
-            'id',
-            'country_id',
-            'name',
+           'name',
+               [
+               'attribute' => 'country_id',
+               'value' => 'country.name'
+               ],
             'tax',
             'omit_tax',
             //'status',

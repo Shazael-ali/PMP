@@ -1,8 +1,10 @@
 <?php
 
+use app\enums\ContentStatus;
 use app\enums\InvoiceStatus;
 use app\models\Customer;
 use app\models\Invoice;
+use app\models\InvoiceSource;
 use kartik\date\DatePicker;
 use kartik\datetime\DateTimePicker;
 use kartik\depdrop\DepDrop;
@@ -70,7 +72,21 @@ use yii\widgets\ActiveForm;
 
         </div>
     </div>
-
+    <div class="row">
+      <div class="col-lg-3">
+         <?= $form->field($model, 'invoice_source_id')->widget(Select2::classname(), [
+                 'data' => ArrayHelper::map(InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
+                'language' => 'en',
+                'options' => [
+                    'placeholder' => 'Select a source ...',
+                ],
+                'pluginOptions' => [
+                    'allowClear' => true,
+                    //'disabled' => !empty($model->invoice_source_id) ? true : false,
+                ],
+            ]); ?>
+      </div>
+    </div>
 
     <div class="row">
         <div class="col-md-6">

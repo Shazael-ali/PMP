@@ -37,6 +37,8 @@ class InvoiceSource extends \yii\db\ActiveRecord
             [['country_id'], 'required'],
             [['country_id', 'tax', 'omit_tax', 'created_at', 'updated_at'], 'integer'],
             [['name', 'status', 'created_by', 'updated_by'], 'string', 'max' => 255],
+              // validates if age is greater than or equal to 30
+              ['tax', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
         ];
     }
 
@@ -47,9 +49,9 @@ class InvoiceSource extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'country_id' => 'Country ID',
-            'name' => 'Name',
-            'tax' => 'Tax',
+            'country_id' => 'Country Name',
+            'name' => 'Source',
+            'tax' => 'Tax  %',
             'omit_tax' => 'Omit Tax',
             'status' => 'Status',
             'created_at' => 'Created At',
@@ -58,4 +60,9 @@ class InvoiceSource extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
         ];
     }
+
+        public function getCountry()
+        {
+        return $this->hasOne(Country::class, ['id' => 'country_id']);
+        }
 }

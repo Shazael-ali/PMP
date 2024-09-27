@@ -34,7 +34,11 @@ use yii\widgets\ActiveForm;
     </div>
     <div class="row">
 
-        <div class="col-md-6"> <?= $form->field($model, 'tax')->textInput(['type'=>'number','min'=>'0','placeholder'=>'type only positive number']) ?></div>
+        <div class="col-md-6">
+
+            <?= $form->field($model, 'tax')->textInput(['type'=>'number','min'=>'0','placeholder'=>'type only positive number']) ?>
+
+        </div>
         <div class="col-md-6">
 
             <?php if ($isUpdate): ?>

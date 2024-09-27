@@ -24,7 +24,7 @@ use yii\db\Expression;
  * @property string|null $updated_by
  *
  * @property BusinessType $business
- * @property Country $business
+ * @property Country $country
  * @property Contact[] $contacts
  */
 class Customer extends \yii\db\ActiveRecord
