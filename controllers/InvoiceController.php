@@ -316,18 +316,21 @@ class InvoiceController extends Controller
        }
 
 
-    public function actionGetInvoiceDetails($invoice_id, $project_id)
+    public function actionGetInvoiceDetails($invoice_id, $project_id,$customer_id ,$source_id)
     {
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
         $invoiceDetails = Invoice::getListofInvoiceDetails($invoice_id);
-        //   $taxInfo = $this->getTax($customer_id ,$source_id);
+           $taxInfo = $this->getTax($customer_id ,$source_id);
 
 
         return $this->renderPartial('_services', [
             'services' => $services,
             'project' => $project,
-            'invoiceDetails' => $invoiceDetails
+            'invoiceDetails' => $invoiceDetails,
+             'tax' => $taxInfo['tax'],
+             'omit_tax' => $taxInfo['omit_tax']
+
         ]);
     }
 }

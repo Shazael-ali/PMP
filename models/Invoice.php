@@ -60,6 +60,7 @@ class Invoice extends \yii\db\ActiveRecord
             [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
             //   [['due_date'], 'compareDates'],
             ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'Due Date must be greater than invoice date.'],
+             ['discount', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
         ];
     }
 

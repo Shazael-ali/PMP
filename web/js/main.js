@@ -22,9 +22,6 @@ $("#sub_project,#cus-id, #invoice-invoice_source_id").on("select2:select", funct
 	const customerId = $("#cus-id").val()
     const sourceId = $("#invoice-invoice_source_id").val()
 
-    console.log(`customer:${customerId}`)
-    console.log(`Source:${sourceId}`)
-    console.log(`project:${projectId}`)
 
 	if (projectId && customerId && sourceId) {
 		$.ajax({
@@ -48,97 +45,42 @@ $("#sub_project,#cus-id, #invoice-invoice_source_id").on("select2:select", funct
 
 $(document).ready(function () {
     const projectId = $("#sub_project").val()
+    const customerId = $("#cus-id").val()
+	const sourceId = $("#invoice-invoice_source_id").val()
 
-    if (projectId) {
-        const urlParams = new URLSearchParams(window.location.search)
-        const invoice_id = urlParams.get("id")
-        console.log(invoice_id)
+    if (projectId && sourceId && customerId) {
+			const urlParams = new URLSearchParams(window.location.search)
+			const invoice_id = urlParams.get("id")
+			console.log(invoice_id)
 
-        //load the invoice details
-        loadSelectedService(invoice_id, projectId)
-    } else {
-        $("#services-container").html("This Project has no data selected")
-    }
+			//load the invoice details
+			loadSelectedService(invoice_id, projectId, sourceId, customerId)
+		} else {
+			$("#services-container").html("This Project has no data selected")
+		}
 
-    function loadSelectedService(invoiceId, projectId) {
+    function loadSelectedService(invoiceId, projectId,sourceId,customerId) {
 
 
         $.ajax({
-            url: '/invoice/get-invoice-details',
-            type: 'GET',
-            data: {
-                invoice_id: invoiceId,
-                project_id: projectId
-            },
-            success: function (response) {
-                $("#services-container").html(response)
-            },
-        })
+					url: "/invoice/get-invoice-details",
+					type: "GET",
+					data: {
+						invoice_id: invoiceId,
+						project_id: projectId,
+						source_id: sourceId,
+						customer_id: customerId,
+					},
+					success: function (response) {
+						$("#services-container").html(response)
+					},
+				})
     }
 
 
 })
 
-// let taxResponse = 0 ;
-// $("#cus-id, #invoice-invoice_source_id").on("select2:select", function () {
-// 	const customerId = $("#cus-id").val()
-// 	const sourceId = $("#invoice-invoice_source_id").val()
 
-// 	if (customerId && sourceId) {
-// 		$.ajax({
-// 			url: "/invoice/get-tax",
-// 			type: "GET",
-// 			data: {
-// 				customer_id: customerId,
-// 				source_id: sourceId,
-// 			},
-// 			success: function (response) {
-//                 console.log("request success")
-//                 taxResponse = response;
-// 				console.log(response)
-// 			},
-// 		})
-// 		console.log(`Customer: ${customerId}`)
-// 		console.log(`Source: ${sourceId}`)
-// 	}
-// })
-
-// console.log(`tax response:${taxResponse}`)
-
-// async function getTax(customerId, sourceId) {
-// 	const response = await fetch(`/invoice/get-tax?customer_id=${customerId}&source_id=${sourceId}`,
-// 	)
-// 	return response.json() // Assuming the server returns JSON data
-// }
-// let tax = null
-// $("#cus-id, #invoice-invoice_source_id").on("select2:select",
-// 	async function () {
-// 		const customerId = $("#cus-id").val()
-// 		const sourceId = $("#invoice-invoice_source_id").val()
-
-// 		if (customerId && sourceId) {
-// 			try {
-// 				const taxResponse = await getTax(customerId, sourceId)
-//                 console.log(`Tax Response: ${taxResponse.tax}`)
-//                 tax = taxResponse.tax
-//                 getResponseTax()
-//                  // document.getElementByClassName("taxValue").value = "test"
-//                $(".taxValue").innerText= tax
-
-// 			} catch (error) {
-// 				console.error("Error fetching tax data:", error)
-// 			}
-// 		}
-
-// 		console.log(`Customer: ${customerId}`)
-// 		console.log(`Source: ${sourceId}`)
-// 	},
-// )
-
-// function getResponseTax() {
-// 	console.log(`Global Tax Value: ${tax}`)
-// 	// Now you can use the global `tax` value in this function or any other function
-// }
 
 
 // the right one
@@ -213,10 +155,8 @@ const calculateAmount = (element) => {
 
     // After calculating the amount, update the total
     updateTotalAmount()
-   // ClearTax()
+
 }
-
-
 
 
 const updateTotalAmount = () => {
@@ -296,7 +236,7 @@ const updateTotalAmount = () => {
     // Update invoice-level tax field
     document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
 
-
+     console.log(`discount:${invoiceDiscount}`)
     // Apply invoice-level discount (if any)
     if (invoiceDiscount) {
         totalAmount -= invoiceDiscount
@@ -306,16 +246,76 @@ const updateTotalAmount = () => {
     document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
 }
 
-// const ClearTax = (element) => {
-//     const row = element.closest("tr")
+let previousTaxValue = null;
 
-//     const clearTaxInput = row.querySelector(".clearTax")
-//     const taxInput = row.querySelector(".tax")
-//     if (taxInput) {
-//         taxInput.value = ""
-//     }
+const clearTaxInput = (element) => {
+	const row = element.closest("tr")
+	const taxInput = row.querySelector(".tax")
+    const clearButton = row.querySelector(".clear-tax-btn")
 
-// }
+
+	// Store the previous tax value
+	previousTaxValue = taxInput.value
+
+    taxInput.value = 0 // Clear the input value
+
+	// Show the undo button
+	const undoButton = row.querySelector(".undo-tax-btn")
+	undoButton.style.display = "inline-block" // Make the undo button visible
+	clearButton.style.display = "none"
+
+	// Update the total amount after clearing the tax
+    updateTotalAmount()
+    calculateAmount(element)
+};
+
+const undoTaxInput = (element) => {
+    const row = element.closest("tr");
+    const taxInput = row.querySelector(".tax");
+    const clearButton = row.querySelector(".clear-tax-btn")
+
+
+    if (previousTaxValue !== null) {
+        // Restore the previous tax value
+        console.log(previousTaxValue);
+        taxInput.value = previousTaxValue;
+
+        // Hide the undo button after restoring
+        const undoButton = row.querySelector(".undo-tax-btn");
+        undoButton.style.display = "none"; // Hide the undo button
+        clearButton.style.display = "inline-block";
+
+
+        // Update the total amount after restoring the tax
+        updateTotalAmount();
+        calculateAmount(element);
+    }
+};
+
+
+// tax button event listner
+const initializeEventListeners = () => {
+    // clear tax button
+      document.querySelectorAll(".clear-tax-btn").forEach((button) => {
+		 button.addEventListener("click", (event) => {
+			ClearTax(event.target) // Call the function with the clicked button
+		})
+	})
+    // undo tax button
+    document.querySelectorAll(".undo-tax-btn").forEach((button) => {
+        button.addEventListener("click", (event) => undoTaxInput(event.target));
+    });
+};
+
+
+
+positiveNumber = (input) => {
+	if (input.value < 0) {
+		alert("The value must be a positive number.")
+		input.value = ""
+	}
+}
+
 
 // let checkedAmounts = []
 // let subTotal = 0

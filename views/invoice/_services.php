@@ -21,6 +21,11 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
 <p><strong>Tax:</strong> <?= $tax ?>%</p>
 
 <p><strong>Omit Tax:</strong> <?= $omit_tax ? 'Yes' : 'No' ?></p>
+ <input
+     type="hidden"
+     class="original_tax"
+     value=<?= $tax ?>
+ >
 <div class='my-3'>
     <p>
     <h1>Invoice Details :</h1>
@@ -113,19 +118,31 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                         <td>
                             <div class="row">
                                 <div class='col-md-6'>
+
                                     <input
                                         readonly
                                         class="form-control tax"
                                         name="Invoice[project][tax]"
-                                        value=<?= $tax ?>>
+                                        value="<?= $invoiceDetails['project:' . $project->id]['tax']??$invoiceDetails['project:' . $project->id]['tax']?? $tax ?>"
+
+                                        >
                                 </div>
                                 <div class='col-md-6'>
                                     <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
+
                                         <button
                                             type="button"
-                                            class="btn btn-success clearTax" onclick="ClearTax(this)">Clear</button>
+                                            class="btn btn-success clear-tax-btn"
+                                            onclick="clearTaxInput(this)">Clear</button>
 
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-warning undo-tax-btn"
+                                            style="display: none;"
+                                            onclick=undoTaxInput(this)>Undo</button>
                                     <?php endif ?>
+
                                 </div>
                             </div>
                         </td>
@@ -226,6 +243,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                             <td>
                                 <div class="row">
                                     <div class='col-md-6'>
+
                                         <input
                                             readonly
                                             class="form-control tax"
@@ -234,10 +252,18 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     </div>
                                     <div class='col-md-6'>
                                         <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
+
                                             <button
                                                 type="button"
-                                                class="btn btn-success clearTax" onclick="ClearTax(this)">Clear</button>
+                                                class="btn btn-success clear-tax-btn"
+                                                onclick="clearTaxInput(this)">Clear</button>
 
+
+                                            <button
+                                                type="button"
+                                                class="btn btn-warning undo-tax-btn"
+                                                style="display: none;"
+                                                onclick=undoTaxInput(this)>Undo</button>
                                         <?php endif ?>
                                     </div>
                                 </div>

@@ -82,7 +82,7 @@ use yii\widgets\ActiveForm;
                 ],
                 'pluginOptions' => [
                     'allowClear' => true,
-                    //'disabled' => !empty($model->invoice_source_id) ? true : false,
+                    'disabled' => !empty($model->invoice_source_id) ? true : false,
                 ],
             ]); ?>
       </div>
