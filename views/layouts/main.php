@@ -64,8 +64,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                 ['label'=>'Currency', 'url' => '/currency/index'],
                 ['label'=>'Phases', 'url' => '/phase/index'],
                 ['label'=>'Services','url'=>'/service/index'],
-                ['label'=>'Country', 'url' =>'/country/index']
-
+                ['label'=>'Country', 'url' =>'/country/index'],
+                ['label'=>'Invoice Source','url'=>'/invoice-source/index']
                 ],
                 ],
                 Yii::$app->user->isGuest

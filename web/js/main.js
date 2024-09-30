@@ -17,14 +17,24 @@ $(document).on("click", ".update-modal-link", function (e) {
 
 
 
-$("#sub_project").on("select2:select", function () {
-    const projectId = $(this).val()
-	console.log(projectId)
-	if (projectId) {
+$("#sub_project,#cus-id, #invoice-invoice_source_id").on("select2:select", function () {
+    const projectId = $("#sub_project").val()
+	const customerId = $("#cus-id").val()
+    const sourceId = $("#invoice-invoice_source_id").val()
+
+    console.log(`customer:${customerId}`)
+    console.log(`Source:${sourceId}`)
+    console.log(`project:${projectId}`)
+
+	if (projectId && customerId && sourceId) {
 		$.ajax({
 			url: "/invoice/get-services",
 			type: "GET",
-			data: { project_id: projectId },
+			data: {
+				project_id: projectId,
+				customer_id: customerId,
+				source_id: sourceId,
+			},
 			success: function (response) {
 				$("#services-container").html(response)
 			},
@@ -34,38 +44,101 @@ $("#sub_project").on("select2:select", function () {
 	}
 })
 
+
+
 $(document).ready(function () {
-	const projectId = $("#sub_project").val()
+    const projectId = $("#sub_project").val()
 
-	if (projectId) {
-		const urlParams = new URLSearchParams(window.location.search)
-		const invoice_id = urlParams.get("id")
-		console.log(invoice_id)
+    if (projectId) {
+        const urlParams = new URLSearchParams(window.location.search)
+        const invoice_id = urlParams.get("id")
+        console.log(invoice_id)
 
-		//load the invoice details
-        loadSelectedService(invoice_id,projectId)
-	} else {
-		$("#services-container").html("This Project has no data selected")
-	}
+        //load the invoice details
+        loadSelectedService(invoice_id, projectId)
+    } else {
+        $("#services-container").html("This Project has no data selected")
+    }
 
-    function loadSelectedService (invoiceId, projectId) {
+    function loadSelectedService(invoiceId, projectId) {
 
 
-	        $.ajax({
-	            url: '/invoice/get-invoice-details',
-	            type: 'GET',
-	            data: { invoice_id: invoiceId,project_id:projectId},
-	            success: function (response) {
-	                $("#services-container").html(response)
-	            },
-	        })
-	    }
+        $.ajax({
+            url: '/invoice/get-invoice-details',
+            type: 'GET',
+            data: {
+                invoice_id: invoiceId,
+                project_id: projectId
+            },
+            success: function (response) {
+                $("#services-container").html(response)
+            },
+        })
+    }
 
 
 })
 
+// let taxResponse = 0 ;
+// $("#cus-id, #invoice-invoice_source_id").on("select2:select", function () {
+// 	const customerId = $("#cus-id").val()
+// 	const sourceId = $("#invoice-invoice_source_id").val()
 
+// 	if (customerId && sourceId) {
+// 		$.ajax({
+// 			url: "/invoice/get-tax",
+// 			type: "GET",
+// 			data: {
+// 				customer_id: customerId,
+// 				source_id: sourceId,
+// 			},
+// 			success: function (response) {
+//                 console.log("request success")
+//                 taxResponse = response;
+// 				console.log(response)
+// 			},
+// 		})
+// 		console.log(`Customer: ${customerId}`)
+// 		console.log(`Source: ${sourceId}`)
+// 	}
+// })
 
+// console.log(`tax response:${taxResponse}`)
+
+// async function getTax(customerId, sourceId) {
+// 	const response = await fetch(`/invoice/get-tax?customer_id=${customerId}&source_id=${sourceId}`,
+// 	)
+// 	return response.json() // Assuming the server returns JSON data
+// }
+// let tax = null
+// $("#cus-id, #invoice-invoice_source_id").on("select2:select",
+// 	async function () {
+// 		const customerId = $("#cus-id").val()
+// 		const sourceId = $("#invoice-invoice_source_id").val()
+
+// 		if (customerId && sourceId) {
+// 			try {
+// 				const taxResponse = await getTax(customerId, sourceId)
+//                 console.log(`Tax Response: ${taxResponse.tax}`)
+//                 tax = taxResponse.tax
+//                 getResponseTax()
+//                  // document.getElementByClassName("taxValue").value = "test"
+//                $(".taxValue").innerText= tax
+
+// 			} catch (error) {
+// 				console.error("Error fetching tax data:", error)
+// 			}
+// 		}
+
+// 		console.log(`Customer: ${customerId}`)
+// 		console.log(`Source: ${sourceId}`)
+// 	},
+// )
+
+// function getResponseTax() {
+// 	console.log(`Global Tax Value: ${tax}`)
+// 	// Now you can use the global `tax` value in this function or any other function
+// }
 
 
 // the right one
@@ -74,33 +147,36 @@ let subTotal = 0
 
 
 const calculateAmount = (element) => {
-	const row = element.closest("tr")
-	const checkboxEl = row.querySelector(".checkbox")
-	const qtyInput = row.querySelector(".qty")
-	const rateElement = parseFloat(row.querySelector(".rate").value) || 0
-	const discountInput = row.querySelector(".discount")
-	const rateDiscountEl = row.querySelector(".discount-value")
-	const unitEl = row.querySelector(".unit")
-	const taxInput = row.querySelector(".tax")
-	const amountInput = row.querySelector(".amount")
+    const row = element.closest("tr")
+    const checkboxEl = row.querySelector(".checkbox")
+    const qtyInput = row.querySelector(".qty")
+    const rateElement = parseFloat(row.querySelector(".rate").value) || 0
+    const discountInput = row.querySelector(".discount")
+    const rateDiscountEl = row.querySelector(".discount-value")
+    const unitEl = row.querySelector(".unit")
+    const taxInput = row.querySelector(".tax")
 
-	// Invoice forms
-	let subtotale = document.querySelector(".invoice_Subtotal")
-	let amountTax = document.querySelector(".invoice_tax")
-	let invoiceTotal = document.querySelector(".invoice_total")
-	let invoiceDiscount = document.querySelector("#invoice-discount")
 
-	// Helper function to calculate tax
-	const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
 
-	let qty = parseFloat(qtyInput.value) || 0
-	let amount = rateElement * qty
-	let taxAmount = 0
+    const amountInput = row.querySelector(".amount")
 
-	// Update the initial amount in the input
-	amountInput.value = amount.toLocaleString()
+    // Invoice forms
+    let subtotale = document.querySelector(".invoice_Subtotal")
+    let amountTax = document.querySelector(".invoice_tax")
+    let invoiceTotal = document.querySelector(".invoice_total")
+    let invoiceDiscount = document.querySelector("#invoice-discount")
 
-	// Discount handling
+    // Helper function to calculate tax
+    const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
+
+    let qty = parseFloat(qtyInput.value) || 0
+    let amount = rateElement * qty
+    let taxAmount = 0
+
+    // Update the initial amount in the input
+    amountInput.value = amount.toLocaleString()
+
+    // Discount handling
     if (discountInput.value) {
         const discountValue = discountInput.value.trim()
         const firstChar = discountValue[0]
@@ -127,111 +203,119 @@ const calculateAmount = (element) => {
         rateDiscountEl.innerText = ""
     }
 
-	// Tax handling
-	const taxRate = parseFloat(taxInput.value) || 0
-	if (taxRate > 0) {
-		taxAmount = calculateTax(amount, taxRate)
-		amount += taxAmount
-		amountInput.value = amount.toLocaleString()
-	}
+    // Tax handling
+    const taxRate = parseFloat(taxInput.value) || 0
+    if (taxRate > 0) {
+        taxAmount = calculateTax(amount, taxRate)
+        amount += taxAmount
+        amountInput.value = amount.toLocaleString()
+    }
 
-	// After calculating the amount, update the total
-	updateTotalAmount()
+    // After calculating the amount, update the total
+    updateTotalAmount()
+   // ClearTax()
 }
 
 
 
 
 const updateTotalAmount = () => {
-	let totalAmount = 0
-	let subTotal = 0
-	let invoiceTax = 0
-	let invoiceDiscount = parseFloat(document.querySelector(".invoice_discount").value) || 0
+    let totalAmount = 0
+    let subTotal = 0
+    let invoiceTax = 0
+    let invoiceDiscount = parseFloat(document.querySelector(".invoice_discount").value) || 0
 
-	let rows = document.querySelectorAll("tr") // Select all rows
+    let rows = document.querySelectorAll("tr") // Select all rows
 
-	let anyCheckboxChecked = Array.from(rows).some(
-		(row) => row.querySelector(".checkbox")?.checked,
-	) // Check if any checkbox is checked
+    let anyCheckboxChecked = Array.from(rows).some(
+        (row) => row.querySelector(".checkbox")?.checked,
+    ) // Check if any checkbox is checked
 
-	if (!anyCheckboxChecked) {
-		// If no checkbox is checked, reset all fields
-		document.querySelector(".invoice_tax").value = "0.0"
-		document.querySelector(".invoice_discount").value = ""
-		document.querySelector(".invoice_total").value = "0.0"
-		document.querySelector(".invoice_Subtotal").value = "0.0"
-		return // Exit early
-	}
+    if (!anyCheckboxChecked) {
+        // If no checkbox is checked, reset all fields
+        document.querySelector(".invoice_tax").value = "0.0"
+        document.querySelector(".invoice_discount").value = ""
+        document.querySelector(".invoice_total").value = "0.0"
+        document.querySelector(".invoice_Subtotal").value = "0.0"
 
-	rows.forEach((row) => {
-		const checkbox = row.querySelector(".checkbox")
-		const taxInput = row.querySelector(".tax")
-		const rateInput = row.querySelector(".rate")
+        return // Exit early
+    }
 
-		if (checkbox && checkbox.checked) {
-			const qtyInput = row.querySelector(".qty")
-			const discountInput = row.querySelector(".discount")
-			const unitEl = row.querySelector(".unit")
-			const amountInput = row.querySelector(".amount")
+    rows.forEach((row) => {
+        const checkbox = row.querySelector(".checkbox")
+        const taxInput = row.querySelector(".tax")
+        const rateInput = row.querySelector(".rate")
 
-			let qty = parseFloat(qtyInput.value) || 0
-			let rate = parseFloat(rateInput.value) || 0
+        if (checkbox && checkbox.checked) {
+            const qtyInput = row.querySelector(".qty")
+            const discountInput = row.querySelector(".discount")
+            const unitEl = row.querySelector(".unit")
+            const amountInput = row.querySelector(".amount")
 
-			// Calculate row subtotal (before discount)
-			let rowSubtotal = rate * qty
+            let qty = parseFloat(qtyInput.value) || 0
+            let rate = parseFloat(rateInput.value) || 0
 
-			// Handle discount
-			if (discountInput && unitEl) {
-				const discountValue = discountInput.value.trim()
-				let discount = parseFloat(discountValue) || 0
+            // Calculate row subtotal (before discount)
+            let rowSubtotal = rate * qty
 
-				// Check if discount is percentage or flat
+            // Handle discount
+            if (discountInput && unitEl) {
+                const discountValue = discountInput.value.trim()
+                let discount = parseFloat(discountValue) || 0
+
+                // Check if discount is percentage or flat
                 if (unitEl.value === "%") {
                     discount = (discount / 100) * rowSubtotal
                 }
 
-				// Apply discount
-				rowSubtotal += discount
-			}
+                // Apply discount
+                rowSubtotal += discount
+            }
 
-			// Add the row subtotal to the total subtotal
-			subTotal += rowSubtotal
+            // Add the row subtotal to the total subtotal
+            subTotal += rowSubtotal
 
             // Calculate tax only if tax rate is greater than 0
             let tax = 0
-			const taxRate = parseFloat(taxInput?.value) || 0
-			if (taxRate > 0) {
-				tax = (rowSubtotal * taxRate) / 100
-				invoiceTax += rowSubtotal+ tax // Add tax for this row to the total tax
-			}
+            const taxRate = parseFloat(taxInput?.value) || 0
+            if (taxRate > 0) {
+                tax = (rowSubtotal * taxRate) / 100
+                invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
+            }
 
-			// Add the subtotal + tax to the total amount
-			totalAmount += rowSubtotal + tax
+            // Add the subtotal + tax to the total amount
+            totalAmount += rowSubtotal + tax
 
 
-		}
-	})
+        }
+    })
 
-	// Update subtotal and total fields
-	document.querySelector(".invoice_Subtotal").value = subTotal.toLocaleString()
+    // Update subtotal and total fields
+    document.querySelector(".invoice_Subtotal").value = subTotal.toLocaleString()
 
-	// Update invoice-level tax field
-	document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
+    // Update invoice-level tax field
+    document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
 
-	// Apply invoice-level discount (if any)
-	if (invoiceDiscount) {
-		totalAmount -= invoiceDiscount
-	}
 
-	// Update the total amount field
-	document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
-}
-positiveNumber = (input) => {
-    if (input.value < 0) {
-       alert("The value must be a positive number.")
-       input.value = ""
+    // Apply invoice-level discount (if any)
+    if (invoiceDiscount) {
+        totalAmount -= invoiceDiscount
     }
+
+    // Update the total amount field
+    document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
 }
+
+// const ClearTax = (element) => {
+//     const row = element.closest("tr")
+
+//     const clearTaxInput = row.querySelector(".clearTax")
+//     const taxInput = row.querySelector(".tax")
+//     if (taxInput) {
+//         taxInput.value = ""
+//     }
+
+// }
 
 // let checkedAmounts = []
 // let subTotal = 0

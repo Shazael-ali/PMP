@@ -15,6 +15,7 @@ use app\models\Invoice;
 use app\models\InvoiceDetails;
 use app\models\InvoiceDetailsSearch;
 use app\models\InvoiceSearch;
+use app\models\InvoiceSource;
 use app\models\Project;
 use app\models\ProjectService;
 use app\models\Service;
@@ -276,24 +277,51 @@ class InvoiceController extends Controller
         return ['output' => '', 'selected' => ''];
     }
 
-    public function actionGetServices($project_id)
+// ajax requests
+    public function actionGetServices($project_id,$customer_id,$source_id)
     {
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
+        $taxInfo = $this->getTax($customer_id ,$source_id);
 
 
         return $this->renderPartial('_services', [
             'services' => $services,
-            'project' => $project
+            'project' => $project,
+            'tax' => $taxInfo['tax'],
+            'omit_tax' => $taxInfo['omit_tax']
 
         ]);
     }
+
+       public function getTax($customer_id, $source_id)
+       {
+
+       $customer = Customer::findOne($customer_id);
+       $InvoiceSource = InvoiceSource::findOne($source_id);
+
+
+       if (!empty($InvoiceSource->country->name) && !empty($customer->country->name)) {
+
+       return ($InvoiceSource->country->name === $customer->country->name)
+       ? [
+       'tax' => $InvoiceSource->tax,
+       'omit_tax' => $InvoiceSource->omit_tax
+       ]
+       : ['tax' => 0, 'omit_tax' => null];
+       }
+
+       // Default return if country names are not available
+       return ['tax' => 0, 'omit_tax' => null];
+       }
+
 
     public function actionGetInvoiceDetails($invoice_id, $project_id)
     {
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
         $invoiceDetails = Invoice::getListofInvoiceDetails($invoice_id);
+        //   $taxInfo = $this->getTax($customer_id ,$source_id);
 
 
         return $this->renderPartial('_services', [
