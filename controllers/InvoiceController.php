@@ -78,10 +78,9 @@ class InvoiceController extends Controller
                     echo '</pre>';
 
 
-
                     // Handling project details
-                    if (isset($project['name'])) {
-                        $projectObject = $this->findProject($project['name']);
+                    if (isset($project['target'])) {
+
 
                         $invoiceDetails = new InvoiceDetails();
                         $invoiceDetails->invoice_id = $model->id;
@@ -105,8 +104,8 @@ class InvoiceController extends Controller
                     foreach ($services as $serviceName => $serviceDetails) {
 
                         echo $serviceName;
-                        if (isset($serviceDetails['name'])) {
-                            $service = $this->findService($serviceDetails['name']);
+                        if (isset($serviceDetails['target'])) {
+
                             $invoiceDetails = new InvoiceDetails();
                             $invoiceDetails->invoice_id = $model->id;
                             $invoiceDetails->item = $serviceDetails['name'];
@@ -253,44 +252,46 @@ class InvoiceController extends Controller
         throw new NotFoundHttpException('The requested page does not exist.');
     }
 
-    private function findService($name)
-    {
-        $service = ProjectService::find()
-            ->innerJoin('service', 'project_service.service_id = service.id')
-            ->innerJoin('currency', 'project_service.currency_id = currency.id')
-            ->where(['service.name' => $name])
-            ->select([
-                'service.name as name',
-                'project_service.price',
-                'currency.name as currency_name'
-            ])->asArray()->one();
-        \var_dump($service);
-        $resultObject = (object) $service;
-        \var_dump($resultObject);
+    // private function findService($name)
+    // {
+    //     $service = ProjectService::find()
+    //         ->innerJoin('service', 'project_service.service_id = service.id')
+    //         ->innerJoin('currency', 'project_service.currency_id = currency.id')
+    //         ->where(['service.name' => $name])
+    //         ->select([
+    //             'service.name as name',
+    //             'project_service.price',
+    //             'currency.name as currency_name'
+    //         ])->asArray()->one();
+    //     \var_dump($service);
+    //     $resultObject = (object) $service;
+    //     \var_dump($resultObject);
 
 
 
-        return $resultObject;
-    }
-    private function findProject($name)
-    {
-        return Project::find()->where(['name' => $name])->one();
-    }
+    //     return $resultObject;
+    // }
+    // private function findProject($name)
+    // {
+    //     return Project::find()->where(['name' => $name])->one();
+    // }
 
     public function createInvoiceItem($newItems,$model){
 
 
        foreach($newItems as $item){
-       var_dump($item['target']);
+         var_dump($item);
 
-      \Yii::$app->db->createCommand()->delete('invoice_details', [
-      'invoice_id' => $model->id,
-      'target' => $item['target']
-      ])->execute();
+          \Yii::$app->db->createCommand()->delete('invoice_details', [
+           'invoice_id' => $model->id,
+           'item' => $item['name']
+           ])->execute();
+       }
 
+     foreach($newItems as $item){
+       // var_dump($item['target']);
+       if (isset($item['target'])) {
 
-       var_dump($item);
-       if (isset($item['name'])) {
         echo 'create new one';
              $invoiceDetail = new InvoiceDetails();
              $invoiceDetail->invoice_id = $model->id;
@@ -313,7 +314,8 @@ class InvoiceController extends Controller
        }
 
     }
-   //  die();
+    die();
+
 
     }
     // drop dep project

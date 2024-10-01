@@ -57,13 +57,16 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 oninput="calculateAmount(this.closest('tr'))"
                                 onchange="updateTotalAmount()"
                                 type="checkbox"
-                                name="Invoice[project][name]"
-                                value="<?= $project->name ?>"
-                                <?= (isset($invoiceDetails['project:' . $project->id])) ? 'checked' : ''; ?>>
+                                name="Invoice[project][target]"
+                                value="<?= $invoiceDetails['target'] ?? 'project:' . $project->id ?>"
+                                <?= (isset($invoiceDetails['project:' . $project->id])) ? 'checked' : ''; ?>
+                                >
+
                             <input
                                 type="hidden"
-                                name="Invoice[project][target]"
-                                value="<?= $invoiceDetails['target'] ?? 'project:' . $project->id ?>">
+                                 name="Invoice[project][name]"
+                                value="<?= $project->name ?>">
+
                         </td>
                         <td>
                             <label class="form-check-label" for="service-<?= htmlspecialchars($project->id) ?>">
@@ -181,16 +184,17 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 <input
                                     class="form-check-input checkbox"
                                     type="checkbox"
-                                    name="Invoice[services][<?= $service['name'] ?>][name]"
-                                    value="<?= $service['name'] ?>"
+                                    name="Invoice[services][<?= $service['name'] ?>][target]"
+                                       value="service:<?= $service['id'] ?>"
 
                                     oninput="calculateAmount(this.closest('tr'))"
                                     id="service-<?= $service['id'] ?>"
                                     <?= (isset($invoiceDetails['service:' . $service['id']])) ? 'checked' : ''; ?>>
                                 <input
                                     type="hidden"
-                                    name="Invoice[services][<?= $service['name'] ?>][target]"
-                                    value="service:<?= $service['id'] ?>">
+                                    name="Invoice[services][<?= $service['name'] ?>][name]"
+                                    value="<?= $service['name'] ?>">
+
                             </td>
                             <td>
                                 <label class="form-check-label" for="service-<?= htmlspecialchars($service['name']) ?>">
