@@ -289,7 +289,7 @@ class InvoiceController extends Controller
        }
 
      foreach($newItems as $item){
-       // var_dump($item['target']);
+
        if (isset($item['target'])) {
 
         echo 'create new one';
