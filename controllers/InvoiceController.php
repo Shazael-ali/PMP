@@ -154,6 +154,7 @@ class InvoiceController extends Controller
                 $model->sub_total = str_replace(',', '', $model->sub_total);
                 $model->tax = str_replace(',', '', $model->tax);
                 if($model->save()){
+
                         $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
                         $existingItems = array_column($items, 'target'); // Get current items form database
 
@@ -174,7 +175,7 @@ class InvoiceController extends Controller
                         if (!in_array($item->target, $newItems)) {
                         \Yii::$app->db->createCommand()->delete('invoice_details', [
                         'invoice_id' => $model->id,
-                        'item' => $item->item
+                        'target' => $item->target
                         ])->execute();
                         }
                         }

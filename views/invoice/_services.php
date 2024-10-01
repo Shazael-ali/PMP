@@ -54,7 +54,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                             <!-- Checkbox for the project -->
                             <input
                                 class="form-check-input checkbox"
-                                oninput="calculateAmount(this)"
+                                oninput="calculateAmount(this.closest('tr'))"
                                 onchange="updateTotalAmount()"
                                 type="checkbox"
                                 name="Invoice[project][name]"
@@ -78,7 +78,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 name="Invoice[project][qty]"
                                 min="1"
                                 value="<?= $invoiceDetails['project:' . $project->id]['qty'] ?? $invoiceDetails['project:' . $project->id]['qty'] ?? 1 ?>"
-                                oninput="calculateAmount(this)" />
+                                oninput="calculateAmount(this.closest('tr'))" />
                         </td>
                         <td style="width:145px">
                             <?= number_format($project->quotation->getLatestVersion()->amount) ?>
@@ -97,11 +97,11 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                         class="form-control w-50 discount"
                                         name="Invoice[project][discount]"
                                         value="<?= $invoiceDetails['project:' . $project->id]['discount'] ?? '' ?>"
-                                        oninput="calculateAmount(this)" />
+                                        oninput="calculateAmount(this.closest('tr'))" />
                                     <select
                                         class="form-select w-50 ms-1 unit"
                                         name="Invoice[project][discount_rate]"
-                                        oninput="calculateAmount(this)">
+                                        oninput="calculateAmount(this.closest('tr'))">
                                         <?php
                                         $SelectedDiscountRate = $invoiceDetails['project:' . $project->id]['discount_rate'] ?? '%';
                                         foreach (DiscountRate::cases() as $rate): ?>
@@ -133,14 +133,14 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                         <button
                                             type="button"
                                             class="btn btn-success clear-tax-btn"
-                                            onclick="clearTaxInput(this)">Clear</button>
+                                            onclick="clearUndoInput(this.closest('tr'))">Clear</button>
 
-
-                                        <button
+<!--
+                                       <button
                                             type="button"
                                             class="btn btn-warning undo-tax-btn"
                                             style="display: none;"
-                                            onclick=undoTaxInput(this)>Undo</button>
+                                            onclick=undoTaxInput(this)>Undo</button> -->
                                     <?php endif ?>
 
                                 </div>
@@ -183,7 +183,8 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     type="checkbox"
                                     name="Invoice[services][<?= $service['name'] ?>][name]"
                                     value="<?= $service['name'] ?>"
-                                    oninput="calculateAmount(this)"
+
+                                    oninput="calculateAmount(this.closest('tr'))"
                                     id="service-<?= $service['id'] ?>"
                                     <?= (isset($invoiceDetails['service:' . $service['id']])) ? 'checked' : ''; ?>>
                                 <input
@@ -203,7 +204,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     name="Invoice[services][<?= $service['name'] ?>][qty]"
                                     min="1"
                                     value="<?= $invoiceDetails['service:' . $service['id']]['qty'] ?? $invoiceDetails['service:' . $service['id']]['qty'] ?? 1 ?>"
-                                    oninput="calculateAmount(this)" />
+                                    oninput="calculateAmount(this.closest('tr'))" />
                             </td>
                             <td>
                                 <?= number_format($service['price'])  ?>
@@ -222,11 +223,11 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                             class="form-control w-50 discount"
                                             name="Invoice[services][<?= $service['name'] ?>][discount]"
                                             value="<?= $invoiceDetails['service:' . $service['id']]['discount'] ?? '' ?>"
-                                            oninput="calculateAmount(this)" />
+                                            oninput="calculateAmount(this.closest('tr'))" />
                                         <select
                                             class="form-select w-50 ms-1 unit"
                                             name="Invoice[services][<?= $service['name'] ?>][discount_rate]"
-                                            oninput="calculateAmount(this)">
+                                            oninput="calculateAmount(this.closest('tr'))">
                                             <?php
                                             $SelectedDiscountRate = $invoiceDetails['service:' . $service['id']]['discount_rate'] ?? '%';
                                             foreach (DiscountRate::cases() as $rate): ?>
@@ -248,22 +249,19 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                             readonly
                                             class="form-control tax"
                                             name="Invoice[services][<?= $service['name'] ?>][tax]"
-                                            value=<?= $tax ?>>
+                                           value="<?= $invoiceDetails['service:' . $service['id']]['tax'] ?? $tax ?>"
+                                            >
                                     </div>
                                     <div class='col-md-6'>
                                         <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
 
-                                            <button
-                                                type="button"
-                                                class="btn btn-success clear-tax-btn"
-                                                onclick="clearTaxInput(this)">Clear</button>
+                                           <button
+                                               type="button"
+                                               class="btn btn-success clear-tax-btn"
+                                               onclick="clearUndoInput(this.closest('tr'))"
+                                             >Clear</button>
 
 
-                                            <button
-                                                type="button"
-                                                class="btn btn-warning undo-tax-btn"
-                                                style="display: none;"
-                                                onclick=undoTaxInput(this)>Undo</button>
                                         <?php endif ?>
                                     </div>
                                 </div>

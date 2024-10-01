@@ -1,313 +1,289 @@
-$(document).on('click', '#modalButton', function () {
-    $('#modal').modal('show')
-        .find('#modalContent')
-        .load($(this).attr('value'));
-});
-
+$(document).on("click", "#modalButton", function () {
+	$("#modal").modal("show").find("#modalContent").load($(this).attr("value"))
+})
 
 $(document).on("click", ".update-modal-link", function (e) {
-    e.preventDefault();
+	e.preventDefault()
 
-    $("#updateModal")
-        .modal("show")
-        .find("#updateModalContent")
-        .load($(this).attr("href"));
-});
-
-
-
-
-$("#sub_project,#cus-id, #invoice-invoice_source_id").on("select2:select", function () {
-    const projectId = $("#sub_project").val()
-	const customerId = $("#cus-id").val()
-    const sourceId = $("#invoice-invoice_source_id").val()
-
-
-	if (projectId && customerId && sourceId) {
-		$.ajax({
-			url: "/invoice/get-services",
-			type: "GET",
-			data: {
-				project_id: projectId,
-				customer_id: customerId,
-				source_id: sourceId,
-			},
-			success: function (response) {
-				$("#services-container").html(response)
-			},
-		})
-	} else {
-		$("#services-container").html("")
-	}
+	$("#updateModal")
+		.modal("show")
+		.find("#updateModalContent")
+		.load($(this).attr("href"))
 })
 
+// ajax request
+$("#sub_project,#cus-id, #invoice-invoice_source_id").on(
+	"select2:select",
+	function () {
+		const projectId = $("#sub_project").val()
+		const customerId = $("#cus-id").val()
+		const sourceId = $("#invoice-invoice_source_id").val()
 
+		if (projectId && customerId && sourceId) {
+			$.ajax({
+				url: "/invoice/get-services",
+				type: "GET",
+				data: {
+					project_id: projectId,
+					customer_id: customerId,
+					source_id: sourceId,
+				},
+				success: function (response) {
+					$("#services-container").html(response)
+				},
+			})
+		} else {
+			$("#services-container").html("")
+		}
+	},
+)
 
 $(document).ready(function () {
-    const projectId = $("#sub_project").val()
-    const customerId = $("#cus-id").val()
+	const projectId = $("#sub_project").val()
+	const customerId = $("#cus-id").val()
 	const sourceId = $("#invoice-invoice_source_id").val()
 
-    if (projectId && sourceId && customerId) {
-			const urlParams = new URLSearchParams(window.location.search)
-			const invoice_id = urlParams.get("id")
-			console.log(invoice_id)
-
-			//load the invoice details
-			loadSelectedService(invoice_id, projectId, sourceId, customerId)
-		} else {
-			$("#services-container").html("This Project has no data selected")
-		}
-
-    function loadSelectedService(invoiceId, projectId,sourceId,customerId) {
+	if (projectId && sourceId && customerId) {
+		const urlParams = new URLSearchParams(window.location.search)
+		const invoice_id = urlParams.get("id")
 
 
-        $.ajax({
-					url: "/invoice/get-invoice-details",
-					type: "GET",
-					data: {
-						invoice_id: invoiceId,
-						project_id: projectId,
-						source_id: sourceId,
-						customer_id: customerId,
-					},
-					success: function (response) {
-						$("#services-container").html(response)
-					},
-				})
-    }
+		//load the invoice details
+		loadSelectedService(invoice_id, projectId, sourceId, customerId)
+	} else {
+		$("#services-container").html("This Project has no data selected")
+	}
 
-
+	function loadSelectedService(invoiceId, projectId, sourceId, customerId) {
+		$.ajax({
+			url: "/invoice/get-invoice-details",
+			type: "GET",
+			data: {
+				invoice_id: invoiceId,
+				project_id: projectId,
+				source_id: sourceId,
+				customer_id: customerId,
+			},
+			success: function (response) {
+                $("#services-container").html(response)
+                start();
+			},
+		})
+	}
 })
-
-
-
 
 // the right one
 let checkedAmounts = []
 let subTotal = 0
 
+const calculateAmount = (row) => {
+	const checkboxEl = row.querySelector(".checkbox")
 
-const calculateAmount = (element) => {
-    const row = element.closest("tr")
-    const checkboxEl = row.querySelector(".checkbox")
-    const qtyInput = row.querySelector(".qty")
-    const rateElement = parseFloat(row.querySelector(".rate").value) || 0
-    const discountInput = row.querySelector(".discount")
-    const rateDiscountEl = row.querySelector(".discount-value")
-    const unitEl = row.querySelector(".unit")
-    const taxInput = row.querySelector(".tax")
+	const qtyInput = row.querySelector(".qty")
+	const rateElement = parseFloat(row.querySelector(".rate").value) || 0
+	const discountInput = row.querySelector(".discount")
+	const rateDiscountEl = row.querySelector(".discount-value")
+	const unitEl = row.querySelector(".unit")
+	const taxInput = row.querySelector(".tax")
 
+	const amountInput = row.querySelector(".amount")
 
+	// Invoice forms
+	let subtotale = document.querySelector(".invoice_Subtotal")
+	let amountTax = document.querySelector(".invoice_tax")
+	let invoiceTotal = document.querySelector(".invoice_total")
+	let invoiceDiscount = document.querySelector("#invoice-discount")
 
-    const amountInput = row.querySelector(".amount")
+	// Helper function to calculate tax
+	const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
 
-    // Invoice forms
-    let subtotale = document.querySelector(".invoice_Subtotal")
-    let amountTax = document.querySelector(".invoice_tax")
-    let invoiceTotal = document.querySelector(".invoice_total")
-    let invoiceDiscount = document.querySelector("#invoice-discount")
+	let qty = parseFloat(qtyInput.value) || 0
+	let amount = rateElement * qty
+	let taxAmount = 0
 
-    // Helper function to calculate tax
-    const calculateTax = (amount, taxRate) => amount * (taxRate / 100)
+	// Update the initial amount in the input
+	amountInput.value = amount.toLocaleString()
 
-    let qty = parseFloat(qtyInput.value) || 0
-    let amount = rateElement * qty
-    let taxAmount = 0
+	// Discount handling
+	if (discountInput.value) {
+		const discountValue = discountInput.value.trim()
+		const firstChar = discountValue[0]
 
-    // Update the initial amount in the input
-    amountInput.value = amount.toLocaleString()
+		unitEl.selectedIndex = firstChar === "-" ? 1 : 0
 
-    // Discount handling
-    if (discountInput.value) {
-        const discountValue = discountInput.value.trim()
-        const firstChar = discountValue[0]
+		if (firstChar === "-" && unitEl.value !== "%") {
+			const discountAmount = parseFloat(discountValue)
+			if (!isNaN(discountAmount)) {
+				amount += discountAmount
+				amountInput.value = amount.toLocaleString()
+				rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+			}
+		} else if (unitEl.value === "%") {
+			const discountPercentage = parseFloat(discountInput.value)
+			if (!isNaN(discountPercentage)) {
+				const discount = (discountPercentage * amount) / 100
+				amount -= discount
+				amountInput.value = amount.toLocaleString()
+				rateDiscountEl.innerText = `(${amount.toLocaleString()})`
+			}
+		}
+	} else {
+		rateDiscountEl.innerText = ""
+	}
 
-        unitEl.selectedIndex = firstChar === "-" ? 1 : 0
+	// Tax handling
+	const taxRate = parseFloat(taxInput.value) || 0
+	if (taxRate > 0) {
+		taxAmount = calculateTax(amount, taxRate)
+		amount += taxAmount
+		amountInput.value = amount.toLocaleString()
+	}
 
-        if (firstChar === "-" && unitEl.value !== "%") {
-            const discountAmount = parseFloat(discountValue)
-            if (!isNaN(discountAmount)) {
-                amount += discountAmount
-                amountInput.value = amount.toLocaleString()
-                rateDiscountEl.innerText = `(${amount.toLocaleString()})`
-            }
-        } else if (unitEl.value === "%") {
-            const discountPercentage = parseFloat(discountInput.value)
-            if (!isNaN(discountPercentage)) {
-                const discount = (discountPercentage * amount) / 100
-                amount -= discount
-                amountInput.value = amount.toLocaleString()
-                rateDiscountEl.innerText = `(${amount.toLocaleString()})`
-            }
-        }
-    } else {
-        rateDiscountEl.innerText = ""
-    }
-
-    // Tax handling
-    const taxRate = parseFloat(taxInput.value) || 0
-    if (taxRate > 0) {
-        taxAmount = calculateTax(amount, taxRate)
-        amount += taxAmount
-        amountInput.value = amount.toLocaleString()
-    }
-
-    // After calculating the amount, update the total
-    updateTotalAmount()
-
+	// After calculating the amount, update the total
+	updateTotalAmount()
 }
-
 
 const updateTotalAmount = () => {
-    let totalAmount = 0
-    let subTotal = 0
-    let invoiceTax = 0
-    let invoiceDiscount = parseFloat(document.querySelector(".invoice_discount").value) || 0
+	let totalAmount = 0
+	let subTotal = 0
+	let invoiceTax = 0
+	let invoiceDiscount =
+		parseFloat(document.querySelector(".invoice_discount").value) || 0
 
-    let rows = document.querySelectorAll("tr") // Select all rows
+	let rows = document.querySelectorAll("tr") // Select all rows
 
-    let anyCheckboxChecked = Array.from(rows).some(
-        (row) => row.querySelector(".checkbox")?.checked,
-    ) // Check if any checkbox is checked
+	let anyCheckboxChecked = Array.from(rows).some(
+		(row) => row.querySelector(".checkbox")?.checked,
+	) // Check if any checkbox is checked
 
-    if (!anyCheckboxChecked) {
-        // If no checkbox is checked, reset all fields
-        document.querySelector(".invoice_tax").value = "0.0"
-        document.querySelector(".invoice_discount").value = ""
-        document.querySelector(".invoice_total").value = "0.0"
-        document.querySelector(".invoice_Subtotal").value = "0.0"
+	if (!anyCheckboxChecked) {
+		// If no checkbox is checked, reset all fields
+		document.querySelector(".invoice_tax").value = "0.0"
+		document.querySelector(".invoice_discount").value = ""
+		document.querySelector(".invoice_total").value = "0.0"
+		document.querySelector(".invoice_Subtotal").value = "0.0"
 
-        return // Exit early
-    }
+		return // Exit early
+	}
 
-    rows.forEach((row) => {
-        const checkbox = row.querySelector(".checkbox")
-        const taxInput = row.querySelector(".tax")
-        const rateInput = row.querySelector(".rate")
+	rows.forEach((row) => {
+		const checkbox = row.querySelector(".checkbox")
+		const taxInput = row.querySelector(".tax")
+		const rateInput = row.querySelector(".rate")
 
-        if (checkbox && checkbox.checked) {
-            const qtyInput = row.querySelector(".qty")
-            const discountInput = row.querySelector(".discount")
-            const unitEl = row.querySelector(".unit")
-            const amountInput = row.querySelector(".amount")
+		if (checkbox && checkbox.checked) {
+			const qtyInput = row.querySelector(".qty")
+			const discountInput = row.querySelector(".discount")
+			const unitEl = row.querySelector(".unit")
+			const amountInput = row.querySelector(".amount")
 
-            let qty = parseFloat(qtyInput.value) || 0
-            let rate = parseFloat(rateInput.value) || 0
+			let qty = parseFloat(qtyInput.value) || 0
+			let rate = parseFloat(rateInput.value) || 0
 
-            // Calculate row subtotal (before discount)
-            let rowSubtotal = rate * qty
+			// Calculate row subtotal (before discount)
+			let rowSubtotal = rate * qty
 
-            // Handle discount
-            if (discountInput && unitEl) {
-                const discountValue = discountInput.value.trim()
-                let discount = parseFloat(discountValue) || 0
+			// Handle discount
+			if (discountInput && unitEl) {
+				const discountValue = discountInput.value.trim()
+				let discount = parseFloat(discountValue) || 0
 
-                // Check if discount is percentage or flat
-                if (unitEl.value === "%") {
-                    discount = (discount / 100) * rowSubtotal
-                }
+				// Check if discount is percentage or flat
+				if (unitEl.value === "%") {
+					discount = (discount / 100) * rowSubtotal
+				}
 
-                // Apply discount
-                rowSubtotal += discount
-            }
+				// Apply discount
+				rowSubtotal += discount
+			}
 
-            // Add the row subtotal to the total subtotal
-            subTotal += rowSubtotal
+			// Add the row subtotal to the total subtotal
+			subTotal += rowSubtotal
 
-            // Calculate tax only if tax rate is greater than 0
-            let tax = 0
-            const taxRate = parseFloat(taxInput?.value) || 0
-            if (taxRate > 0) {
-                tax = (rowSubtotal * taxRate) / 100
-                invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
-            }
+			// Calculate tax only if tax rate is greater than 0
+			let tax = 0
+			const taxRate = parseFloat(taxInput?.value) || 0
+			if (taxRate > 0) {
+				tax = (rowSubtotal * taxRate) / 100
+				invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
+			}
 
-            // Add the subtotal + tax to the total amount
-            totalAmount += rowSubtotal + tax
+			// Add the subtotal + tax to the total amount
+			totalAmount += rowSubtotal + tax
+		}
+	})
+
+	// Update subtotal and total fields
+	document.querySelector(".invoice_Subtotal").value = subTotal.toLocaleString()
+
+	// Update invoice-level tax field
+	document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
 
 
-        }
-    })
+	// Apply invoice-level discount (if any)
+	if (invoiceDiscount) {
+		totalAmount -= invoiceDiscount
+	}
 
-    // Update subtotal and total fields
-    document.querySelector(".invoice_Subtotal").value = subTotal.toLocaleString()
-
-    // Update invoice-level tax field
-    document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
-
-     console.log(`discount:${invoiceDiscount}`)
-    // Apply invoice-level discount (if any)
-    if (invoiceDiscount) {
-        totalAmount -= invoiceDiscount
-    }
-
-    // Update the total amount field
-    document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
+	// Update the total amount field
+	document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
 }
 
-let previousTaxValue = null;
-
-const clearTaxInput = (element) => {
-	const row = element.closest("tr")
+const clearUndoInput = (row, mode = 'click') => {
+	const originalTax = document.querySelector(".original_tax")
 	const taxInput = row.querySelector(".tax")
-    const clearButton = row.querySelector(".clear-tax-btn")
-
-
-	// Store the previous tax value
-	previousTaxValue = taxInput.value
-
-    taxInput.value = 0 // Clear the input value
-
-	// Show the undo button
-	const undoButton = row.querySelector(".undo-tax-btn")
-	undoButton.style.display = "inline-block" // Make the undo button visible
-	clearButton.style.display = "none"
-
-	// Update the total amount after clearing the tax
-    updateTotalAmount()
-    calculateAmount(element)
-};
-
-const undoTaxInput = (element) => {
-    const row = element.closest("tr");
-    const taxInput = row.querySelector(".tax");
-    const clearButton = row.querySelector(".clear-tax-btn")
-
-
-    if (previousTaxValue !== null) {
-        // Restore the previous tax value
-        console.log(previousTaxValue);
-        taxInput.value = previousTaxValue;
-
-        // Hide the undo button after restoring
-        const undoButton = row.querySelector(".undo-tax-btn");
-        undoButton.style.display = "none"; // Hide the undo button
-        clearButton.style.display = "inline-block";
-
-
-        // Update the total amount after restoring the tax
-        updateTotalAmount();
-        calculateAmount(element);
+	const clearButton = row.querySelector(".clear-tax-btn")
+    if (mode === 'click') {
+        if (taxInput.value === '0') {
+            undo(row, taxInput, clearButton, originalTax)
+        } else {
+            clear(row, taxInput, clearButton)
+        }
+    } else if (mode === 'load') {
+        if (taxInput.value === '0') {
+            clear(row, taxInput, clearButton)
+        } else {
+            undo(row, taxInput, clearButton,originalTax)
+        }
     }
-};
+	updateTotalAmount()
+	calculateAmount(row)
+}
 
+const clear = (element, input, button) => {
+	input.value = 0
+	button.innerText = "Undo"
+    button.classList.remove("btn-success")
+    console.log('this is button element',element)
+	button.classList.add("btn-warning")
+	button.classList.add("text-white")
+}
+
+const undo = (element, input, button, originalTax) => {
+	input.value = originalTax.value
+    button.innerText = "Clear"
+	button.classList.remove("btn-warning")
+	button.classList.add("btn-success")
+}
 
 // tax button event listner
 const initializeEventListeners = () => {
-    // clear tax button
-      document.querySelectorAll(".clear-tax-btn").forEach((button) => {
-		 button.addEventListener("click", (event) => {
-			ClearTax(event.target) // Call the function with the clicked button
+	document.querySelectorAll(".clear-tax-btn").forEach((button) => {
+		button.addEventListener("click", (event) => {
+			ClearTax(event.target)
 		})
 	})
-    // undo tax button
-    document.querySelectorAll(".undo-tax-btn").forEach((button) => {
-        button.addEventListener("click", (event) => undoTaxInput(event.target));
-    });
-};
+}
 
 
+function start() {
+	document
+		.querySelectorAll(".services-table-container tbody tr")
+		.forEach((element) => {
+			console.log(element)
+			clearUndoInput(element, 'load')
+		})
+}
 
 positiveNumber = (input) => {
 	if (input.value < 0) {
@@ -315,7 +291,6 @@ positiveNumber = (input) => {
 		input.value = ""
 	}
 }
-
 
 // let checkedAmounts = []
 // let subTotal = 0
