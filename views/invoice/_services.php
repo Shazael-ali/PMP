@@ -18,9 +18,9 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
 
 
 ?>
-<p><strong>Tax:</strong> <?= $tax ?>%</p>
+<!-- <p><strong>Tax:</strong> <?php // $tax ?>%</p>
 
-<p><strong>Omit Tax:</strong> <?= $omit_tax ? 'Yes' : 'No' ?></p>
+<p><strong>Omit Tax:</strong> <?php //$omit_tax ? 'Yes' : 'No' ?></p>  -->
  <input
      type="hidden"
      class="original_tax"
@@ -45,6 +45,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                     <th>Currency</th>
                     <th>Description</th>
                     <th>Amount</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -56,6 +57,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 class="form-check-input checkbox"
                                 oninput="calculateAmount(this.closest('tr'))"
                                 onchange="updateTotalAmount()"
+                                onclick="clearItem(this.closest('tr'))"
                                 type="checkbox"
                                 name="Invoice[project][target]"
                                 value="<?= $invoiceDetails['target'] ?? 'project:' . $project->id ?>"
@@ -73,7 +75,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 <?= htmlspecialchars($project->name) ?>
                             </label>
                         </td>
-                        <td style="width: 120px">
+                        <td>
                             <input
                                 type="number"
                                 id="typeNumber"
@@ -132,18 +134,10 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 </div>
                                 <div class='col-md-6'>
                                     <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
-
                                         <button
                                             type="button"
                                             class="btn btn-success clear-tax-btn"
                                             onclick="clearUndoInput(this.closest('tr'))">Clear</button>
-
-<!--
-                                       <button
-                                            type="button"
-                                            class="btn btn-warning undo-tax-btn"
-                                            style="display: none;"
-                                            onclick=undoTaxInput(this)>Undo</button> -->
                                     <?php endif ?>
 
                                 </div>
@@ -156,7 +150,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 name="Invoice[project][currency]"
                                 value="<?= $invoiceDetails['project:' . $project->id]['currency'] ?? $invoiceDetails['project:' . $project->id]['currency'] ?? $project->quotation->getLatestVersion()->currency->name ?>">
                         </td>
-                        <td>
+                        <td style="width: 220px">
                             <textarea
                                 readonly
                                 class="form-control"
@@ -174,6 +168,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                             : number_format($project->quotation->getLatestVersion()->amount) ?>" />
                         </td>
 
+
                     </tr>
                 <?php endif; ?>
                 <?php if (!empty($services)) : ?>
@@ -188,6 +183,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                        value="service:<?= $service['id'] ?>"
 
                                     oninput="calculateAmount(this.closest('tr'))"
+                                    onclick="clearItem(this.closest('tr'))"
                                     id="service-<?= $service['id'] ?>"
                                     <?= (isset($invoiceDetails['service:' . $service['id']])) ? 'checked' : ''; ?>>
                                 <input
@@ -296,6 +292,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                                 ? number_format($invoiceDetails['service:' . $service['id']]['amount'])
                                                 :  number_format($service['price']) ?>" />
                             </td>
+
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

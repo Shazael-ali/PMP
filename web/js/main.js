@@ -77,8 +77,7 @@ let checkedAmounts = []
 let subTotal = 0
 
 const calculateAmount = (row) => {
-	const checkboxEl = row.querySelector(".checkbox")
-
+    const checkboxEl = row.querySelector(".checkbox")
 	const qtyInput = row.querySelector(".qty")
 	const rateElement = parseFloat(row.querySelector(".rate").value) || 0
 	const discountInput = row.querySelector(".discount")
@@ -140,9 +139,29 @@ const calculateAmount = (row) => {
 	}
 
 	// After calculating the amount, update the total
-	updateTotalAmount()
+    updateTotalAmount()
+
 }
 
+// while unchecked the checkbox
+const  clearItem =(row) => {
+    const checkboxEl = row.querySelector(".checkbox")
+    const qtyInput = row.querySelector(".qty")
+	const discountInput = row.querySelector(".discount")
+	const unitEl = row.querySelector(".unit")
+    const taxInput = row.querySelector(".tax")
+    const originalTax = document.querySelector(".original_tax")
+    const clearButton = row.querySelector(".clear-tax-btn")
+	const amountInput = row.querySelector(".amount")
+    if (!checkboxEl.checked) {
+        if (qtyInput) qtyInput.value = 1
+        if (discountInput) discountInput.value = ""
+        if(unitEl) unitEl.selectedIndex = 0
+        if(taxInput) taxInput.value = originalTax.value
+        undo(row, taxInput, clearButton, originalTax)
+
+		}
+}
 const updateTotalAmount = () => {
 	let totalAmount = 0
 	let subTotal = 0
@@ -157,7 +176,7 @@ const updateTotalAmount = () => {
 	) // Check if any checkbox is checked
 
 	if (!anyCheckboxChecked) {
-		// If no checkbox is checked, reset all fields
+        // If no checkbox is checked, reset all fields
 		document.querySelector(".invoice_tax").value = "0.0"
 		document.querySelector(".invoice_discount").value = ""
 		document.querySelector(".invoice_total").value = "0.0"
@@ -169,48 +188,56 @@ const updateTotalAmount = () => {
 	rows.forEach((row) => {
 		const checkbox = row.querySelector(".checkbox")
 		const taxInput = row.querySelector(".tax")
-		const rateInput = row.querySelector(".rate")
+        const rateInput = row.querySelector(".rate")
+        const qtyInput = row.querySelector(".qty")
+		const discountInput = row.querySelector(".discount")
+		const unitEl = row.querySelector(".unit")
+		const amountInput = row.querySelector(".amount")
 
-		if (checkbox && checkbox.checked) {
-			const qtyInput = row.querySelector(".qty")
-			const discountInput = row.querySelector(".discount")
-			const unitEl = row.querySelector(".unit")
-			const amountInput = row.querySelector(".amount")
+        if (checkbox && checkbox.checked) {
 
-			let qty = parseFloat(qtyInput.value) || 0
-			let rate = parseFloat(rateInput.value) || 0
+            // console.log('row amount', amountInput.value);
 
-			// Calculate row subtotal (before discount)
-			let rowSubtotal = rate * qty
+            let qty = parseFloat(qtyInput.value) || 0
+            let rate = parseFloat(rateInput.value) || 0
 
-			// Handle discount
-			if (discountInput && unitEl) {
-				const discountValue = discountInput.value.trim()
-				let discount = parseFloat(discountValue) || 0
+            // Calculate row subtotal (before discount)
+            let rowSubtotal = rate * qty
 
-				// Check if discount is percentage or flat
-				if (unitEl.value === "%") {
-					discount = (discount / 100) * rowSubtotal
-				}
+            // Handle discount
+            if (discountInput && unitEl) {
+                const discountValue = discountInput.value.trim()
+                let discount = parseFloat(discountValue) || 0
 
-				// Apply discount
-				rowSubtotal += discount
-			}
+                // Check if discount is percentage or flat
+                if (unitEl.value === "%") {
+                    discount = (discount / 100) * rowSubtotal
+                    rowSubtotal -= discount
+                    // console.log(`row rate :${rowSubtotal}`)
+                    // console.log(`discount:${discount}`)
+                } else {
+                    //if is amount
+                    rowSubtotal += discount
+                }
 
-			// Add the row subtotal to the total subtotal
-			subTotal += rowSubtotal
 
-			// Calculate tax only if tax rate is greater than 0
-			let tax = 0
-			const taxRate = parseFloat(taxInput?.value) || 0
-			if (taxRate > 0) {
-				tax = (rowSubtotal * taxRate) / 100
-				invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
-			}
+            }
 
-			// Add the subtotal + tax to the total amount
-			totalAmount += rowSubtotal + tax
-		}
+            // Add the row subtotal to the total subtotal
+            subTotal += rowSubtotal
+            // console.log("subTotal", subTotal)
+
+            // Calculate tax only if tax rate is greater than 0
+            let tax = 0
+            const taxRate = parseFloat(taxInput?.value) || 0
+            if (taxRate > 0) {
+                tax = (rowSubtotal * taxRate) / 100
+                invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
+            }
+
+            // Add the subtotal + tax to the total amount
+            totalAmount += rowSubtotal + tax
+        }
 	})
 
 	// Update subtotal and total fields
@@ -264,15 +291,6 @@ const undo = (element, input, button, originalTax) => {
     button.innerText = "Clear"
 	button.classList.remove("btn-warning")
 	button.classList.add("btn-success")
-}
-
-// tax button event listner
-const initializeEventListeners = () => {
-	document.querySelectorAll(".clear-tax-btn").forEach((button) => {
-		button.addEventListener("click", (event) => {
-			ClearTax(event.target)
-		})
-	})
 }
 
 

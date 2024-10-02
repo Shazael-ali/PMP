@@ -54,11 +54,11 @@ class InvoiceDetails extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['invoice_id', 'item', 'qty'], 'required'],
-            [['invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
-            [['rate', 'amount'], 'number'],
-            [['item', 'target', 'discount_rate','description','currency', 'created_by', 'updated_by'], 'string', 'max' => 255],
-            [['invoice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Invoice::class, 'targetAttribute' => ['invoice_id' => 'id']],
+             [['invoice_id', 'item', 'qty'], 'required'],
+            // [['invoice_id', 'qty', 'discount', 'tax', 'created_at', 'updated_at'], 'integer'],
+            // [['rate', 'amount'], 'number'],
+            // [['item', 'target', 'discount_rate','description','currency', 'created_by', 'updated_by'], 'string', 'max' => 255],
+            // [['invoice_id'], 'exist', 'skipOnError' => true, 'targetClass' => Invoice::class, 'targetAttribute' => ['invoice_id' => 'id']],
         ];
     }
 

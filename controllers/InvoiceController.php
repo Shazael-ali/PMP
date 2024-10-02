@@ -158,8 +158,8 @@ class InvoiceController extends Controller
                     print_r($_POST['Invoice']);
                     echo '</pre>';
 
-                        $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
-                        $existingItems = array_column($items, 'target'); // Get current items form database
+                      //  $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
+                       // $existingItems = array_column($items, 'target'); // Get current items form database
 
                         // check if project and services are availble in post request
                         $projectobject = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
@@ -280,20 +280,22 @@ class InvoiceController extends Controller
 
 
        foreach($newItems as $item){
-         var_dump($item);
+
 
           \Yii::$app->db->createCommand()->delete('invoice_details', [
            'invoice_id' => $model->id,
            'item' => $item['name']
            ])->execute();
        }
-
+     var_dump($newItems);
      foreach($newItems as $item){
 
        if (isset($item['target'])) {
 
-        echo 'create new one';
+        // echo 'create new one';
              $invoiceDetail = new InvoiceDetails();
+            //    echo 'invoiceDetails';
+            //  var_dump($item);
              $invoiceDetail->invoice_id = $model->id;
              $invoiceDetail->item = $item['name'];
              $invoiceDetail->rate = $item['rate'];
@@ -308,13 +310,15 @@ class InvoiceController extends Controller
              $invoiceDetail->description = $item['description'];
              $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
              $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
-
+            //    echo 'end invoiceDetails';
              $invoiceDetail->save();
 
+       } else {
+       \Yii::warning('Skipping item due to missing or invalid target: ' . json_encode($item));
        }
 
     }
-
+  //die;
 
 
     }
