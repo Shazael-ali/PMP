@@ -94,7 +94,7 @@ use yii\widgets\ActiveForm;
 
             <?= $form->field($model, 'customer_id')->widget(DepDrop::classname(), [
                 'type' => DepDrop::TYPE_SELECT2,
-                'data' => Invoice::getProjects($model->customer_id),
+                'data' => Customer::getCustomers(),
                 'options' => [
                     'id' => 'cus-id',
                     'placeholder' => 'Select a customer...',
