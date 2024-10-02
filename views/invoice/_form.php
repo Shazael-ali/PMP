@@ -79,6 +79,7 @@ use yii\widgets\ActiveForm;
                 'language' => 'en',
                 'options' => [
                     'placeholder' => 'Select a source ...',
+                    'id' => 'source-id'
                 ],
                 'pluginOptions' => [
                     'allowClear' => true,
@@ -90,18 +91,23 @@ use yii\widgets\ActiveForm;
 
     <div class="row">
         <div class="col-md-6">
-            <?= $form->field($model, 'customer_id')->widget(Select2::classname(), [
-                'data' => Customer::getCustomers(),
-                'language' => 'en',
+
+            <?= $form->field($model, 'customer_id')->widget(DepDrop::classname(), [
+                'type' => DepDrop::TYPE_SELECT2,
+                // 'data' => Invoice::getProjects($model->customer_id),
                 'options' => [
-                    'placeholder' => 'Select a Customer ...',
-                    'id' => 'cus-id'
+                    'id' => 'cus-id',
+                    'placeholder' => 'Select a customer...',
+                    'disabled' => !empty($model->customer_id) ? true : false
                 ],
                 'pluginOptions' => [
+                    'depends' => ['source-id'],
+                    'url' => Url::to(['/invoice/customer-filter']),
+                    'loadingText' => 'Loading customer...',
                     'allowClear' => true,
-                    'disabled' => !empty($model->customer_id) ? true : false,
+
                 ],
-            ]); ?>
+            ]) ?>
         </div>
         <div class="col-md-6">
             <?= $form->field($model, 'project_id')->widget(DepDrop::classname(), [

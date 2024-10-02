@@ -6,6 +6,7 @@ use app\enums\ProjectStatus;
 use app\enums\ServiceStatus;
 use app\models\Currency;
 use app\models\Service;
+use kartik\date\DatePicker;
 use kartik\datetime\DateTimePicker;
 use kartik\number\NumberControl;
 use yii\helpers\ArrayHelper;
@@ -58,29 +59,63 @@ use yii\widgets\ActiveForm;
     ) ?>
     <div class='row'>
         <div class='col-md-6'>
-             <?= $form->field($model, 'start_date')->widget(DateTimePicker::classname(), [
-                'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
-                'pluginOptions' => [
-                    'autoclose' => true,
-                    'format' => 'yyyy-MM-dd HH:i:ss',
-                ],
-                 'convertFormat' => true,
-            ]); ?>
+             <?php //$form->field($model, 'start_date')->widget(DateTimePicker::classname(), [
+               // 'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
+               // 'pluginOptions' => [
+                   // 'autoclose' => true,
+                   // 'format' => 'yyyy-MM-dd HH:i:ss',
+                //],
+                // 'convertFormat' => true,
+           // ]);
+            ?>
+
+               <?= $form->field($model, 'start_date')->widget(DatePicker::classname(), [
+                    'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
+                    'convertFormat' => true,
+                    'options' => [
+                        // 'disabled' => true,
+
+                    ],
+                    'pluginOptions' => [
+
+                        'format' => 'yyyy-MM-dd',
+
+                    ]
+                ]); ?>
+
+
+
         </div>
         <div class='col-md-6'>
-            <?= $form->field($model,'next_due_date')->widget(DateTimePicker::classname(),[
-                'type'=> DateTimePicker::TYPE_COMPONENT_PREPEND,
-                'convertFormat' => true,
-                'options' => [
-                // 'disabled' => true,
+             <?php if ($isUpdate) : ?>
+            <?php // $form->field($model,'next_due_date')->widget(DateTimePicker::classname(),[
+                //'type'=> DateTimePicker::TYPE_COMPONENT_PREPEND,
+                //'convertFormat' => true,
+                //'options' => [
+                 //'disabled' => true,
 
-                ],
-                'pluginOptions'=>[
+                //],
+                //'pluginOptions'=>[
 
-                     'format' => 'yyyy-MM-dd HH:i:ss',
+                    // 'format' => 'yyyy-MM-dd HH:i:ss',
 
-                ]
-            ]);?>
+               // ]
+           // ]);
+            ?>
+             <?= $form->field($model, 'next_due_date')->widget(DatePicker::classname(), [
+                    'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
+                    'convertFormat' => true,
+                    'options' => [
+                        'disabled' => true,
+
+                    ],
+                    'pluginOptions' => [
+
+                        'format' => 'yyyy-MM-dd',
+
+                    ]
+                ]); ?>
+             <?php endif ?>
         </div>
     </div>
 

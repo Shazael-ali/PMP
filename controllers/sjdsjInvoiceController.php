@@ -153,10 +153,10 @@ class InvoiceController extends Controller
                 $model->sub_total = str_replace(',', '', $model->sub_total);
                 $model->tax = str_replace(',', '', $model->tax);
                 if($model->save()){
-                     echo '
-                     <pre>';
-                    print_r($_POST['Invoice']);
-                    echo '</pre>';
+                    //  echo '
+                    //  <pre>';
+                    // print_r($_POST['Invoice']);
+                    // echo '</pre>';
 
                       //  $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
                        // $existingItems = array_column($items, 'target'); // Get current items form database
@@ -339,6 +339,26 @@ class InvoiceController extends Controller
 
         return ['output' => '', 'selected' => ''];
     }
+
+   // customer filtered by country
+   public function actionCustomerFilter(){
+     Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+     $out = [];
+
+     if (isset($_POST['depdrop_parents'])) {
+     $parents = $_POST['depdrop_parents'];
+     if ($parents != null) {
+     $source = $parents[0];
+
+     $out = Customer::getCustomersByCountry($source);
+     return ['output' => $out, 'selected' => ''];
+     }
+     }
+
+     return ['output' => '', 'selected' => ''];
+
+   }
+
 
 // ajax requests
     public function actionGetServices($project_id,$customer_id,$source_id)

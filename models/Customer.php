@@ -122,4 +122,23 @@ class Customer extends \yii\db\ActiveRecord
 
         return self::find()->where(['status' => ContentStatus::ACTIVE])->select(['name', 'id'])->indexBy('id')->column();
     }
+    public static function getCustomersByCountry($source_id){
+
+      $country = InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE, 'id' => $source_id])->select(['country_id'])->one();
+
+      $customers = self::find()->where(['status' => ContentStatus::ACTIVE, 'country_id' => $country])
+      ->select(['id', 'name'])
+      ->asArray()
+      ->all();
+
+      $output = [];
+      foreach ($customers as $customer) {
+      $output[] = ['id' => $customer['id'], 'name' => $customer['name']];
+      }
+
+      return $output;
+      var_dump($output); // or print_r($output);
+      exit;
+
+    }
 }

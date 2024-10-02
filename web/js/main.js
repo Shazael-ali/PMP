@@ -12,31 +12,29 @@ $(document).on("click", ".update-modal-link", function (e) {
 })
 
 // ajax request
-$("#sub_project,#cus-id, #invoice-invoice_source_id").on(
-	"select2:select",
-	function () {
-		const projectId = $("#sub_project").val()
-		const customerId = $("#cus-id").val()
-		const sourceId = $("#invoice-invoice_source_id").val()
+$("#sub_project,#cus-id,#source-id").on("select2:select", function () {
+	const projectId = $("#sub_project").val()
+	const customerId = $("#cus-id").val()
+    const sourceId = $("#source-id").val()
 
-		if (projectId && customerId && sourceId) {
-			$.ajax({
-				url: "/invoice/get-services",
-				type: "GET",
-				data: {
-					project_id: projectId,
-					customer_id: customerId,
-					source_id: sourceId,
-				},
-				success: function (response) {
-					$("#services-container").html(response)
-				},
-			})
-		} else {
-			$("#services-container").html("")
-		}
-	},
-)
+
+	if (projectId && customerId && sourceId) {
+		$.ajax({
+			url: "/invoice/get-services",
+			type: "GET",
+			data: {
+				project_id: projectId,
+				customer_id: customerId,
+				source_id: sourceId,
+			},
+			success: function (response) {
+				$("#services-container").html(response)
+			},
+		})
+	} else {
+		$("#services-container").html("")
+	}
+})
 
 $(document).ready(function () {
 	const projectId = $("#sub_project").val()
@@ -152,13 +150,15 @@ const  clearItem =(row) => {
     const taxInput = row.querySelector(".tax")
     const originalTax = document.querySelector(".original_tax")
     const clearButton = row.querySelector(".clear-tax-btn")
-	const amountInput = row.querySelector(".amount")
+    const amountInput = row.querySelector(".amount")
+    const rateElement = parseFloat(row.querySelector(".rate").value)
     if (!checkboxEl.checked) {
         if (qtyInput) qtyInput.value = 1
         if (discountInput) discountInput.value = ""
         if(unitEl) unitEl.selectedIndex = 0
         if(taxInput) taxInput.value = originalTax.value
         undo(row, taxInput, clearButton, originalTax)
+
 
 		}
 }
