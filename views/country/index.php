@@ -1,6 +1,7 @@
 <?php
 
 use app\models\Country;
+use yii\bootstrap5\ButtonDropdown;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\grid\ActionColumn;
@@ -37,12 +38,28 @@ $this->params['breadcrumbs'][] = $this->title;
             'status',
             'created_by',
 
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, Country $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
-            ],
+         [
+         'header' => '',
+         'format' => 'raw',
+         'value' => function ($dataProvider) {
+         return ButtonDropdown::widget([
+         'label' => 'Action',
+         'dropdown' => [
+         'items' => [
+         ['label' => 'View', 'url' => Url::to(['view', 'id' => $dataProvider->id])],
+         ['label' => 'Update', 'url' => Url::to(['update', 'id' => $dataProvider->id])],
+         ['label' => 'Delete', 'url' => Url::to(['delete', 'id' => $dataProvider->id])],
+         ],
+         'options' => ['class' => 'dropdown-menu'],
+         ],
+         'options' => [
+         'class'=> 'action-button',
+         'onclick' => 'redirectDropdown(event)',
+         ],
+         ]);
+
+         },
+         ],
         ],
     ]); ?>
 

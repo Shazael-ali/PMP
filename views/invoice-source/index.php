@@ -1,6 +1,7 @@
 <?php
 
 use app\models\InvoiceSource;
+use yii\bootstrap5\ButtonDropdown;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\grid\ActionColumn;
@@ -36,17 +37,36 @@ $this->params['breadcrumbs'][] = $this->title;
                ],
             'tax',
             'omit_tax',
-            //'status',
+            'status',
             //'created_at',
             //'updated_at',
             //'created_by',
             //'updated_by',
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, InvoiceSource $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
-            ],
+         [
+         'header' => '',
+         'format' => 'raw',
+         'value' => function ($dataProvider) {
+         return ButtonDropdown::widget([
+         'label' => 'Action',
+         'dropdown' => [
+         'items' => [
+         ['label' => 'View', 'url' => Url::to(['view', 'id' => $dataProvider->id])],
+         ['label' => 'Update', 'url' => Url::to(['update', 'id' => $dataProvider->id])],
+         ['label' => 'Delete', 'url' => Url::to(['delete', 'id' => $dataProvider->id])],
+
+
+
+         ],
+         'options' => ['class' => 'dropdown-menu'],
+         ],
+         'options' => [
+         'class'=> 'action-button',
+         'onclick' => 'redirectDropdown(event)',
+         ],
+         ]);
+
+         },
+         ],
         ],
     ]); ?>
 

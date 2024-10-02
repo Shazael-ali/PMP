@@ -73,12 +73,7 @@ class InvoiceController extends Controller
                     $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
 
-                    echo '<pre>';
-                    print_r($_POST['Invoice']);
-                    echo '</pre>';
 
-
-                    // Handling project details
                     if (isset($project['target'])) {
 
 
@@ -103,7 +98,7 @@ class InvoiceController extends Controller
 
                     foreach ($services as $serviceName => $serviceDetails) {
 
-                        echo $serviceName;
+
                         if (isset($serviceDetails['target'])) {
 
                             $invoiceDetails = new InvoiceDetails();
@@ -153,26 +148,9 @@ class InvoiceController extends Controller
                 $model->sub_total = str_replace(',', '', $model->sub_total);
                 $model->tax = str_replace(',', '', $model->tax);
                 if($model->save()){
-                    //  echo '
-                    //  <pre>';
-                    // print_r($_POST['Invoice']);
-                    // echo '</pre>';
 
-                      //  $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
-                       // $existingItems = array_column($items, 'target'); // Get current items form database
-
-                        // check if project and services are availble in post request
                         $projectobject = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
                         $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
-
-                        //   echo'$projectrequesrData: <br>';
-                        //   var_dump($projectobject);
-                        //    echo'<br>';
-                        //    var_dump($services);
-
-
-
-
 
                         $newItems = [];
                         if ($projectobject) {
@@ -186,42 +164,7 @@ class InvoiceController extends Controller
 
                           $this->createInvoiceItem($newItems,$model);
 
-                        // Remove unchecked items (those in the database but not in the form submission)
 
-
-
-                        // \Yii::$app->db->createCommand()->delete('invoice_details', [
-                        // 'invoice_id' => $model->id,
-                        // ])->execute();
-
-
-
-                        // Add newly checked items (those in the form submission but not in the database)
-                        // foreach ($newItems as $newItem) {
-                        // \var_dump($newItems);
-                        // //die();
-                        // if (isset($newItem['name'])) {
-                        // $invoiceDetail = new InvoiceDetails();
-                        // $invoiceDetail->invoice_id = $model->id;
-                        // $invoiceDetail->item = $newItem['name'];
-                        // $invoiceDetail->rate = $newItem['rate'];
-                        // $invoiceDetail->currency = $newItem['currency'];
-                        // $invoiceDetail->qty = $newItem['qty'];
-
-                        // $invoiceDetail->tax = $newItem['tax'];
-                        // $serviceDetail['amount'] = str_replace(',', '', $newItem['amount']);
-                        // $invoiceDetail->amount = $serviceDetail['amount'];
-                        // $invoiceDetail->discount = $newItem['discount'];
-                        // $invoiceDetail->target = $newItem['target'];
-                        // $invoiceDetail->discount_rate = $newItem['discount_rate'];
-                        // $invoiceDetail->description = $newItem['description'];
-                        // $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
-                        // $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
-
-                        // $invoiceDetail->save();
-                        // }
-
-                        // }
                 }
 
 
@@ -252,29 +195,7 @@ class InvoiceController extends Controller
         throw new NotFoundHttpException('The requested page does not exist.');
     }
 
-    // private function findService($name)
-    // {
-    //     $service = ProjectService::find()
-    //         ->innerJoin('service', 'project_service.service_id = service.id')
-    //         ->innerJoin('currency', 'project_service.currency_id = currency.id')
-    //         ->where(['service.name' => $name])
-    //         ->select([
-    //             'service.name as name',
-    //             'project_service.price',
-    //             'currency.name as currency_name'
-    //         ])->asArray()->one();
-    //     \var_dump($service);
-    //     $resultObject = (object) $service;
-    //     \var_dump($resultObject);
 
-
-
-    //     return $resultObject;
-    // }
-    // private function findProject($name)
-    // {
-    //     return Project::find()->where(['name' => $name])->one();
-    // }
 
     public function createInvoiceItem($newItems,$model){
 
@@ -287,15 +208,14 @@ class InvoiceController extends Controller
            'item' => $item['name']
            ])->execute();
        }
-     var_dump($newItems);
+
      foreach($newItems as $item){
 
        if (isset($item['target'])) {
 
-        // echo 'create new one';
+
              $invoiceDetail = new InvoiceDetails();
-            //    echo 'invoiceDetails';
-            //  var_dump($item);
+
              $invoiceDetail->invoice_id = $model->id;
              $invoiceDetail->item = $item['name'];
              $invoiceDetail->rate = $item['rate'];
@@ -310,7 +230,7 @@ class InvoiceController extends Controller
              $invoiceDetail->description = $item['description'];
              $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
              $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
-            //    echo 'end invoiceDetails';
+
              $invoiceDetail->save();
 
        } else {
@@ -318,7 +238,7 @@ class InvoiceController extends Controller
        }
 
     }
-  //die;
+
 
 
     }

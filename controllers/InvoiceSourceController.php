@@ -2,34 +2,19 @@
 
 namespace app\controllers;
 
+use app\enums\ContentStatus;
 use app\models\InvoiceSource;
 use app\models\InvoiceSourceSearch;
+use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
-use yii\filters\VerbFilter;
 
 /**
  * InvoiceSourceController implements the CRUD actions for InvoiceSource model.
  */
 class InvoiceSourceController extends Controller
 {
-    /**
-     * @inheritDoc
-     */
-    public function behaviors()
-    {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
-                ],
-            ]
-        );
-    }
+
 
     /**
      * Lists all InvoiceSource models.
@@ -68,7 +53,7 @@ class InvoiceSourceController extends Controller
     public function actionCreate()
     {
         $model = new InvoiceSource();
-
+        $model->created_by = Yii::$app->user->identity->firstname;
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);
@@ -92,7 +77,7 @@ class InvoiceSourceController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+         $model->updated_by = Yii::$app->user->identity->firstname;
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
@@ -111,9 +96,11 @@ class InvoiceSourceController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
-
-        return $this->redirect(['index']);
+         $model=$this->findModel($id);
+         $model->status = ContentStatus::DELETED->value;
+         $model->save();
+         Yii::$app->session->setFlash('success', $model->name.' '.'is successfly Deleted !!');
+         return $this->redirect(['index']);
     }
 
     /**

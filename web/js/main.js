@@ -39,7 +39,7 @@ $("#sub_project,#cus-id,#source-id").on("select2:select", function () {
 $(document).ready(function () {
 	const projectId = $("#sub_project").val()
 	const customerId = $("#cus-id").val()
-	const sourceId = $("#invoice-invoice_source_id").val()
+	const sourceId = $("#source-id").val()
 
 	if (projectId && sourceId && customerId) {
 		const urlParams = new URLSearchParams(window.location.search)

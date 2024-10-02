@@ -77,7 +77,7 @@ use yii\widgets\ActiveForm;
 
                     ],
                     'pluginOptions' => [
-
+                        'autoclose' => true,
                         'format' => 'yyyy-MM-dd',
 
                     ]
@@ -110,7 +110,7 @@ use yii\widgets\ActiveForm;
 
                     ],
                     'pluginOptions' => [
-
+                        'autoclose' => true,
                         'format' => 'yyyy-MM-dd',
 
                     ]
