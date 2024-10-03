@@ -24,6 +24,9 @@ class AppAsset extends AssetBundle
         'css/site.css',
 
     ];
+    public $scss = [
+        'sass/layout.scss'
+    ];
     public $js = [
         'js/main.js',
     ];
