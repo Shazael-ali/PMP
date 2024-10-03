@@ -69,7 +69,7 @@ class VersionController extends SController
         $model = $this->findModel($id);
          // check before update the status of version quoataion if phase are  available or not
 
-        if (empty($model->getPhase())&& $model->status == 'accepted') {
+        if (empty($model->getPhase()) && $model->status == 'accepted') {
             Yii::$app->session->setFlash('error', 'Please create Phases for this quotation');
             return $this->redirect(['..\quotation\view', 'id' => $model->quotation->id, 'customer' => $model->quotation->customer_id]);
         }else {
