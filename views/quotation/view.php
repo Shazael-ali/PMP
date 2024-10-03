@@ -227,7 +227,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 
     <?php if($model->LatestVersion) :?>
-    <?php if (!$model->LatestVersion || $model->LatestVersion->status != 'rejected' || $model->LatestVersion->status != 'pending'): ?>
+    <?php if (!$model->LatestVersion || $model->LatestVersion->status == 'accepted' ): ?>
 
 
         <div class="Phases-view my-5">
