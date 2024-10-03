@@ -146,6 +146,7 @@ class Quotation extends \yii\db\ActiveRecord
 
     ->leftJoin('project', 'project.quotation_id = quotation.id')
     ->where(['quotation.customer_id' => $customer_id, 'quotation.status' => QuotationStatus::PENDING])
+    ->andWhere(['not', ['curn_reference' => null]])
     ->andWhere(['project.id' => null])
     ->select(['quotation.id', 'quotation.curn_reference AS name'])
     ->asArray()
@@ -158,10 +159,14 @@ class Quotation extends \yii\db\ActiveRecord
    public static function getQuotationProject($customer_id){
 
        if(yii::$app->request->get('customer') && yii::$app->request->get('id')){
-             return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'accepted'])->select(['curn_reference','id'])->indexBy('id')->column();
+             return self::find()
+             ->where(['customer_id'=>$customer_id,'quotation.status'=> 'accepted'])
+             ->select(['curn_reference','id'])->indexBy('id')->column();
        }
        elseif(yii::$app->request->get('customer')){
-         return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'pending'])->select(['curn_reference','id'])->indexBy('id')->column();
+         return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'pending'])
+         ->andWhere(['not', ['curn_reference' => null]])
+         ->select(['curn_reference','id'])->indexBy('id')->column();
        }elseif(yii::$app->request->get('id')){
           return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'accepted'])->select(['curn_reference','id'])->indexBy('id')->column();
        }

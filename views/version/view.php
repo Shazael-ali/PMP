@@ -27,7 +27,8 @@ $this->params['breadcrumbs'][] = $this->title;
  <?php Pjax::begin([
  'id' => 'grid-pjax',
  'timeout' => 10000,
- 'enablePushState' => false, // Disable browser URL change
+ 'enablePushState' => false,
+
  ]);?>
 <div class="version-view">
 
@@ -65,7 +66,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'value' => function ($model) {
                     if ($model->pdf_file) {
                         $url = $model->pdf_file;
-                        return "<a href='{$url}' target='_blank'> <div class='pdf_image'></div> </a>";
+                         return Html::a('<div class="pdf_image"></div>', $url, ['target' => '_blank', 'data-pjax' => '0']);
                       }
                     return '';
                 },

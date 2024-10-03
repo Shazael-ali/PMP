@@ -18,14 +18,10 @@ use yii\web\NotFoundHttpException;
 class VersionController extends SController
 {
 
-    // public function actionIndex($quotation,$customer)
-    // {
-    //     $model = Version::find()->where(['quotation_id' => $quotation])->all();
-    //     return  $this->render('index', ['model' => $model,'customer'=>$customer]);
-    // }
 
 
-    public function actionCreate($quotation,$customer)
+
+    public function actionCreate($quotation, $customer)
     {
         $model = new Version();
         $model_quotation = Quotation::findOne($quotation);
@@ -42,7 +38,6 @@ class VersionController extends SController
                     Yii::$app->session->setFlash('error', 'Failed to upload PDF file, Please Select PDF');
                 } else {
 
-
                     if ($model->save()) {
                         $model_quotation->status = $model->status;
                         $model_quotation->curn_reference = $model->reference;
@@ -54,7 +49,7 @@ class VersionController extends SController
                             Yii::$app->session->setFlash('success', 'Your Version Quotation is Created!!,
                              <b> YOU Can Now Create YOUR PHASES </b>');
 
-                            return $this->redirect(['view', 'id'=>$model->id,'quotation' => $quotation,'customer'=>$customer]);
+                            return $this->redirect(['view', 'id' => $model->id, 'quotation' => $quotation, 'customer' => $customer]);
                         }
                     } else {
                         Yii::$app->session->setFlash('error', 'Failed to create Quotation Version.');
@@ -69,61 +64,67 @@ class VersionController extends SController
 
 
 
-    public function actionUpdate($id, $quotation,$status)
+    public function actionUpdate($id, $quotation, $status)
     {
         $model = $this->findModel($id);
-        $model_quotation = Quotation::find()->where(['id' => $quotation])->one();
-        $customer = Customer::find()->where(['id' => $model->quotation->customer_id])->one();
+         // check before update the status of version quoataion if phase are  available or not
 
-        $model->updated_by=yii::$app->user->identity->firstname;
-           //status of version
-            $model->status=$status;
+        if (empty($model->getPhase())) {
+            Yii::$app->session->setFlash('error', 'Please create Phases for this quotation');
+            return $this->redirect(['..\quotation\view', 'id' => $model->quotation->id, 'customer' => $model->quotation->customer_id]);
+        }else {
+            $model_quotation = Quotation::find()->where(['id' => $quotation])->one();
+            $customer = Customer::find()->where(['id' => $model->quotation->customer_id])->one();
+
+            $model->updated_by = yii::$app->user->identity->firstname;
+            //status of version
+            $model->status = $status;
             $model->save();
             // overwrite the attribute of table Quotation
-           $this->updateQuotation($model_quotation,$model);
+            $this->updateQuotation($model_quotation, $model);
             if ($model->status == 'accepted') {
                 $customer->lead = 0;
                 $customer->save();
-                //generate a project
+                //generate a project once the quotation is accepted
                 $this->createProject($model);
-
-
-
             }
-            return $this->redirect(['quotation/view', 'id' => $quotation ,'customer'=>$model->quotation->customer->name]);
-        return $this->redirect(['quotation/view', 'id' => $quotation ,'customer'=>$model->quotation->customer->name]);
+        }
+
+        return $this->redirect(['quotation/view', 'id' => $quotation, 'customer' => $model->quotation->customer->id]);
     }
-  private function setprojectHistory($model){
-  $history = new ProjectHistory();
-  $history->project_id=$model->id;
-  $history->phase = $model->curn_phase;
-  $history->status = $model->status;
-  $history->created_by = yii::$app->user->identity->firstname;
-  $history->created_at = time();
-  $history->save();
+    private function setprojectHistory($model)
+    {
+        $history = new ProjectHistory();
+        $history->project_id = $model->id;
+        $history->phase = $model->curn_phase;
+        $history->status = $model->status;
+        $history->created_by = yii::$app->user->identity->firstname;
+        $history->created_at = time();
+        $history->save();
+    }
+    private function createProject($model)
+    {
+        $project = new Project();
+        $project->status = ProjectStatus::ONHOLD->value;
+        $project->quotation_id = $model->quotation_id;
+        $project->customer_id = $model->quotation->customer_id;
+        $project->curn_phase = $model->getPhase(); // Ensure this method returns a valid value
+        $project->name = $model->quotation->customer->name;
+        $project->created_by = yii::$app->user->identity->firstname;
+        $project->created_at = time();
+        $project->save();
+        $this->setprojectHistory($project);
+    }
+    private function updateQuotation($quotation, $model)
+    {
+        $quotation->status = $model->status;
+        $quotation->curn_reference = $model->reference;
+        $quotation->amount = $model->amount;
+        $quotation->save();
+    }
 
-  }
-private function createProject($model) {
-$project = new Project();
-$project->status = ProjectStatus::ONHOLD->value;
-$project->quotation_id = $model->quotation_id;
-$project->customer_id = $model->quotation->customer_id;
-$project->curn_phase = $model->getPhase(); // Ensure this method returns a valid value
-$project->name = $model->quotation->customer->name;
-$project->created_by = yii::$app->user->identity->firstname;
-$project->created_at = time();
-$project->save();
-$this->setprojectHistory($project);
-}
-  private function updateQuotation($quotation,$model){
- $quotation->status = $model->status;
- $quotation->curn_reference = $model->reference;
- $quotation->amount = $model->amount;
- $quotation->save();
-  }
 
-
-   //generate version of Quotations
+    //generate version of Quotations
     private function generateVersion($version)
     {
         $highestVersion = Version::find()->where(['quotation_id' => $version->quotation_id])->count();
@@ -151,14 +152,14 @@ $this->setprojectHistory($project);
             ->andWhere(['status' => QuotationStatus::REJECTED])
             ->exists();
     }
-      private function upload($model)
-      {
-      $url = Yii::$app->uploader->uploadModel($model, 'file', ['quotation', date('Y'), date('m'), date('d')]);
+    private function upload($model)
+    {
+        $url = Yii::$app->uploader->uploadModel($model, 'file', ['quotation', date('Y'), date('m'), date('d')]);
         if ($url) {
-        $model->pdf_file = $url;
-        $model->save();
-       }
-      }
+            $model->pdf_file = $url;
+            $model->save();
+        }
+    }
     public function actionView($id, $quotation)
     {
         return $this->render('view', [

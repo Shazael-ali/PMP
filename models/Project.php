@@ -56,9 +56,10 @@ class Project extends \yii\db\ActiveRecord
             [['customer_id', 'quotation_id', 'name', 'status'], 'required'],
             ['description', 'string', 'max' => 255],
              [['description'], 'trim'],
-            ['curn_phase', 'string'],
+             ['curn_phase', 'string'],
             [['start_date', 'end_date'], 'safe', 'on' => 'update'],
-            [['end_date'], 'validateEndDate'],
+            // [['end_date'], 'validateEndDate'],
+            ['end_date', 'compare', 'compareAttribute' => 'start_date', 'operator' => '>', 'message' => 'End Date must be greater than Start date.'],
             [['created_at'], 'integer'],
 
         ];
