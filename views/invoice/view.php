@@ -23,7 +23,12 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="invoice-view">
 
     <h1><?= Html::encode($this->title) ?></h1>
+    <!-- invoice Details data -->
+     <?php
+        $searchModel = new InvoiceDetailsSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
 
+        ?>
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
         <?= Html::a('Delete', ['delete', 'id' => $model->id], [
@@ -33,6 +38,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 'method' => 'post',
             ],
         ]) ?>
+
+          <?= Html::a('Export PDF', ['generate-pdf', 'id' => $model->id], ['class' => 'btn btn-info', 'target' => '_blank', 'data-pjax' => '0']) ?>
+          <div><?php
+         var_dump($model->getInvoiceDetails()) ?></div>
+
+
     </p>
 
     <?= DetailView::widget([
@@ -89,14 +100,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 
     <div class="project-view my-5">
-        <?php
-        $searchModel = new InvoiceDetailsSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
 
-
-
-
-        ?>
         <div class="col-md-12">
             <h2> <i class="bi bi-receipt text-info"></i> Items : <?= $this->title ?> (<?= $model->project->name ?>)</h2>
 

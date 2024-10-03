@@ -4,26 +4,16 @@ namespace app\controllers;
 
 use Yii;
 use app\models\Customer;
-use app\models\CustomerSearch;
-use app\models\Address;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
-use yii\filters\VerbFilter;
 
-use app\base\Model;
 use app\models\Invoice;
 use app\models\InvoiceDetails;
-use app\models\InvoiceDetailsSearch;
+
 use app\models\InvoiceSearch;
 use app\models\InvoiceSource;
 use app\models\Project;
-use app\models\ProjectService;
-use app\models\Service;
-use Exception;
-use yii\web\Response;
-use yii\widgets\ActiveForm;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Json;
+use Mpdf\Mpdf;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -336,4 +326,39 @@ class InvoiceController extends Controller
 
         ]);
     }
+
+
+
+    // // pdf Generator
+    // public function actionPdf(){
+    //     die('action pdf page ');
+    // }
+
+
+
+    public function actionGeneratePdf($id)
+    {
+      $model = $this->findModel($id);
+    // Prepare the content to be rendered in the PDF
+    $content = $this->renderPartial('_pdf', [
+    'model' => $model, // Pass data to the view
+    ]);
+
+    // Create an instance of Mpdf
+    $pdf = new Mpdf();
+
+    // Write the HTML content to the PDF
+    $pdf->WriteHTML($content);
+
+    // Output the PDF to browser or save it to a file
+    $pdf->Output('document.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
+
+    // To save the file to server
+    // $pdf->Output(Yii::getAlias('@webroot/files/document.pdf'), \Mpdf\Output\Destination::FILE);
+
+    // Disable Yii's layout rendering
+    return $this->renderPartial('_pdf', [ 'model' => $model]);
+    }
+
+
 }
