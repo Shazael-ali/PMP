@@ -40,12 +40,10 @@ $this->params['breadcrumbs'][] = $this->title;
                   if(!empty($model->created_at)){
                     $dateTime = DateTime::createFromFormat('YmdHis',$model->created_at);
                     return $dateTime? $dateTime->format('Y-m-d H:i:s') : '';
-
-
                   }return '';
               }
             ],
-              ['attribute' => 'created_at',
+              ['attribute' => 'updated_at',
               'value'=> function($model){
               if(!empty($model->updated_at)){
               $dateTime = DateTime::createFromFormat('YmdHis',$model->updated_at);

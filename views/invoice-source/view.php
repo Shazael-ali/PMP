@@ -35,8 +35,26 @@ $this->params['breadcrumbs'][] = $this->title;
             'tax',
             'omit_tax',
             'status',
-            'created_at',
-            'updated_at',
+
+             [
+             'attribute' => 'created_at',
+             'value' => function ($model){
+             if(!empty($model->created_at)){
+             $datetime = DateTime::createFromFormat('YmdHis',$model->created_at);
+             return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+             }return '';
+             }
+             ],
+            [
+                'attribute' => 'updated_at',
+                'value' => function ($model){
+                    if(!empty($model->updated_at)){
+                        $datetime = DateTime::createFromFormat('YmdHis',$model->updated_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }return '';
+                }
+              ],
+
             'created_by',
             'updated_by',
         ],

@@ -1,5 +1,6 @@
 <?php
 
+use PhpParser\Node\Expr\Empty_;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -43,15 +44,19 @@ $this->params['breadcrumbs'][] = $this->title;
             [
             'attribute' => 'created_at',
             'value' => function ($model) {
-            $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-            return $datetime?$datetime->format('Y-m-d H:i:s'):null;
+            if(!empty($model->created_at)){
+                $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                return $datetime?$datetime->format('Y-m-d H:i:s'): '';
+            } return '';
             },
             ],
             [
             'attribute' => 'updated_at',
             'value' => function ($model) {
-            $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-            return $datetime?$datetime->format('Y-m-d H:i:s'):null;
+                if(!empty($model->updated_at)){
+                $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
+                return $datetime?$datetime->format('Y-m-d H:i:s'):'';
+                }return '';
             },
             ],
             'created_by',

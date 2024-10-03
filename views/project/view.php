@@ -62,15 +62,19 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
             [
             'attribute' => 'created_at',
             'value' => function ($model) {
-            $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-            return $datetime->format('Y-m-d H:i:s');
+            if(!empty($model->created_at)){
+                $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                return $datetime?$datetime->format('Y-m-d H:i:s'):'';
+            }return '';
             },
             ],
             [
             'attribute' => 'updated_at',
             'value' => function ($model) {
-            $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-            return $datetime->format('Y-m-d H:i:s');
+                if(!empty($model->updated_at)){
+                     $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
+                     return $datetime?$datetime->format('Y-m-d H:i:s'):'';
+                }
             },
             ],
             'created_by',

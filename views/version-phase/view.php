@@ -7,7 +7,7 @@ use yii\widgets\DetailView;
 /** @var app\models\VersionPhase $model */
 
 $this->title = $model->phase->name;
-$this->params['breadcrumbs'][] = ['label' => 'Version ('.$model->version->reference.')', 'url' => ['../version/view' ,'id'=>$model->version->id,'quotation'=>$model->version->quotation_id]];
+$this->params['breadcrumbs'][] = ['label' => 'Version (' . $model->version->reference . ')', 'url' => ['../version/view', 'id' => $model->version->id, 'quotation' => $model->version->quotation_id]];
 
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
@@ -34,25 +34,30 @@ $this->params['breadcrumbs'][] = $this->title;
             'version.reference',
             'phase.name',
             [
-            'attribute' => 'duration',
-            'label' => 'Duration (Weeks)',
+                'attribute' => 'duration',
+                'label' => 'Duration (Weeks)',
 
             ],
 
             'status',
-             [
-             'attribute' => 'created_at',
-             'value' => function ($model) {
-             $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-             return $datetime->format('Y-m-d H:i:s');
-             },
-             ],
             [
-            'attribute' => 'update_at',
-            'value' => function ($model) {
-            $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-            return $datetime->format('Y-m-d H:i:s');
-            },
+                'attribute' => 'created_at',
+                'value' => function ($model) {
+                    if (!empty($model->created_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                        return $datetime?$datetime->format('Y-m-d H:i:s') : '';
+                    }
+                    return '';
+                },
+            ],
+            [
+                'attribute' => 'updated_at',
+                'value' => function ($model) {
+                    if (!empty($model->update_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->update_at);
+                        return $datetime?$datetime->format('Y-m-d H:i:s') : '';
+                    }
+                },
             ],
             'created_by',
             'updated_by',

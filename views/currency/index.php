@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = $this->title;
     </p>
 
     <?php Pjax::begin(); ?>
-    <?php  //echo $this->render('_search', ['model' => $searchModel]); ?>
+
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
@@ -38,8 +38,10 @@ $this->params['breadcrumbs'][] = $this->title;
            [
            'attribute' => 'created_at',
            'value' => function ($model) {
-           $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-           return $datetime->format('Y-m-d H:i:s');
+           if(!empty($model->created_at)){
+                $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                return $datetime?$datetime->format('Y-m-d H:i:s') : '';
+           } return '';
            },
            ],
             'created_by',

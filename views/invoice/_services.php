@@ -12,15 +12,12 @@ use yii\helpers\Html;
 $services = Json::decode($services ?? "[]");
 
 
-//create a variable to add each service and project in one array
 
 $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'target', fn($row) => $row);
 
 
 ?>
-<!-- <p><strong>Tax:</strong> <?php // $tax ?>%</p>
 
-<p><strong>Omit Tax:</strong> <?php //$omit_tax ? 'Yes' : 'No' ?></p>  -->
  <input
      type="hidden"
      class="original_tax"

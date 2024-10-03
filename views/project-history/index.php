@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
 
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
@@ -49,19 +49,16 @@ $this->params['breadcrumbs'][] = $this->title;
         ],
        'columns' => [
        'id',
-    //    [
-    //     'attribute'=> 'project_id',
-    //     'value' => 'project.name'
-
-    //    ],
 
        'phase',
        'status',
        [
        'attribute' => 'created_at',
        'value' => function ($model) {
-       $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-       return $datetime->format('Y-m-d H:i:s');
+        if(!empty($model->created_at)){
+            $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+            return $datetime?$datetime->format('Y-m-d H:i:s'):'';
+        }return '';
        },
        ],
        'created_by',
