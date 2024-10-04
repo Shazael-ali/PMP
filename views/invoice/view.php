@@ -40,8 +40,10 @@ $this->params['breadcrumbs'][] = $this->title;
         ]) ?>
 
           <?= Html::a('Export PDF', ['generate-pdf', 'id' => $model->id], ['class' => 'btn btn-info', 'target' => '_blank', 'data-pjax' => '0']) ?>
-          <div><?php
-         var_dump($model->getInvoiceDetails()) ?></div>
+          <div>
+            <?php
+        // var_dump($model->getInvoiceDetails()) ?>
+        </div>
 
 
     </p>
