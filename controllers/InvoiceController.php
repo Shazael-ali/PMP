@@ -52,6 +52,7 @@ class InvoiceController extends Controller
         $model->status = 'draft';
 
 
+
         if ($this->request->isPost) {
             if ($model->load($this->request->post())) {
                 $model->total_amount = str_replace(',', '', $model->total_amount);
@@ -72,6 +73,8 @@ class InvoiceController extends Controller
                         $invoiceDetails->item = $project['name'];
                         $invoiceDetails->rate = $project['rate'];
                         $invoiceDetails->currency = $project['currency'];
+                         $model->currency = $project['currency'];
+                         $model->save();
                         $invoiceDetails->qty = $project['qty'];
                         $invoiceDetails->tax = $project['tax'];
 
@@ -328,30 +331,51 @@ class InvoiceController extends Controller
     }
 
 
-
-    // // pdf Generator
-    // public function actionPdf(){
-    //     die('action pdf page ');
-    // }
-
-
-
     public function actionGeneratePdf($id)
     {
       $model = $this->findModel($id);
+
+      $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
     // Prepare the content to be rendered in the PDF
-    $content = $this->renderPartial('_pdf', [
-    'model' => $model, // Pass data to the view
-    ]);
+    $model->invoiceSource->name;
+    if($model->invoiceSource->name == 'Codendot LEB'){
+        $content = $this->renderPartial('_invoice_lb', [
+        'model' => $model,
+        'items' => $items
+        ]);
+    }else if($model->invoiceSource->name == 'Codendot UAE'){
+         $content = $this->renderPartial('_invoice_uae', [
+         'model' => $model,
+         'items' => $items
+         ]);
+    }
+
+
 
     // Create an instance of Mpdf
-    $pdf = new Mpdf();
+    $pdf = new Mpdf([
+    'margin_left' => 5,
+    'margin_right' => 5,
+    'margin_top' => 10,
+    'margin_bottom' => 10,
+    'margin_header' => 0,
+    'margin_footer' => 0
 
-    // Write the HTML content to the PDF
+    ]);
+
+         $stylesheetPath = Yii::getAlias('@webroot/css/site.css');
+
+         if (file_exists($stylesheetPath)) {
+         $stylesheet = file_get_contents($stylesheetPath);
+         $pdf->WriteHTML($stylesheet, \Mpdf\HTMLParserMode::HEADER_CSS);
+         } else {
+         throw new \Exception('CSS file not found: ' . $stylesheetPath);
+         }
+
     $pdf->WriteHTML($content);
 
     // Output the PDF to browser or save it to a file
-    $pdf->Output('document.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
+    $pdf->Output('InvoiceDocument.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
 
     // To save the file to server
     // $pdf->Output(Yii::getAlias('@webroot/files/document.pdf'), \Mpdf\Output\Destination::FILE);
