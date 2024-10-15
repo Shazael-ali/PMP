@@ -27,9 +27,10 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin(); ?>
     <div class='row pull-right'>
         <div class='col-lg-3 '>
-            <div>
-                <div class='fs-3 fw-bolder'>Invoice# <?php echo $model->invoice_number ?></div>
-            </div>
+              <div class="row">
+                <div class='col-md-4 fs-3 fw-bolder'>Invoice#</div>
+                <div class='col-md-8'><?= $form->field($model, 'invoice_number')->textInput()->label(false) ?></div>
+              </div>
             <div>
                 <?= $form->field($model, 'invoice_date')->widget(DatePicker::classname(), [
                     'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,

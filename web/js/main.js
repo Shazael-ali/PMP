@@ -232,7 +232,7 @@ const updateTotalAmount = () => {
             const taxRate = parseFloat(taxInput?.value) || 0
             if (taxRate > 0) {
                 tax = (rowSubtotal * taxRate) / 100
-                invoiceTax += rowSubtotal + tax // Add tax for this row to the total tax
+                invoiceTax +=  tax // Add tax for this row to the total tax
             }
 
             // Add the subtotal + tax to the total amount
@@ -309,6 +309,44 @@ positiveNumber = (input) => {
 		input.value = ""
 	}
 }
+
+
+
+//Invoice while selecting the invoice resource
+
+$("#source-id").on("select2:select", function () {
+	const sourceId = $("#source-id").val()
+
+	if (sourceId) {
+		$.ajax({
+			type: "GET",
+			url: "get-invoice-source",
+			data: {
+				source_id: sourceId,
+			},
+            success: function (response) {
+                console.log(response);
+                // console.log(response.invoiceNumber);
+                $("#invoice-invoice_number").val(response.invoiceNumber)
+
+			},
+		})
+	}
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // let checkedAmounts = []
 // let subTotal = 0

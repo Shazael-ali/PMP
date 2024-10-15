@@ -46,7 +46,8 @@ class InvoiceController extends Controller
     {
         $model = new Invoice();
         $model->created_by = Yii::$app->user->identity->firstname;
-        $model->invoice_number = $model->generateInvoiceNumber();
+        // $model->invoice_number = $model->generateInvoiceNumber();
+        // $model->invoice_number = 1;
         $model->invoice_date = date("Y-m-d");
         $model->terms = 'Due on receipt';
         $model->status = 'draft';
@@ -55,6 +56,7 @@ class InvoiceController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post())) {
+
                 $model->total_amount = str_replace(',', '', $model->total_amount);
                 $model->sub_total = str_replace(',', '', $model->sub_total);
                 $model->tax = str_replace(',', '', $model->tax);
@@ -329,7 +331,25 @@ class InvoiceController extends Controller
 
         ]);
     }
+   public function actionGetInvoiceSource($source_id){
+     $invoice_source = InvoiceSource::find()
+     ->innerJoin('country','country.id = invoice_source.country_id')
+     ->where(['invoice_source.id'=>$source_id])
+     ->one();
+    //  if($invoice_source->country->code == 'LEB'){
+    //     $invoiceNumber = Invoice::generateInvoiceNumber();
+    //      return $this->asJson(['invoiceNumber' => $invoiceNumber]);
 
+    //  }elseif($invoice_source->country->code == 'UAE'){
+    //     $invoiceUaeNumber = Invoice::generateUaeInvoiceNumber();
+    //    return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
+    //  }
+    $invoiceUaeNumber = Invoice::generateInvoiceNumber($invoice_source->country->code);
+    return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
+
+
+
+   }
 
     public function actionGeneratePdf($id)
     {
@@ -337,20 +357,12 @@ class InvoiceController extends Controller
 
       $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
     // Prepare the content to be rendered in the PDF
-    $model->invoiceSource->name;
-    if($model->invoiceSource->name == 'Codendot LEB'){
+      $model->invoiceSource->name;
+
         $content = $this->renderPartial('_invoice_lb', [
         'model' => $model,
         'items' => $items
         ]);
-    }else if($model->invoiceSource->name == 'Codendot UAE'){
-         $content = $this->renderPartial('_invoice_uae', [
-         'model' => $model,
-         'items' => $items
-         ]);
-    }
-
-
 
     // Create an instance of Mpdf
     $pdf = new Mpdf([
@@ -377,11 +389,10 @@ class InvoiceController extends Controller
     // Output the PDF to browser or save it to a file
     $pdf->Output('InvoiceDocument.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
 
-    // To save the file to server
-    // $pdf->Output(Yii::getAlias('@webroot/files/document.pdf'), \Mpdf\Output\Destination::FILE);
+
 
     // Disable Yii's layout rendering
-    return $this->renderPartial('_pdf', [ 'model' => $model]);
+    return $this->renderPartial('_invoice_lb', [ 'model' => $model]);
     }
 
 

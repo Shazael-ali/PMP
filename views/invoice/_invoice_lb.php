@@ -96,6 +96,17 @@ body {
     </div>
 
 </div>
+</div>
+
+<div>
+<?php
+  use yii\helpers\Html;
+  echo nl2br(Html::encode($model->invoiceSource->address ))
+?>
+</div>
+
+
+
    <div class='details'>
 
        <div class="right">
@@ -148,9 +159,9 @@ body {
 <div>
       <div class='right'>
           <p>Sub Total : <?php echo htmlspecialchars(number_format($model->sub_total))  ?> (<?php echo $model->currency?>)</p>
-          <?php if($model->tax != 0) :  ?>
-          <p>VAT : <?php echo htmlspecialchars(number_format($model->tax)) ?> (<?php echo $model->currency?>)</p>
-          <?php endif?>
+
+          <p>VAT <?php  echo '('.$model->invoiceSource->tax.' % )'?> : <?php echo htmlspecialchars(number_format($model->tax)) ?> (<?php echo $model->currency?>)</p>
+
           <p>Discount : <?php echo htmlspecialchars(number_format($model->discount)) ?> (<?php echo $model->currency?>)</p>
           <div>---------------------------------------</div>
           <p>Total : <?php echo htmlspecialchars(number_format($model->total_amount)) ?> (<?php echo $model->currency?>)</p>
@@ -159,10 +170,9 @@ body {
       </div>
 </div>
 
-
+<?php if(!empty($model->note)) :  ?>
 <div class="note">
-   <?php if($model->note) :  ?>
+
      <div><h2>Notes :</h2></div>
      <?php echo htmlspecialchars($model->note); ?>
  <?php endif; ?>
-</div>

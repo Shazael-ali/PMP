@@ -51,6 +51,12 @@ use yii\widgets\ActiveForm;
             <?php endif; ?>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-6">
+            <?= $form->field($model, 'address')->textarea(['rows' => '6']) ?>
+
+        </div>
+    </div>
 
     <div class="form-check form-switch ">
         <?= $form->field($model, 'omit_tax')->checkbox([
