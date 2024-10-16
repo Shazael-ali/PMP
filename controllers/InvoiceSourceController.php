@@ -55,8 +55,19 @@ class InvoiceSourceController extends Controller
         $model = new InvoiceSource();
         $model->created_by = Yii::$app->user->identity->firstname;
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+
+
+            if ($model->load($this->request->post())) {
+
+                     $this->upload($model);
+                     if ($model->file_image === null) {
+                     Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
+                     } elseif($model->save()){
+                     return $this->redirect(['view', 'id' => $model->id]);
+                     }
+
+                  return $this->redirect(['view', 'id' => $model->id]);
+
             }
         } else {
             $model->loadDefaultValues();
@@ -78,8 +89,15 @@ class InvoiceSourceController extends Controller
     {
         $model = $this->findModel($id);
          $model->updated_by = Yii::$app->user->identity->firstname;
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+
+        if ($this->request->isPost && $model->load($this->request->post()) && $model->validate()) {
+             $this->upload($model);
+             if ($model->file_image === null) {
+             Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
+             } elseif($model->save()){
+                 return $this->redirect(['view', 'id' => $model->id]);
+             }
+           $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
@@ -117,5 +135,24 @@ class InvoiceSourceController extends Controller
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+
+
+    //uplaod image in yii2
+
+    private function upload($model)
+    {
+
+        $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
+
+        if ($url) {
+
+        $model->file_image = $url;
+        print_r($url);
+        print_r($model->file_image);
+
+        $model->save();
+        }
     }
 }

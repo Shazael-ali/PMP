@@ -213,3 +213,9 @@ form div.required label.control-label:after {
 	outline: none;
 	cursor: context-menu;
 }
+
+.kv-file-remove,
+.kv-file-cancel,
+.btn-kv-close {
+	display: none !important;
+}

@@ -23,6 +23,7 @@ use yii\db\Expression;
  */
 class InvoiceSource extends \yii\db\ActiveRecord
 {
+        public $image;
         public function behaviors()
         {
         return [
@@ -50,9 +51,11 @@ class InvoiceSource extends \yii\db\ActiveRecord
             [['country_id'], 'required'],
             [['country_id', 'tax', 'omit_tax', 'created_at', 'updated_at'], 'integer'],
             [['name', 'status', 'created_by', 'updated_by'], 'string', 'max' => 255],
-              // validates if age is greater than or equal to 30
-              [['address'],'string'],
-              ['tax', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
+
+            [['file_image'],'string'],
+            [['image'], 'file','skipOnEmpty' => true,'extensions' => 'jpg'],
+            [['address'],'string'],
+            ['tax', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
         ];
     }
 

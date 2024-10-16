@@ -60,7 +60,7 @@ class Invoice extends \yii\db\ActiveRecord
             [['po', 'note', 'created_by', 'updated_by'], 'string', 'max' => 255],
             //   [['due_date'], 'compareDates'],
             ['due_date', 'compare', 'compareAttribute' => 'invoice_date', 'operator' => '>', 'message' => 'Due Date must be greater than invoice date.'],
-            ['discount', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message' => 'tax must be positive number'],
+            ['discount', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message' => 'Disount must be positive number'],
             ['invoice_number', 'match', 'pattern' => '/^INV-[0-9]{5,}(-[0-9]{2})?$/', 'message' => 'The structure should be INV-numbers or INV-numbers-year ( year should be in 2 digit )']
         ];
     }

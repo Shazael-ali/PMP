@@ -55,7 +55,7 @@ class Version extends \yii\db\ActiveRecord
     {
         return [
              [['quotation_id','duration','status','currency_id'], 'required'],
-             // [['pdf_file'], 'required', 'message' => 'Please select a PDF file.'],
+
              [['pdf_file'],'string'],
              [['file'], 'file','skipOnEmpty' => true,'extensions' => 'pdf', 'message' => 'Only PDF files are allowed.'],
              [['amount','duration'] ,'number'],
