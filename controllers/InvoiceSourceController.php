@@ -71,10 +71,8 @@ class InvoiceSourceController extends Controller
          $model->updated_by = Yii::$app->user->identity->firstname;
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->validate()) {
-             var_dump($model->image);
 
              $this->upload($model);
-               var_dump($model->image);
 
              if ($model->file_image === null) {
              Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
