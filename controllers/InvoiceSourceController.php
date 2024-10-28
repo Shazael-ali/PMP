@@ -149,12 +149,8 @@ class InvoiceSourceController extends Controller
         $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
 
         if ($url) {
-
-        $model->file_image = $url;
-        print_r($url);
-        print_r($model->file_image);
-
-        $model->save();
+            $model->file_image = $url;
+            $model->save();
         }
     }
 }
