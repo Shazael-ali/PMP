@@ -16,11 +16,6 @@ class InvoiceSourceController extends Controller
 {
 
 
-    /**
-     * Lists all InvoiceSource models.
-     *
-     * @return string
-     */
     public function actionIndex()
     {
         $searchModel = new InvoiceSourceSearch();
@@ -32,12 +27,7 @@ class InvoiceSourceController extends Controller
         ]);
     }
 
-    /**
-     * Displays a single InvoiceSource model.
-     * @param int $id ID
-     * @return string
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+
     public function actionView($id)
     {
         return $this->render('view', [
@@ -45,11 +35,7 @@ class InvoiceSourceController extends Controller
         ]);
     }
 
-    /**
-     * Creates a new InvoiceSource model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
+
     public function actionCreate()
     {
         $model = new InvoiceSource();
@@ -78,21 +64,14 @@ class InvoiceSourceController extends Controller
         ]);
     }
 
-    /**
-     * Updates an existing InvoiceSource model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
          $model->updated_by = Yii::$app->user->identity->firstname;
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->validate()) {
-            //   \var_dump($model->image);
-            //   die();
+
              $this->upload($model);
              if ($model->file_image === null) {
              Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
@@ -107,13 +86,7 @@ class InvoiceSourceController extends Controller
         ]);
     }
 
-    /**
-     * Deletes an existing InvoiceSource model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+
     public function actionDelete($id)
     {
          $model=$this->findModel($id);
@@ -138,7 +111,6 @@ class InvoiceSourceController extends Controller
 
         throw new NotFoundHttpException('The requested page does not exist.');
     }
-
 
 
     //uplaod image in yii2
