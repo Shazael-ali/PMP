@@ -48,12 +48,11 @@ class InvoiceSource extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_id'], 'required'],
+            [['country_id','file_image'], 'required'],
             [['country_id', 'tax', 'omit_tax', 'created_at', 'updated_at'], 'integer'],
             [['name', 'status', 'created_by', 'updated_by'], 'string', 'max' => 255],
-
             [['file_image'],'string'],
-            [['image'], 'file','skipOnEmpty' => true,'extensions' => 'jpg'],
+            [['image'], 'file','skipOnEmpty' => false,'extensions' => 'png'],
             [['address'],'string'],
             ['tax', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
         ];
@@ -82,6 +81,13 @@ class InvoiceSource extends \yii\db\ActiveRecord
         {
         return $this->hasOne(Country::class, ['id' => 'country_id']);
         }
+
+         // get image relative path
+         public function getRelativeImagePath($url)
+         {
+         $relative_path = parse_url($url, PHP_URL_PATH);
+         return ltrim($relative_path, '/');
+         }
 
 
 }

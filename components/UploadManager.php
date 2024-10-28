@@ -39,4 +39,5 @@ class UploadManager extends Component
         }
         return null;
     }
+
 }

@@ -36,7 +36,14 @@ $this->params['breadcrumbs'][] = $this->title;
             'omit_tax',
             'address',
             'status',
+            [
+                'attribute'=> 'file_image',
+                'format' =>'html',
+                'value' => function($model){
+                 return Html::img($model->file_image, ['width' => '300px','height'=> '70px']);
 
+                 }
+            ],
              [
              'attribute' => 'created_at',
              'value' => function ($model){

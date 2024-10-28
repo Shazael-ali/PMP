@@ -37,6 +37,15 @@ $this->params['breadcrumbs'][] = $this->title;
                ],
             'tax',
             'omit_tax',
+             [
+             'attribute'=> 'file_image',
+             'label' => 'Logo ',
+             'format' =>'html',
+             'value' => function($model){
+             return Html::img($model->file_image, ['width' => '250px','height'=> '70px']);
+
+             }
+             ],
             'status',
 
          [

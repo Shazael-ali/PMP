@@ -75,8 +75,8 @@ class InvoiceController extends Controller
                         $invoiceDetails->item = $project['name'];
                         $invoiceDetails->rate = $project['rate'];
                         $invoiceDetails->currency = $project['currency'];
-                         $model->currency = $project['currency'];
-                         $model->save();
+                        $model->currency = $project['currency'];
+                        $model->save();
                         $invoiceDetails->qty = $project['qty'];
                         $invoiceDetails->tax = $project['tax'];
 
@@ -142,24 +142,21 @@ class InvoiceController extends Controller
                 $model->total_amount = str_replace(',', '', $model->total_amount);
                 $model->sub_total = str_replace(',', '', $model->sub_total);
                 $model->tax = str_replace(',', '', $model->tax);
-                if($model->save()){
+                if ($model->save()) {
 
-                        $projectobject = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
-                        $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
+                    $projectobject = isset($_POST['Invoice']['project']) ? $_POST['Invoice']['project'] : [];
+                    $services = isset($_POST['Invoice']['services']) ? $_POST['Invoice']['services'] : [];
 
-                        $newItems = [];
-                        if ($projectobject) {
+                    $newItems = [];
+                    if ($projectobject) {
                         $newItems[] = $projectobject;
-                        }
-                         foreach($services as $service){
-                          $newItems[] = $service;
-
-                         }
-
-
-                          $this->createInvoiceItem($newItems,$model);
+                    }
+                    foreach ($services as $service) {
+                        $newItems[] = $service;
+                    }
 
 
+                    $this->createInvoiceItem($newItems, $model);
                 }
 
 
@@ -192,50 +189,46 @@ class InvoiceController extends Controller
 
 
 
-    public function createInvoiceItem($newItems,$model){
+    public function createInvoiceItem($newItems, $model)
+    {
 
 
-       foreach($newItems as $item){
+        foreach ($newItems as $item) {
 
 
-          \Yii::$app->db->createCommand()->delete('invoice_details', [
-           'invoice_id' => $model->id,
-           'item' => $item['name']
-           ])->execute();
-       }
+            \Yii::$app->db->createCommand()->delete('invoice_details', [
+                'invoice_id' => $model->id,
+                'item' => $item['name']
+            ])->execute();
+        }
 
-     foreach($newItems as $item){
+        foreach ($newItems as $item) {
 
-       if (isset($item['target'])) {
-
-
-             $invoiceDetail = new InvoiceDetails();
-
-             $invoiceDetail->invoice_id = $model->id;
-             $invoiceDetail->item = $item['name'];
-             $invoiceDetail->rate = $item['rate'];
-             $invoiceDetail->currency = $item['currency'];
-             $invoiceDetail->qty = $item['qty'];
-             $invoiceDetail->tax = $item['tax'];
-             $serviceDetail['amount'] = str_replace(',', '', $item['amount']);
-             $invoiceDetail->amount = $serviceDetail['amount'];
-             $invoiceDetail->discount = $item['discount'];
-             $invoiceDetail->target = $item['target'];
-             $invoiceDetail->discount_rate = $item['discount_rate'];
-             $invoiceDetail->description = $item['description'];
-             $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
-             $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
-
-             $invoiceDetail->save();
-
-       } else {
-       \Yii::warning('Skipping item due to missing or invalid target: ' . json_encode($item));
-       }
-
-    }
+            if (isset($item['target'])) {
 
 
+                $invoiceDetail = new InvoiceDetails();
 
+                $invoiceDetail->invoice_id = $model->id;
+                $invoiceDetail->item = $item['name'];
+                $invoiceDetail->rate = $item['rate'];
+                $invoiceDetail->currency = $item['currency'];
+                $invoiceDetail->qty = $item['qty'];
+                $invoiceDetail->tax = $item['tax'];
+                $serviceDetail['amount'] = str_replace(',', '', $item['amount']);
+                $invoiceDetail->amount = $serviceDetail['amount'];
+                $invoiceDetail->discount = $item['discount'];
+                $invoiceDetail->target = $item['target'];
+                $invoiceDetail->discount_rate = $item['discount_rate'];
+                $invoiceDetail->description = $item['description'];
+                $invoiceDetail->created_by = Yii::$app->user->identity->firstname;
+                $invoiceDetail->updated_by = Yii::$app->user->identity->firstname;
+
+                $invoiceDetail->save();
+            } else {
+                \Yii::warning('Skipping item due to missing or invalid target: ' . json_encode($item));
+            }
+        }
     }
     // drop dep project
     public function actionProjectList()
@@ -255,32 +248,32 @@ class InvoiceController extends Controller
         return ['output' => '', 'selected' => ''];
     }
 
-   // customer filtered by country
-   public function actionCustomerFilter(){
-     Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-     $out = [];
+    // customer filtered by country
+    public function actionCustomerFilter()
+    {
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $out = [];
 
-     if (isset($_POST['depdrop_parents'])) {
-     $parents = $_POST['depdrop_parents'];
-     if ($parents != null) {
-     $source = $parents[0];
+        if (isset($_POST['depdrop_parents'])) {
+            $parents = $_POST['depdrop_parents'];
+            if ($parents != null) {
+                $source = $parents[0];
 
-     $out = Customer::getCustomersByCountry($source);
-     return ['output' => $out, 'selected' => ''];
-     }
-     }
+                $out = Customer::getCustomersByCountry($source);
+                return ['output' => $out, 'selected' => ''];
+            }
+        }
 
-     return ['output' => '', 'selected' => ''];
+        return ['output' => '', 'selected' => ''];
+    }
 
-   }
 
-
-// ajax requests
-    public function actionGetServices($project_id,$customer_id,$source_id)
+    // ajax requests
+    public function actionGetServices($project_id, $customer_id, $source_id)
     {
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
-        $taxInfo = $this->getTax($customer_id ,$source_id);
+        $taxInfo = $this->getTax($customer_id, $source_id);
 
 
         return $this->renderPartial('_services', [
@@ -292,108 +285,111 @@ class InvoiceController extends Controller
         ]);
     }
 
-       public function getTax($customer_id, $source_id)
-       {
+    public function getTax($customer_id, $source_id)
+    {
 
-       $customer = Customer::findOne($customer_id);
-       $InvoiceSource = InvoiceSource::findOne($source_id);
-
-
-       if (!empty($InvoiceSource->country->name) && !empty($customer->country->name)) {
-
-       return ($InvoiceSource->country->name === $customer->country->name)
-       ? [
-       'tax' => $InvoiceSource->tax,
-       'omit_tax' => $InvoiceSource->omit_tax
-       ]
-       : ['tax' => 0, 'omit_tax' => null];
-       }
-
-       // Default return if country names are not available
-       return ['tax' => 0, 'omit_tax' => null];
-       }
+        $customer = Customer::findOne($customer_id);
+        $InvoiceSource = InvoiceSource::findOne($source_id);
 
 
-    public function actionGetInvoiceDetails($invoice_id, $project_id,$customer_id ,$source_id)
+        if (!empty($InvoiceSource->country->name) && !empty($customer->country->name)) {
+
+            return ($InvoiceSource->country->name === $customer->country->name)
+                ? [
+                    'tax' => $InvoiceSource->tax,
+                    'omit_tax' => $InvoiceSource->omit_tax
+                ]
+                : ['tax' => 0, 'omit_tax' => null];
+        }
+
+        // Default return if country names are not available
+        return ['tax' => 0, 'omit_tax' => null];
+    }
+
+
+    public function actionGetInvoiceDetails($invoice_id, $project_id, $customer_id, $source_id)
     {
         $project = Project::findOne($project_id);
         $services = Invoice::getListOfServices($project_id);
         $invoiceDetails = Invoice::getListofInvoiceDetails($invoice_id);
-           $taxInfo = $this->getTax($customer_id ,$source_id);
+        $taxInfo = $this->getTax($customer_id, $source_id);
 
 
         return $this->renderPartial('_services', [
             'services' => $services,
             'project' => $project,
             'invoiceDetails' => $invoiceDetails,
-             'tax' => $taxInfo['tax'],
-             'omit_tax' => $taxInfo['omit_tax']
+            'tax' => $taxInfo['tax'],
+            'omit_tax' => $taxInfo['omit_tax']
 
         ]);
     }
-   public function actionGetInvoiceSource($source_id){
-     $invoice_source = InvoiceSource::find()
-     ->innerJoin('country','country.id = invoice_source.country_id')
-     ->where(['invoice_source.id'=>$source_id])
-     ->one();
-    //  if($invoice_source->country->code == 'LEB'){
-    //     $invoiceNumber = Invoice::generateInvoiceNumber();
-    //      return $this->asJson(['invoiceNumber' => $invoiceNumber]);
+    public function actionGetInvoiceSource($source_id)
+    {
+        $invoice_source = InvoiceSource::find()
+            ->innerJoin('country', 'country.id = invoice_source.country_id')
+            ->where(['invoice_source.id' => $source_id])
+            ->one();
+        //  if($invoice_source->country->code == 'LEB'){
+        //     $invoiceNumber = Invoice::generateInvoiceNumber();
+        //      return $this->asJson(['invoiceNumber' => $invoiceNumber]);
 
-    //  }elseif($invoice_source->country->code == 'UAE'){
-    //     $invoiceUaeNumber = Invoice::generateUaeInvoiceNumber();
-    //    return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
-    //  }
-    $invoiceUaeNumber = Invoice::generateInvoiceNumber($invoice_source->country->code);
-    return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
-
-
-
-   }
+        //  }elseif($invoice_source->country->code == 'UAE'){
+        //     $invoiceUaeNumber = Invoice::generateUaeInvoiceNumber();
+        //    return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
+        //  }
+        $invoiceUaeNumber = Invoice::generateInvoiceNumber($invoice_source->country->code);
+        return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
+    }
 
     public function actionGeneratePdf($id)
     {
-      $model = $this->findModel($id);
 
-      $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
-    // Prepare the content to be rendered in the PDF
-      $model->invoiceSource->name;
+        $model = $this->findModel($id);
+
+        $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
+
+
+        $image = $model->invoiceSource->file_image;
 
         $content = $this->renderPartial('_invoice_lb', [
-        'model' => $model,
-        'items' => $items
+            'model' => $model,
+            'items' => $items,
+            'image' => $image,
         ]);
 
-    // Create an instance of Mpdf
-    $pdf = new Mpdf([
-    'margin_left' => 5,
-    'margin_right' => 5,
-    'margin_top' => 10,
-    'margin_bottom' => 10,
-    'margin_header' => 0,
-    'margin_footer' => 0
-
-    ]);
-
-         $stylesheetPath = Yii::getAlias('@webroot/css/site.css');
-
-         if (file_exists($stylesheetPath)) {
-         $stylesheet = file_get_contents($stylesheetPath);
-         $pdf->WriteHTML($stylesheet, \Mpdf\HTMLParserMode::HEADER_CSS);
-         } else {
-         throw new \Exception('CSS file not found: ' . $stylesheetPath);
-         }
-
-    $pdf->WriteHTML($content);
-
-    // Output the PDF to browser or save it to a file
-    $pdf->Output('InvoiceDocument.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
+        // Create an instance of Mpdf
+        $pdf = new Mpdf(
+            [
+                // 'debug' => true,
+                'margin_left' => 5,
+                'margin_right' => 5,
+                'margin_top' => 10,
+                'margin_bottom' => 10,
+                'margin_header' => 0,
+                'margin_footer' => 0,
 
 
+            ]
+        );
 
-    // Disable Yii's layout rendering
-    return $this->renderPartial('_invoice_lb', [ 'model' => $model]);
+        $stylesheetPath = Yii::getAlias('@webroot/css/site.css');
+
+        if (file_exists($stylesheetPath)) {
+            $stylesheet = file_get_contents($stylesheetPath);
+            $pdf->WriteHTML($stylesheet, \Mpdf\HTMLParserMode::HEADER_CSS);
+        } else {
+            throw new \Exception('CSS file not found: ' . $stylesheetPath);
+        }
+
+        $pdf->WriteHTML($content);
+
+        // Output the PDF to browser or save it to a file
+        $pdf->Output('InvoiceDocument.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
+
+
+
+        // Disable Yii's layout rendering
+        return $this->renderPartial('_invoice_lb', ['model' => $model]);
     }
-
-
 }

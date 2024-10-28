@@ -216,6 +216,9 @@ form div.required label.control-label:after {
 
 .kv-file-remove,
 .kv-file-cancel,
-.btn-kv-close {
+.btn-kv-close,
+.btn-kv-fullscreen,
+.btn-kv-borderless,
+.btn-kv-toggleheader {
 	display: none !important;
 }
