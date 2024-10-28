@@ -71,8 +71,11 @@ class InvoiceSourceController extends Controller
          $model->updated_by = Yii::$app->user->identity->firstname;
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->validate()) {
+             var_dump($model->image);
 
              $this->upload($model);
+               var_dump($model->image);
+
              if ($model->file_image === null) {
              Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
              } elseif($model->save()){
@@ -113,16 +116,14 @@ class InvoiceSourceController extends Controller
     }
 
 
-    //uplaod image in yii2
+   //Uplode Image For each invoice resource
 
     private function upload($model)
     {
 
         $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
 
-        if ($url) {
             $model->file_image = $url;
             $model->save();
-        }
     }
 }

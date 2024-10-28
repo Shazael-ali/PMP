@@ -66,7 +66,7 @@ use yii\helpers\Html;
         <div class='col-md-6'>
 
          <?= $form->field($model, 'image')->widget(FileInput::classname(), [
-    'options' => ['accept' => 'image/*', 'multiple' => false], // You can restrict the file type
+    'options' => ['accept' => 'image', 'multiple' => false], // You can restrict the file type
     'pluginOptions' => [
         'initialPreview' => [
             // Display the old file when updating

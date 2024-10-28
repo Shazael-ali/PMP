@@ -342,6 +342,7 @@ class InvoiceController extends Controller
         return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
     }
 
+
     public function actionGeneratePdf($id)
     {
 
@@ -349,8 +350,9 @@ class InvoiceController extends Controller
 
         $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
 
-
-        $image = $model->invoiceSource->file_image;
+       $image = (!empty($model->invoiceSource) && !empty($model->invoiceSource->file_image))
+       ? $model->invoiceSource->getRelativeImagePath($model->invoiceSource->file_image)
+       : '';
 
         $content = $this->renderPartial('_invoice_lb', [
             'model' => $model,

@@ -48,11 +48,12 @@ class InvoiceSource extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['country_id','file_image'], 'required'],
+            [['country_id'], 'required'],
             [['country_id', 'tax', 'omit_tax', 'created_at', 'updated_at'], 'integer'],
             [['name', 'status', 'created_by', 'updated_by'], 'string', 'max' => 255],
+
             [['file_image'],'string'],
-            [['image'], 'file','skipOnEmpty' => false,'extensions' => 'png'],
+            [['image'], 'file','skipOnEmpty' => true,'extensions' => 'png'],
             [['address'],'string'],
             ['tax', 'compare', 'compareValue' => 0, 'operator' => '>=', 'type' => 'number', 'message'=>'tax must be positive number'],
         ];

@@ -86,11 +86,14 @@
 
 <div class="invoice-container">
     <div class="left-column">
-        <img
-            class="logo"
-            src="<?=  $model->invoiceSource->getRelativeImagePath($image) ?>"
-            alt="Logo"
-        />
+        <?php if($image): ?>
+          <img
+              class="logo"
+              src="<?=  $image ?>"
+              alt="Logo"
+          />
+        <?php endif;?>
+
     </div>
     <div class="right-column">
 
