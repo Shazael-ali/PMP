@@ -66,10 +66,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     'attribute' => 'lead',
                     'format' => 'raw',
                     'headerOptions' => ['style' => 'width: 80px;'],
+                    'contentOptions' => ['class' => 'text-center'],
                     'value' => function ($model) {
-                        $color = $model->lead == 1 ? 'success' : 'secondary';
-                        return '<span class="badge bg-' . $color . ' p-2">' . 
-                               ($model->lead == 1 ? 'Yes' : 'No') . '</span>';
+                        return '<div class="form-check d-flex justify-content-center">
+                                <input class="form-check-input" type="checkbox" ' . ($model->lead == 1 ? 'checked' : '') . ' disabled>
+                                </div>';
                     }
                 ],
                 [

@@ -1,0 +1,41 @@
+.project-index {
+    border-radius: 10px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0,0,0,.125);
+    padding: 1rem;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-top: none;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.summary-info {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.action-button .dropdown-menu {
+    min-width: 180px;
+}
+
+.action-button .dropdown-item {
+    padding: 0.5rem 1rem;
+}
+
+.action-button .dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+.small-button {
+    white-space: nowrap;
+}

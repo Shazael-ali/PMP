@@ -139,14 +139,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'invoice' ? 'active' : '' ?>"
+                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'business-type' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/business-type/index']) ?>">
                                         <i class="bi bi-building me-2"></i>
                                         <span>Business Type</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'invoice' ? 'active' : '' ?>"
+                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'quotation-type' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/quotation-type/index']) ?>">
                                         <i class="bi bi-file-earmark-ruled me-2"></i>
                                         <span>Quotation Type</span>
