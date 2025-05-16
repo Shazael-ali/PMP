@@ -21,23 +21,20 @@ if ($customer) {
 }
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-   <?php  Pjax::begin([
-                'id' => 'grid-pjax',
-                'timeout' => 10000,
-                'enablePushState' => false, // Disable browser URL change
-            ]); ?>
+<?php Pjax::begin([
+    'id' => 'grid-pjax',
+    'timeout' => 10000,
+    'enablePushState' => false,
+]); ?>
 <div class="contact-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <p>
-        <?= Html::a('Create Contact', ['create', 'customer' => yii::$app->request->get('customer')], ['class' => 'btn btn-success']) ?>
-    </p>
-
-
-
-    ?>
-
+    <h1>
+        <?= Html::encode($this->title) ?>
+    </h1>
+    <div class="d-flex justify-content-end align-items-center mb-1">
+        <p>
+            <?= Html::a('Create Contact', ['create', 'customer' => yii::$app->request->get('customer')], ['class' => 'btn btn-success']) ?>
+        </p>
+    </div>
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -57,16 +54,14 @@ $this->params['breadcrumbs'][] = $this->title;
             [
                 'attribute' => 'created_at',
                 'value' => function ($model) {
-                    if(!empty($model->created_at)){
-                    $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                    return $datetime? $datetime->format('Y-m-d H:i:s') : '';
+                    if (!empty($model->created_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
                     }
                     return '';
                 },
             ],
-
             'created_by',
-
             [
                 'header' => '',
                 'format' => 'raw',
@@ -93,5 +88,4 @@ $this->params['breadcrumbs'][] = $this->title;
         ],
     ]); ?>
     <?php Pjax::end(); ?>
-
 </div>

@@ -90,8 +90,8 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
             'authkey' => 'Auth Key',
             'status' =>  'Status',
             'type'=> 'Type',
-            'created_by' => 'created_by',
-            'update_by' => 'update_by'
+            'created_by' => 'Created By',
+            'update_by' => 'Updated By'
         ];
     }
   public function uppercaseFirstLetter($attribute, $params)

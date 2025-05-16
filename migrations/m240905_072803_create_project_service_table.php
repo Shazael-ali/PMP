@@ -17,7 +17,7 @@ class m240905_072803_create_project_service_table extends Migration
             'price' => $this->decimal(10, 1)->notNull(),
             'duration' => $this->string(),
             'start_date' => $this->timestamp(),
-            'next_due_date' => $this->timestamp(),
+            'next_due_date' => $this->timestamp()->null(),
             'status' => $this->string(),
             'created_at' => $this->bigInteger(),
             'updated_at' => $this->bigInteger(),

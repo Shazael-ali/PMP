@@ -12,7 +12,7 @@ $env = require(dirname(__DIR__).DIRECTORY_SEPARATOR.'.env.php');
 
 $config = [
     'id' => 'basic',
-    'name' => 'Notify',
+    'name' => 'Codendot Payment Manager',
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'aliases' => [

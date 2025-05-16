@@ -28,10 +28,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <head>
     <title><?= Html::encode($this->title) ?></title>
     <?= Html::cssFile('@web/sass/layout.scss') ?>
-     <link
-         href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
-         rel="stylesheet"
-     >
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+        rel="stylesheet">
     <?php $this->head() ?>
 </head>
 
@@ -50,27 +49,27 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             'options' => ['class' => 'navbar-nav'],
             'items' => [
 
-                ['label' => 'Customer', 'url' => ['/customer/index']],
-                ['label' => 'Contact', 'url' => ['/contact/index']],
-                 ['label' => 'Quotation', 'url' => ['/quotation/index']],
+                ['label' => 'Customers', 'url' => ['/customer/index']],
+                ['label' => 'Contacts', 'url' => ['/contact/index']],
+                ['label' => 'Quotation', 'url' => ['/quotation/index']],
                 ['label' => 'Users', 'url' => ['/user/index']],
-                ['label'=>'Project' ,'url'=>['/project/index']],
-                ['label' =>'Invoice', 'url'=>['/invoice/index']],
+                ['label' => 'Projects', 'url' => ['/project/index']],
+                ['label' => 'Invoices', 'url' => ['/invoice/index']],
                 [
-                'label' => 'More',
-                'items' => [
-                ['label'=>'Business Type', 'url' => '/business-type/index'],
-                ['label'=>'Quotation Type', 'url' => '/quotation-type/index'],
-                ['label'=>'Currency', 'url' => '/currency/index'],
-                ['label'=>'Phases', 'url' => '/phase/index'],
-                ['label'=>'Services','url'=>'/service/index'],
-                ['label'=>'Country', 'url' =>'/country/index'],
-                ['label'=>'Invoice Source','url'=>'/invoice-source/index']
-                ],
+                    'label' => 'More',
+                    'items' => [
+                        ['label' => 'Business Type', 'url' => '/business-type/index'],
+                        ['label' => 'Quotation Type', 'url' => '/quotation-type/index'],
+                        ['label' => 'Currency', 'url' => '/currency/index'],
+                        ['label' => 'Phases', 'url' => '/phase/index'],
+                        ['label' => 'Services', 'url' => '/service/index'],
+                        ['label' => 'Country', 'url' => '/country/index'],
+                        ['label' => 'Invoice Source', 'url' => '/invoice-source/index']
+                    ],
                 ],
                 Yii::$app->user->isGuest
                     ? ['label' => 'Login', 'url' => ['/site/login']]
-                    : '<li class="nav-item">'
+                    : '<li class="nav-item logout-nav-item">'
                     . Html::beginForm(['/site/logout'])
                     . Html::submitButton(
                         'Logout (' . Yii::$app->user->identity->email . ')',
@@ -86,24 +85,28 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 
     <main id="main" class="flex-shrink-0" role="main">
         <div class="container mb-5">
-          <div class='row'>
-              <div class='col-md-12'>
-                 <?php if (!empty($this->params['breadcrumbs'])) : ?>
-                 <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
-                 <?php endif ?>
-                 <?= Alert::widget() ?>
-                 <?= $content ?>
-              </div>
-          </div>
-</div>
-
+            <div class='row'>
+                <div class='col-md-12'>
+                    <?php if (!empty($this->params['breadcrumbs'])) : ?>
+                        <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
+                    <?php endif ?>
+                    <?= Alert::widget() ?>
+                    <?= $content ?>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer id="footer" class="mt-auto py-3 bg-light">
         <div class="container">
             <div class="row text-muted">
-                <div class="col-md-6 text-center text-md-start">&copy; My Company <?= date('Y') ?></div>
-                <div class="col-md-6 text-center text-md-end"><?= Yii::powered() ?></div>
+                <div class="col-md-12 text-center text-md-center">
+                    Copyright &copy; <?= date('Y') ?>
+                    Powered by
+                    <a href="https://codendot.com/" class="text-black fw-bold">
+                        Codendot
+                    </a>
+                </div>
             </div>
         </div>
     </footer>

@@ -69,7 +69,7 @@ class Contact extends ActiveRecord
             'customer_id' => 'Customer Name',
             'name' => 'Name',
             'email' => 'Email',
-            'job_position' => 'Job Postion',
+            'job_position' => 'Postion',
             'phone' => 'Phone',
             'status' => 'Status',
             'created_at' => 'Created At',
