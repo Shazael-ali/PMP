@@ -12,7 +12,7 @@ $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div>
-    <h1>Notify</h1>
+    <h1>Codendot Payment Manager</h1>
 </div>
 <div>
     <div class="site-login">
@@ -48,8 +48,6 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
 
                 <?php ActiveForm::end(); ?>
-
-
 
             </div>
         </div>
