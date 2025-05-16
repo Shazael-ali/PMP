@@ -1,5 +1,4 @@
 <?php
-
 use app\models\Service;
 use yii\bootstrap5\ButtonDropdown;
 use yii\helpers\Html;
@@ -15,54 +14,102 @@ use yii\widgets\Pjax;
 $this->title = 'Services';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="service-index">
 
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <p>
-        <?= Html::a('Create Service', ['create'], ['class' => 'btn btn-success']) ?>
-    </p>
-
-    <?php Pjax::begin(); ?>
-
-
-    <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
-
-
-            'id',
-            'name',
-            'description:ntext',
-            'status',
-            'created_by',
-
-            [
-                'header' => '',
-                'format' => 'raw',
-                'value' => function ($dataProvider) {
-                    return ButtonDropdown::widget([
-                        'label' => 'Action',
-                        'dropdown' => [
-                            'items' => [
-                                ['label' => 'View', 'url' => Url::to(['view', 'id' => $dataProvider->id])],
-                                ['label' => 'Update', 'url' => Url::to(['update', 'id' => $dataProvider->id])],
-                                ['label' => 'Delete', 'url' => Url::to(['delete', 'id' => $dataProvider->id])],
-
+<div class="service-index card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h4 class="m-0"><i class="bi bi-gear-wide-connected me-2"></i><?= Html::encode($this->title) ?></h4>
+        <?= Html::a('<i class="bi bi-plus-circle me-1"></i> Create Service', ['create'], ['class' => 'btn btn-success']) ?>
+    </div>
+    
+    <div class="card-body">
+        <?php Pjax::begin(['id' => 'service-grid']); ?>
+        
+        <?= GridView::widget([
+            'dataProvider' => $dataProvider,
+            'filterModel' => $searchModel,
+            'tableOptions' => ['class' => 'table table-striped table-hover'],
+            'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> services</div>',
+            'columns' => [
+                [
+                    'attribute' => 'id',
+                    'headerOptions' => ['style' => 'width: 60px;'],
+                ],
+                [
+                    'attribute' => 'name',
+                    'format' => 'raw',
+                    'value' => function($model) {
+                        return Html::a(Html::encode($model->name), ['view', 'id' => $model->id], [
+                            'data-pjax' => '0',
+                            'class' => 'fw-bold text-decoration-none'
+                        ]);
+                    },
+                ],
+                [
+                    'attribute' => 'description',
+                    'format' => 'ntext',
+                    'contentOptions' => ['class' => 'text-truncate', 'style' => 'max-width: 200px;'],
+                ],
+                [
+                    'attribute' => 'status',
+                    'format' => 'raw',
+                    'headerOptions' => ['style' => 'width: 100px;'],
+                    'value' => function ($model) {
+                        $statusClasses = [
+                            'active' => 'success',
+                            'deleted' => 'danger',
+                            'inactive' => 'warning',
+                        ];
+                        $statusClass = $statusClasses[strtolower($model->status)] ?? 'secondary';
+                        return '<span class="badge bg-' . $statusClass . ' p-2">' . 
+                               Html::encode($model->status) . '</span>';
+                    }
+                ],
+                [
+                    'attribute' => 'created_by',
+                    'headerOptions' => ['style' => 'width: 110px;'],
+                ],
+                [
+                    'header' => '',
+                    'format' => 'raw',
+                    'headerOptions' => ['style' => 'width: 80px;'],
+                    'contentOptions' => ['class' => 'text-end'],
+                    'value' => function ($model) {
+                        return ButtonDropdown::widget([
+                            'label' => '<i class="bi bi-three-dots-vertical"></i>',
+                            'encodeLabel' => false,
+                            'buttonOptions' => ['class' => 'btn btn-outline-secondary btn-sm'],
+                            'dropdown' => [
+                                'items' => [
+                                    ['label' => '<i class="bi bi-eye me-2"></i> View', 'url' => Url::to(['view', 'id' => $model->id])],
+                                    ['label' => '<i class="bi bi-pencil me-2"></i> Update', 'url' => Url::to(['update', 'id' => $model->id])],
+                                    ['label' => '<i class="bi bi-trash me-2"></i> Delete', 'url' => Url::to(['delete', 'id' => $model->id]), 'linkOptions' => [
+                                        'data' => [
+                                            'confirm' => 'Are you sure you want to delete this item?',
+                                            'method' => 'post',
+                                        ],
+                                    ]],
+                                ],
+                                'encodeLabels' => false,
+                                'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
                             ],
-                            'options' => ['class' => 'dropdown-menu'],
-                        ],
-                        'options' => [
-                            'class' => ['action-button', 'small-button'],
-                            'onclick' => 'redirectDropdown(event)',
-                        ],
-                    ]);
-                },
+                            'options' => [
+                                'class' => ['action-button', 'small-button'],
+                                'onclick' => 'redirectDropdown(event)',
+                            ],
+                        ]);
+                    },
+                ],
             ],
-        ],
-    ]); ?>
-
-    <?php Pjax::end(); ?>
-
+        ]); ?>
+        
+        <?php Pjax::end(); ?>
+    </div>
 </div>
+
+<?php 
+$this->registerJs("
+function redirectDropdown(event) {
+    event.stopPropagation();
+}
+", \yii\web\View::POS_HEAD);
+?>
