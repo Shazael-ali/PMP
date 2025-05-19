@@ -19,7 +19,7 @@ class CustomerSearch extends Customer
     {
         return [
             [['id',  'created_at', 'updated_at'], 'integer'],
-            [['name', 'code', 'status', 'created_by', 'updated_by','business_id','lead'], 'safe'],
+            [['name', 'code', 'status', 'created_by', 'updated_by', 'business_id', 'lead'], 'safe'],
         ];
     }
 
@@ -41,16 +41,16 @@ class CustomerSearch extends Customer
      */
     private function filtering()
     {
-    $lead = Yii::$app->request->get('lead');
-    $query = Customer::find();
+        $lead = Yii::$app->request->get('lead');
+        $query = Customer::find();
 
-    if ($lead === '1') {
-    $query->andWhere(['lead' => '1']);
-    } elseif ($lead === '0') {
-    $query->andWhere(['lead' => '0']);
-    }
+        if ($lead === '1') {
+            $query->andWhere(['lead' => '1']);
+        } elseif ($lead === '0') {
+            $query->andWhere(['lead' => '0']);
+        }
 
-    return $query;
+        return $query;
     }
     public function search($params)
     {
@@ -60,6 +60,9 @@ class CustomerSearch extends Customer
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 10, 
+            ],
         ]);
 
         $this->load($params);
@@ -69,15 +72,15 @@ class CustomerSearch extends Customer
             // $query->where('0=1');
             return $dataProvider;
         }
-          $query->joinWith('business');
+        $query->joinWith('business');
 
-           if (!empty($this->lead)) {
-           if (strcasecmp($this->lead, 'lead') === 0) {
-           $query->andFilterWhere(['lead' => 1]);
-           } elseif (strcasecmp($this->lead, 'customer') === 0) {
-           $query->andFilterWhere(['lead' => 0]);
-           }
-           }
+        if (!empty($this->lead)) {
+            if (strcasecmp($this->lead, 'lead') === 0) {
+                $query->andFilterWhere(['lead' => 1]);
+            } elseif (strcasecmp($this->lead, 'customer') === 0) {
+                $query->andFilterWhere(['lead' => 0]);
+            }
+        }
 
         // grid filtering conditions
         $query->andFilterWhere([
@@ -89,12 +92,12 @@ class CustomerSearch extends Customer
         ]);
 
         $query
-            ->andFilterWhere(['like','customer.id',$this->id])
+            ->andFilterWhere(['like', 'customer.id', $this->id])
             ->andFilterWhere(['like', 'customer.name', $this->name])
             ->andFilterWhere(['like', 'code', $this->code])
             ->andFilterWhere(['like', 'status', $this->status])
 
-            ->andFilterWhere(['like','business_type.name',$this->business_id])
+            ->andFilterWhere(['like', 'business_type.name', $this->business_id])
             ->andFilterWhere(['like', 'created_by', $this->created_by])
             ->andFilterWhere(['like', 'updated_by', $this->updated_by]);
 

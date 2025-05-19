@@ -94,10 +94,14 @@ Note: These commands are prepared for future development when SASS may be added 
 
 This project follows the Yii2 MVC architecture. 
 
+To go locally you can use 
+```
+php yii serve
+```   
 
 ## Contributors
 - Shaza El Ali - Original Developer
-- Youssef Al Mostafa - hmmm
+- Youssef Al Mostafa - Frontend Developer
 
 ---
 Made with ❤️ by Shaza El Ali

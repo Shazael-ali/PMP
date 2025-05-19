@@ -37,6 +37,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'dataProvider' => $dataProvider,
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> contacts</div>',
             'pager' => [
                 'class' => LinkPager::class,

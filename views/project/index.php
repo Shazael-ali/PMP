@@ -1,9 +1,8 @@
 <?php
-use app\models\Project;
 use yii\bootstrap5\ButtonDropdown;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\grid\ActionColumn;
+use yii\bootstrap5\LinkPager;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 
@@ -37,6 +36,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> projects</div>',
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
             'columns' => [
                 [
                     'attribute' => 'id',
@@ -118,6 +118,15 @@ $this->params['breadcrumbs'][] = $this->title;
                         ]);
                     },
                 ],
+            ],
+            'pager' => [
+                'class' => LinkPager::class,
+                'options' => ['class' => 'pagination justify-content-center'],
+                'maxButtonCount' => 5,
+                'firstPageLabel' => '<i class="bi bi-chevron-double-left"></i>',
+                'lastPageLabel' => '<i class="bi bi-chevron-double-right"></i>',
+                'prevPageLabel' => '<i class="bi bi-chevron-left"></i>',
+                'nextPageLabel' => '<i class="bi bi-chevron-right"></i>',
             ],
         ]); ?>
         

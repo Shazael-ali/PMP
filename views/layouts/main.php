@@ -154,7 +154,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                 </li>
 
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                                    <a class="nav-link dropdown-toggle d-flex align-items-center"
+                                        href="/"
                                         id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="bi bi-three-dots me-2"></i>
                                         <span>More</span>

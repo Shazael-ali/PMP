@@ -30,6 +30,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> users</div>',
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
             'pager' => [
                 'class' => LinkPager::class,
                 'options' => ['class' => 'pagination justify-content-center'],

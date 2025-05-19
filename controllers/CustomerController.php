@@ -30,8 +30,8 @@ class CustomerController extends Controller
         $dataProvider = $searchModel->search($this->request->queryParams);
 
         return $this->render('index', [
-        'searchModel' => $searchModel,
-        'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
         ]);
     }
 
@@ -49,30 +49,29 @@ class CustomerController extends Controller
     {
         $model = new Customer();
 
-       $model->status=ContentStatus::ACTIVE;
-       $model->created_by =Yii::$app->user->identity->firstname;
-       $model->lead = 1;
+        $model->status = ContentStatus::ACTIVE;
+        $model->created_by = Yii::$app->user->identity->firstname;
+        $model->lead = 1;
 
-       if ($this->request->isPost) {
-       if ($model->load($this->request->post()) && $model->validate()) {
-       if($model->save()){
-       Yii::$app->session->setFlash('success', 'Customer is created successfly');
-       return $this->redirect(['view', 'id' => $model->id]);
-       }else{
-       Yii::$app->session->setFlash('error', 'Customer cant not created ,please check field');
-       return $this->render('create', [
-       'model' => $model,
-       ]);
-       }
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post()) && $model->validate()) {
+                if ($model->save()) {
+                    Yii::$app->session->setFlash('success', 'Customer is created successfly');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                } else {
+                    Yii::$app->session->setFlash('error', 'Customer cant not created ,please check field');
+                    return $this->render('create', [
+                        'model' => $model,
+                    ]);
+                }
+            }
+        } else {
+            $model->loadDefaultValues();
+        }
 
-       }
-       } else {
-       $model->loadDefaultValues();
-       }
-
-       return $this->render('create', [
-       'model' => $model,
-       ]);
+        return $this->render('create', [
+            'model' => $model,
+        ]);
     }
 
 
@@ -80,17 +79,17 @@ class CustomerController extends Controller
     {
         $model = $this->findModel($id);
 
-        $model->updated_by =Yii::$app->user->identity->firstname;
-        if ($this->request->isPost && $model->load($this->request->post()) ) {
-        if($model->save()){
-        Yii::$app->session->setFlash('success', $model->name.' Customer is Updated successfly');
-        return $this->redirect(['view', 'id' => $model->id]);
-        }else{
-        Yii::$app->session->setFlash('error', $model->name.'Customer is UnUpdated!! , Check your Data');
-        return $this->render('update', [
-        'model' => $model,
-        ]);
-        }
+        $model->updated_by = Yii::$app->user->identity->firstname;
+        if ($this->request->isPost && $model->load($this->request->post())) {
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', $model->name . ' Customer is Updated successfly');
+                return $this->redirect(['view', 'id' => $model->id]);
+            } else {
+                Yii::$app->session->setFlash('error', $model->name . 'Customer is UnUpdated!! , Check your Data');
+                return $this->render('update', [
+                    'model' => $model,
+                ]);
+            }
         }
 
         return $this->render('update', [
@@ -107,11 +106,11 @@ class CustomerController extends Controller
      */
     public function actionDelete($id)
     {
-       $model=$this->findModel($id);
-       $model->status=ContentStatus::DELETED;
-       $model->save();
-       Yii::$app->session->setFlash('success', $model->name.' '.'is successfly Deleted !!');
-       return $this->redirect(['index']);
+        $model = $this->findModel($id);
+        $model->status = ContentStatus::DELETED;
+        $model->save();
+        Yii::$app->session->setFlash('success', $model->name . ' ' . 'is successfly Deleted !!');
+        return $this->redirect(['index']);
     }
 
     /**

@@ -20,7 +20,6 @@ class QuotationSearch extends Quotation
         return [
             [['id',  'created_at', 'updated_at'], 'integer'],
             [['curn_reference', 'status', 'created_by', 'updated_by','customer_id', 'quotation_type_id','amount'], 'safe'],
-
         ];
     }
 
@@ -62,6 +61,9 @@ class QuotationSearch extends Quotation
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 10, 
+            ],
         ]);
 
         $this->load($params);

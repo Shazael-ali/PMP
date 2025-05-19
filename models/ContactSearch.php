@@ -40,33 +40,37 @@ class ContactSearch extends Contact
      *
      * @return ActiveDataProvider
      */
-//  private function filterbyCustomer()
-//     {
-//         $customer = Yii::$app->request->get('customer');
-//         $query = Contact::find(); // This should reference the Contact model
+    //  private function filterbyCustomer()
+    //     {
+    //         $customer = Yii::$app->request->get('customer');
+    //         $query = Contact::find(); // This should reference the Contact model
 
-//         if ($customer !== null) {
-//             $query->andWhere(['customer_id' => $customer, 'status' => ContentStatus::ACTIVE]);
-//         } else {
-//             $query->andWhere(['status' => ContentStatus::ACTIVE]);
-//         }
+    //         if ($customer !== null) {
+    //             $query->andWhere(['customer_id' => $customer, 'status' => ContentStatus::ACTIVE]);
+    //         } else {
+    //             $query->andWhere(['status' => ContentStatus::ACTIVE]);
+    //         }
 
-//         return $query;
-//     }
+    //         return $query;
+    //     }
 
     public function search($params)
-    {   $customer = Yii::$app->request->get('customer');
-    //   var_dump($customer); // Add this line to inspect the value of $customer
-    //   die;
-           $query = Contact::find();
-        if($customer!== null){
-             $query->andWhere(['contact.customer_id' => $customer]);
+    {
+        $customer = Yii::$app->request->get('customer');
+        //   var_dump($customer); // Add this line to inspect the value of $customer
+        //   die;
+        $query = Contact::find();
+        if ($customer !== null) {
+            $query->andWhere(['contact.customer_id' => $customer]);
         }
 
 
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 10,
+            ],
         ]);
 
         $this->load($params);
@@ -92,25 +96,26 @@ class ContactSearch extends Contact
 
         return $dataProvider;
     }
-    public function searchContactByoneCustomer($params,$customer){
-       $query= Contact::find()->where(['customer_id'=>$customer]);
-       $dataProvider = new ActiveDataProvider([
-        'query' => $query,
-       ]);
+    public function searchContactByoneCustomer($params, $customer)
+    {
+        $query = Contact::find()->where(['customer_id' => $customer]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
         $this->load($params);
-         if (!$this->validate()) {
-         // uncomment the following line if you do not want to return any records when validation fails
-         // $query->where('0=1');
-         return $dataProvider;
-         }
-         $query->joinWith('customer');
+        if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+            return $dataProvider;
+        }
+        $query->joinWith('customer');
 
-         $query->andFilterWhere(['like','contact.name',$this->name])
-         ->andFilterWhere(['like','job_position',$this->job_position])
-         ->andFilterWhere(['like','email',$this->email])
-         ->andFilterWhere(['like','contact.phone', $this->phone])
-         ->andFilterWhere(['like','contact.created_at',$this->created_at])
-         ->andFilterWhere(['like', 'contact.status', $this->status]);
-          return $dataProvider;
+        $query->andFilterWhere(['like', 'contact.name', $this->name])
+            ->andFilterWhere(['like', 'job_position', $this->job_position])
+            ->andFilterWhere(['like', 'email', $this->email])
+            ->andFilterWhere(['like', 'contact.phone', $this->phone])
+            ->andFilterWhere(['like', 'contact.created_at', $this->created_at])
+            ->andFilterWhere(['like', 'contact.status', $this->status]);
+        return $dataProvider;
     }
 }

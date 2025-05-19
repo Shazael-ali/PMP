@@ -1,4 +1,5 @@
 <?php
+
 use app\models\Customer;
 use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
@@ -20,15 +21,16 @@ $this->params['breadcrumbs'][] = $this->title;
         <h4 class="m-0"><i class="bi bi-people me-2"></i><?= Html::encode($this->title) ?></h4>
         <?= Html::a('<i class="bi bi-plus-circle me-1"></i> Create Customer', ['create'], ['class' => 'btn btn-success']) ?>
     </div>
-    
+
     <div class="card-body">
         <?php Pjax::begin(['id' => 'customer-grid']); ?>
-        
+
         <?= GridView::widget([
             'dataProvider' => $dataProvider,
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> customers</div>',
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column ;'],
             'pager' => [
                 'class' => LinkPager::class,
                 'options' => ['class' => 'pagination justify-content-center'],
@@ -46,7 +48,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'attribute' => 'name',
                     'format' => 'raw',
-                    'value' => function($model) {
+                    'value' => function ($model) {
                         return Html::a(Html::encode($model->name), ['view', 'id' => $model->id], [
                             'data-pjax' => '0',
                             'class' => 'fw-bold text-decoration-none'
@@ -84,8 +86,8 @@ $this->params['breadcrumbs'][] = $this->title;
                             'inactive' => 'warning',
                         ];
                         $statusClass = $statusClasses[$model->status] ?? 'secondary';
-                        return '<span class="badge bg-' . $statusClass . ' p-2">' . 
-                               Html::encode($model->status) . '</span>';
+                        return '<span class="badge bg-' . $statusClass . ' p-2">' .
+                            Html::encode($model->status) . '</span>';
                     }
                 ],
                 [
@@ -125,12 +127,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ],
         ]); ?>
-        
+
         <?php Pjax::end(); ?>
     </div>
 </div>
 
-<?php 
+<?php
 $this->registerJs("
 function redirectDropdown(event) {
     event.stopPropagation();

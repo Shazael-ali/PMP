@@ -1,6 +1,7 @@
 <?php
 use app\models\Phase;
 use yii\bootstrap5\ButtonDropdown;
+use yii\bootstrap5\LinkPager;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\grid\ActionColumn;
@@ -29,6 +30,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> phases</div>',
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
             'columns' => [
                 [
                     'attribute' => 'id',
@@ -105,6 +107,15 @@ $this->params['breadcrumbs'][] = $this->title;
                         ]);
                     },
                 ],
+            ],
+            'pager' => [
+                'class' => LinkPager::class,
+                'options' => ['class' => 'pagination justify-content-center'],
+                'maxButtonCount' => 5,
+                'firstPageLabel' => '<i class="bi bi-chevron-double-left"></i>',
+                'lastPageLabel' => '<i class="bi bi-chevron-double-right"></i>',
+                'prevPageLabel' => '<i class="bi bi-chevron-left"></i>',
+                'nextPageLabel' => '<i class="bi bi-chevron-right"></i>',
             ],
         ]); ?>
         
