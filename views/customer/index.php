@@ -3,6 +3,7 @@
 use app\models\Customer;
 use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
+use yii\bootstrap5\Nav;
 use yii\data\ArrayDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -96,33 +97,32 @@ $this->params['breadcrumbs'][] = $this->title;
                     'headerOptions' => ['style' => 'width: 100px;'],
                     'contentOptions' => ['class' => 'text-end'],
                     'value' => function ($model) {
-                        return ButtonDropdown::widget([
-                            'label' => '<i class="bi bi-three-dots-vertical"></i>',
-                            'encodeLabel' => false,
-                            'buttonOptions' => ['class' => 'btn btn-outline-secondary btn-sm'],
-                            'dropdown' => [
-                                'items' => [
-                                    ['label' => '<i class="bi bi-eye me-2"></i> View', 'url' => Url::to(['view', 'id' => $model->id])],
-                                    ['label' => '<i class="bi bi-pencil me-2"></i> Update', 'url' => Url::to(['update', 'id' => $model->id])],
-                                    ['label' => '<i class="bi bi-trash me-2"></i> Delete', 'url' => Url::to(['delete', 'id' => $model->id]), 'linkOptions' => [
-                                        'data' => [
-                                            'confirm' => 'Are you sure you want to delete this item?',
-                                            'method' => 'post',
-                                        ],
-                                    ]],
-                                    '<div class="dropdown-divider"></div>',
-                                    ['label' => '<i class="bi bi-person-lines-fill me-2"></i> Contacts', 'url' => Url::to(['contact/index', 'customer' => $model->id])],
-                                    ['label' => '<i class="bi bi-file-earmark-text me-2"></i> Quotations', 'url' => Url::to(['quotation/index', 'customer' => $model->id])],
-                                    ['label' => '<i class="bi bi-kanban me-2"></i> Projects', 'url' => Url::to(['project/index', 'customer' => $model->id]), 'visible' => $model->lead === 0]
-                                ],
-                                'encodeLabels' => false,
+                        $dropdownButton = '
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>';
+                        
+                        return '<div class="dropdown">' . $dropdownButton . 
+                            Nav::widget([
                                 'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
-                            ],
-                            'options' => [
-                                'class' => 'action-button',
-                                'onclick' => 'redirectDropdown(event)',
-                            ],
-                        ]);
+                                'encodeLabels' => false,
+                                'items' => [
+                                    ['label' => '<i class="bi bi-eye me-2"></i> View', 'url' => ['view', 'id' => $model->id]],
+                                    ['label' => '<i class="bi bi-pencil me-2"></i> Update', 'url' => ['update', 'id' => $model->id]],
+                                    ['label' => '<i class="bi bi-trash me-2"></i> Delete', 'url' => ['delete', 'id' => $model->id], 
+                                        'linkOptions' => [
+                                            'data' => [
+                                                'confirm' => 'Are you sure you want to delete this item?',
+                                                'method' => 'post',
+                                            ],
+                                        ]
+                                    ],
+                                    '<div class="dropdown-divider"></div>',
+                                    ['label' => '<i class="bi bi-person-lines-fill me-2"></i> Contacts', 'url' => ['contact/index', 'customer' => $model->id]],
+                                    ['label' => '<i class="bi bi-file-earmark-text me-2"></i> Quotations', 'url' => ['quotation/index', 'customer' => $model->id]],
+                                    ['label' => '<i class="bi bi-kanban me-2"></i> Projects', 'url' => ['project/index', 'customer' => $model->id], 'visible' => $model->lead === 0]
+                                ],
+                            ]) . '</div>';
                     },
                 ],
             ],
@@ -131,11 +131,3 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php Pjax::end(); ?>
     </div>
 </div>
-
-<?php
-$this->registerJs("
-function redirectDropdown(event) {
-    event.stopPropagation();
-}
-", \yii\web\View::POS_HEAD);
-?>

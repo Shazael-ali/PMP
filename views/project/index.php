@@ -90,33 +90,32 @@ $this->params['breadcrumbs'][] = $this->title;
                     'headerOptions' => ['style' => 'width: 80px;'],
                     'contentOptions' => ['class' => 'text-end'],
                     'value' => function ($model) {
-                        $customer = yii::$app->request->get('customer');
-                        return ButtonDropdown::widget([
-                            'label' => '<i class="bi bi-three-dots-vertical"></i>',
-                            'encodeLabel' => false,
-                            'buttonOptions' => ['class' => 'btn btn-outline-secondary btn-sm'],
-                            'dropdown' => [
-                                'items' => [
-                                    ['label' => '<i class="bi bi-eye me-2"></i> View', 'url' => Url::to(['view', 'id' => $model->id, 'customer' => $customer])],
-                                    ['label' => '<i class="bi bi-pencil me-2"></i> Update', 'url' => Url::to(['update', 'id' => $model->id, 'customer' => $customer])],
-                                    ['label' => '<i class="bi bi-trash me-2"></i> Delete', 'url' => Url::to(['delete', 'id' => $model->id, 'customer' => $customer]), 'linkOptions' => [
-                                        'data' => [
-                                            'confirm' => 'Are you sure you want to delete this item?',
-                                            'method' => 'post',
-                                        ],
-                                    ]],
-                                    '<div class="dropdown-divider"></div>',
-                                    ['label' => '<i class="bi bi-gear-wide-connected me-2"></i> Services', 'url' => Url::to(['project-service/index', 'project' => $model->id])],
-                                ],
-                                'encodeLabels' => false,
+                        $customer = Yii::$app->request->get('customer');
+                        $dropdownButton = '
+                        <button class="btn btn-outline-secondary btn-sm small-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>';
+                        
+                        return '<div class="dropdown">' . $dropdownButton . 
+                            \yii\bootstrap5\Nav::widget([
                                 'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
-                            ],
-                            'options' => [
-                                'class' => ['action-button', 'small-button'],
-                                'onclick' => 'redirectDropdown(event)',
-                            ],
-                        ]);
-                    },
+                                'encodeLabels' => false,
+                                'items' => [
+                                    ['label' => '<i class="bi bi-eye me-2"></i> View', 'url' => ['view', 'id' => $model->id, 'customer' => $customer]],
+                                    ['label' => '<i class="bi bi-pencil me-2"></i> Update', 'url' => ['update', 'id' => $model->id, 'customer' => $customer]],
+                                    ['label' => '<i class="bi bi-trash me-2"></i> Delete', 'url' => ['delete', 'id' => $model->id, 'customer' => $customer], 
+                                        'linkOptions' => [
+                                            'data' => [
+                                                'confirm' => 'Are you sure you want to delete this item?',
+                                                'method' => 'post',
+                                            ],
+                                        ]
+                                    ],
+                                    '<div class="dropdown-divider"></div>',
+                                    ['label' => '<i class="bi bi-gear-wide-connected me-2"></i> Services', 'url' => ['project-service/index', 'project' => $model->id]],
+                                ],
+                            ]) . '</div>';
+                    }
                 ],
             ],
             'pager' => [

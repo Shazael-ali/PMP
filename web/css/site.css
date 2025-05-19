@@ -80,7 +80,7 @@ a.desc:after {
 }
 
 .nav {
-  display: flex;
+  /* display: flex; */
   justify-content: space-between;
   width: 100%;
 }

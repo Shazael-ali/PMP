@@ -5,6 +5,9 @@ main {
   max-width: unset;
   width: 85vw;
 }
+.dropdown-menu {
+  display: none ;
+}
 .sidebar-container {
   background-color: #fff;
   border-radius: 10px;
