@@ -68,23 +68,52 @@ class InvoiceSourceController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-         $model->updated_by = Yii::$app->user->identity->firstname;
+        $model->updated_by = Yii::$app->user->identity->firstname;
+        $oldImagePath = $model->file_image;
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->validate()) {
+            $transaction = Yii::$app->db->beginTransaction();
+            try {
+                if ($model->image !== null) {
+                    $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
+                    if ($url) {
+                        $model->file_image = $url;
+                    } else {
+                        $model->file_image = $oldImagePath;
+                    }
+                } else {
+                    $model->file_image = $oldImagePath;
+                }
 
-             $this->upload($model);
-
-             if ($model->file_image === null) {
-             Yii::$app->session->setFlash('error', 'Failed to upload Image file, Please Select Image');
-             } elseif($model->save()){
-                 return $this->redirect(['view', 'id' => $model->id]);
-             }
-           $this->redirect(['view', 'id' => $model->id]);
+                if ($model->save()) {
+                    $transaction->commit();
+                    Yii::$app->session->setFlash('success', 'Record updated successfully.');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
+            } catch (\Exception $e) {
+                $transaction->rollBack();
+                Yii::error('Error updating record: ' . $e->getMessage());
+                Yii::$app->session->setFlash('error', 'Error updating record.');
+            }
         }
 
         return $this->render('update', [
             'model' => $model,
         ]);
+    }
+
+    private function upload($model)
+    {
+        if ($model->image === null) {
+            return false;
+        }
+
+        $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
+        if ($url) {
+            $model->file_image = $url;
+            return true;
+        }
+        return false;
     }
 
 
@@ -116,12 +145,12 @@ class InvoiceSourceController extends Controller
 
    //Uplode Image For each invoice resource
 
-    private function upload($model)
-    {
+//    private function upload($model)
+//     {
 
-        $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
+//         $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
 
-            $model->file_image = $url;
-            $model->save();
-    }
+//             $model->file_image = $url;
+//             $model->save();
+//     }
 }

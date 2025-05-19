@@ -115,11 +115,3 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
 </div>
 
-<?php 
-$this->registerJs("
-function redirectDropdown(event) {
-    event.stopPropagation();
-}
-", \yii\web\View::POS_HEAD);
-
-?>

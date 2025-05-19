@@ -22,7 +22,7 @@ use yii\helpers\Html;
 
 <div class="invoice-source-form">
 
- <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
+    <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
     <div class="row">
         <div class="col-md-6">
@@ -43,7 +43,7 @@ use yii\helpers\Html;
 
         <div class="col-md-6">
 
-            <?= $form->field($model, 'tax')->textInput(['type'=>'number','min'=>'0','placeholder'=>'type only positive number']) ?>
+            <?= $form->field($model, 'tax')->textInput(['type' => 'number', 'min' => '0', 'placeholder' => 'type only positive number']) ?>
 
         </div>
         <div class="col-md-6">
@@ -65,24 +65,24 @@ use yii\helpers\Html;
         </div>
         <div class='col-md-6'>
 
-         <?= $form->field($model, 'image')->widget(FileInput::classname(), [
-    'options' => ['accept' => 'image', 'multiple' => false], // You can restrict the file type
-    'pluginOptions' => [
-        'initialPreview' => [
-            // Display the old file when updating
-            $model->file_image ? Html::img($model->file_image, ['class' => 'file-preview-image', 'alt' => $model->file_image]) : null,
-        ],
-        'initialCaption' => $model->file_image ? $model->file_image : 'No file selected', // Caption for the preview
-        'overwriteInitial' => true, // Overwrite the initial preview if a new file is uploaded
-        'showPreview' => true,
-        'showRemove' => true,
-        'showCancel' => false,
-        'showUpload' => false, // Disable the upload button as it will be handled by Yii form submission
-        'browseOnZoneClick' => true,
-        'maxFileSize' => 2000, // Max file size in KB
-    ],
-]);
-?>
+            <?= $form->field($model, 'image')->widget(FileInput::classname(), [
+                'options' => ['accept' => 'image', 'multiple' => false], // You can restrict the file type
+                'pluginOptions' => [
+                    'initialPreview' => [
+                        // Display the old file when updating
+                        $model->file_image ? Html::img($model->file_image, ['class' => 'file-preview-image', 'alt' => $model->file_image]) : null,
+                    ],
+                    'initialCaption' => $model->file_image ? $model->file_image : 'No file selected', // Caption for the preview
+                    'overwriteInitial' => true, // Overwrite the initial preview if a new file is uploaded
+                    'showPreview' => true,
+                    'showRemove' => true,
+                    'showCancel' => false,
+                    'showUpload' => false, // Disable the upload button as it will be handled by Yii form submission
+                    'browseOnZoneClick' => true,
+                    'maxFileSize' => 2000, // Max file size in KB
+                ],
+            ]);
+            ?>
         </div>
     </div>
 

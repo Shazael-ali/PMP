@@ -28,9 +28,14 @@ $this->params['breadcrumbs'][] = $this->title;
         <?= GridView::widget([
             'dataProvider' => $dataProvider,
             'filterModel' => $searchModel,
-            'tableOptions' => ['class' => 'table table-striped table-hover'],
+            'tableOptions' => [
+                'class' => 'table table-striped table-hover'
+            ],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> invoice sources</div>',
-            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
+            'options' => [
+                'class' => 'grid-view', 
+                'style' => 'display: flex; flex-direction: column;'
+            ],
             'columns' => [
                 [
                     'attribute' => 'name',
@@ -139,11 +144,3 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
 </div>
 
-<?php 
-$this->registerJs("
-function redirectDropdown(event) {
-    event.stopPropagation();
-}
-", \yii\web\View::POS_HEAD);
-
-?>
