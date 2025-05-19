@@ -35,3 +35,7 @@
 .action-button .dropdown-item:hover {
     background-color: #f8f9fa;
 }
+
+.customer-create{
+    margin-inline: auto;
+}

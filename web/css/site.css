@@ -58,6 +58,7 @@ a.desc:after {
 .grid-view {
   display: flex;
   flex-direction: column-reverse;
+  overflow-x: scroll;
 }
 
 .grid-view th {

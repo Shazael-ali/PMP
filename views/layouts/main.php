@@ -33,7 +33,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php $this->head() ?>
 </head>
 
-<body class="d-flex flex-column h-100">
+<body class="d-flex flex-column">
 
     <?php $this->beginBody() ?>
 
@@ -86,12 +86,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <main id="main" class="flex-shrink-0" role="main">
         <div class="main-containere container mb-3">
             <div class='row'>
-                <div class='col-md-3'>
+                <div class='col-xl-3 col-4'>
                     <div class="sidebar-container">
                         <div class="sidebar-header mb-4 d-flex align-items-center">
-                            <h5 class="mb-2 mt-2 text-center fw-bold w-100">
-                                Codendot Payment Manager
-                            </h5>
+                            <a href="<?= Yii::$app->urlManager->createUrl(['/dashboard']) ?>" class="text-center w-100">
+                                <h5 class="mb-2 mt-2 text-center fw-bold w-100 text-black">
+                                    Codendot Payment Manager
+                                </h5>
+                            </a>
                         </div>
 
                         <div class="sidebar-nav">
@@ -154,12 +156,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                 </li>
 
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle d-flex align-items-center"
-                                        href="/"
-                                        id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="nav-link dropdown-toggle d-flex align-items-center w-100"
+                                        id="moreDropdown"
+                                        role="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
                                         <i class="bi bi-three-dots me-2"></i>
                                         <span>More</span>
-                                    </a>
+                                    </button>
                                     <ul class="dropdown-menu dropdown-menu-start w-100" aria-labelledby="moreDropdown">
                                         <li>
                                             <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'currency' ? 'active' : '' ?>"
@@ -212,7 +216,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     </div>
                 </div>
 
-                <div class='col-md-9 mt-5 pt-3'>
+                <div class='col-xl-9 col-8 mt-5 pt-3'>
                     <?php if (!empty($this->params['breadcrumbs'])) : ?>
                         <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
                     <?php endif ?>
@@ -238,6 +242,10 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     </footer>
 
     <?php $this->endBody() ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" 
+            crossorigin="anonymous">
+    </script>
 </body>
 
 </html>
