@@ -120,13 +120,6 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'user' ? 'active' : '' ?>"
-                                        href="<?= Yii::$app->urlManager->createUrl(['/user/index']) ?>">
-                                        <i class="bi bi-person-badge me-2"></i>
-                                        <span>Users</span>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
                                     <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'project' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/project/index']) ?>">
                                         <i class="bi bi-kanban me-2"></i>
@@ -141,20 +134,12 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'business-type' ? 'active' : '' ?>"
-                                        href="<?= Yii::$app->urlManager->createUrl(['/business-type/index']) ?>">
-                                        <i class="bi bi-building me-2"></i>
-                                        <span>Business Type</span>
+                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'service' ? 'active' : '' ?>"
+                                        href="<?= Yii::$app->urlManager->createUrl(['/service/index']) ?>">
+                                        <i class="bi bi-gear-wide-connected me-2"></i>
+                                        <span>Services</span>
                                     </a>
                                 </li>
-                                <li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'quotation-type' ? 'active' : '' ?>"
-                                        href="<?= Yii::$app->urlManager->createUrl(['/quotation-type/index']) ?>">
-                                        <i class="bi bi-file-earmark-ruled me-2"></i>
-                                        <span>Quotation Type</span>
-                                    </a>
-                                </li>
-
                                 <li class="nav-item dropdown">
                                     <button class="nav-link dropdown-toggle d-flex align-items-center w-100"
                                         id="moreDropdown"
@@ -180,13 +165,6 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'service' ? 'active' : '' ?>"
-                                                href="<?= Yii::$app->urlManager->createUrl(['/service/index']) ?>">
-                                                <i class="bi bi-gear-wide-connected me-2"></i>
-                                                <span>Services</span>
-                                            </a>
-                                        </li>
-                                        <li>
                                             <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'country' ? 'active' : '' ?>"
                                                 href="<?= Yii::$app->urlManager->createUrl(['/country/index']) ?>">
                                                 <i class="bi bi-geo-alt me-2"></i>
@@ -194,10 +172,31 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                             </a>
                                         </li>
                                         <li>
+                                            <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'business-type' ? 'active' : '' ?>"
+                                                href="<?= Yii::$app->urlManager->createUrl(['/business-type/index']) ?>">
+                                                <i class="bi bi-building me-2"></i>
+                                                <span>Business Type</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'quotation-type' ? 'active' : '' ?>"
+                                                href="<?= Yii::$app->urlManager->createUrl(['/quotation-type/index']) ?>">
+                                                <i class="bi bi-file-earmark-ruled me-2"></i>
+                                                <span>Quotation Type</span>
+                                            </a>
+                                        </li>
+                                        <li>
                                             <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'invoice-source' ? 'active' : '' ?>"
                                                 href="<?= Yii::$app->urlManager->createUrl(['/invoice-source/index']) ?>">
                                                 <i class="bi bi-file-earmark-arrow-up me-2"></i>
                                                 <span>Invoice Source</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'user' ? 'active' : '' ?>"
+                                                href="<?= Yii::$app->urlManager->createUrl(['/user/index']) ?>">
+                                                <i class="bi bi-person-badge me-2"></i>
+                                                <span>Users</span>
                                             </a>
                                         </li>
                                     </ul>
@@ -242,9 +241,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     </footer>
 
     <?php $this->endBody() ?>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" 
-            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" 
-            crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous">
     </script>
 </body>
 

@@ -22,7 +22,9 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
-        'isUpdate'=>false
+        'isUpdate'=>false,
+        'quotation' => $quotation ?? null,
+        'customerSelected' => $customerSelected ?? null,
     ]) ?>
 
 </div>

@@ -7,6 +7,7 @@ use app\models\VersionPhaseSearch;
 use app\models\VersionSearch;
 use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
+use yii\bootstrap5\Nav;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -40,9 +41,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <h1><?= Html::encode($this->title) ?></h1>
 
-    <p>
+    <p class="text-end">
         <?= Html::a('Update', ['update', 'id' => $model->id, 'customer' => $customer], ['class' => 'btn btn-primary']) ?>
-
     </p>
 
     <?= DetailView::widget([
@@ -188,37 +188,66 @@ $this->params['breadcrumbs'][] = $this->title;
                             'format' => 'raw',
                             'value' => function ($model) {
                                 if ($model->status === 'pending') {
-
-                                    $buttonDropdown = ButtonDropdown::widget([
-                                        'label' => 'Change Status',
-                                        'dropdown' => [
+                                    $dropdownButton = '
+                                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Change Status
+                                    </button>';
+                                    
+                                    return '<div class="dropdown">' . $dropdownButton . 
+                                        Nav::widget([
+                                            'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
+                                            'encodeLabels' => false,
                                             'items' => [
-
-                                                ['label' => 'Accepted', 'url' => Url::to(['/version/update', 'id' => $model->id, 'quotation' => $model->quotation_id, 'customer' => $model->quotation->customer->id, 'status' => 'accepted'])],
-
-                                                ['label' => 'Rejected', 'url' => Url::to([
-                                                    '/version/update',
-                                                    'id' => $model->id,
-                                                    'quotation' => $model->quotation_id,
-                                                    'customer' => $model->quotation->customer->id,
-                                                    'status' => 'rejected'
-                                                ])],
+                                                [
+                                                    'label' => 'Accepted', 
+                                                    'url' => [
+                                                        '/version/update', 
+                                                        'id' => $model->id, 
+                                                        'quotation' => $model->quotation_id, 
+                                                        'customer' => $model->quotation->customer->id, 
+                                                        'status' => 'accepted'
+                                                    ]
+                                                ],
+                                                [
+                                                    'label' => 'Rejected', 
+                                                    'url' => [
+                                                        '/version/update', 
+                                                        'id' => $model->id, 
+                                                        'quotation' => $model->quotation_id, 
+                                                        'customer' => $model->quotation->customer->id, 
+                                                        'status' => 'rejected'
+                                                    ]
+                                                ],
+                                                [
+                                                    'label' => 'Draft', 
+                                                    'url' => [
+                                                        '/version/update', 
+                                                        'id' => $model->id, 
+                                                        'quotation' => $model->quotation_id, 
+                                                        'customer' => $model->quotation->customer->id, 
+                                                        'status' => 'rejected'
+                                                    ]
+                                                ],
+                                                [
+                                                    'label' => 'Sent', 
+                                                    'url' => [
+                                                        '/version/update', 
+                                                        'id' => $model->id, 
+                                                        'quotation' => $model->quotation_id, 
+                                                        'customer' => $model->quotation->customer->id, 
+                                                        'status' => 'rejected'
+                                                    ]
+                                                ],
                                             ],
-                                            'options' => ['class' => 'dropdown-menu'],
-                                        ],
-                                        'options' => [
-                                            'class' => ' action-button',
-                                            'onclick' => 'redirectDropdown(event)',
-                                        ],
-                                    ]);
-
-
-                                    return  $buttonDropdown;
+                                        ]) . '</div>';
                                 } else {
                                     return '';
                                 }
                             },
                         ],
+                    ],
+                    'options' => [
+                        'style' => 'overflow-x: visible;',
                     ],
                 ]); ?>
 

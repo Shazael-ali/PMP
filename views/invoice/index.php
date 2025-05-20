@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> invoices</div>',
-            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column; overflow: visible;'],
             'columns' => [
                 [
                     'class' => 'yii\grid\SerialColumn',
@@ -82,7 +82,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'attribute' => 'total_amount',
                     'format' => ['decimal', 1],
-                    'label' => 'Total Amount',
+                    'label' => 'Invoice Amount',
                     'headerOptions' => ['style' => 'width: 120px;'],
                     'contentOptions' => ['class' => 'text-end'],
                 ],

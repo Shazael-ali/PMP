@@ -38,9 +38,13 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function actionCreate()
+    public function actionCreate($quotationId = null)
     {
         $model = new Project();
+        $quotation = Quotation::findOne($quotationId);
+        if ($quotation) {
+           $customerSelected = Customer::findOne($quotation->customer_id);
+        }
         $customer = yii::$app->request->get('customer');
 
         if ($customer !== null) {
@@ -68,9 +72,10 @@ class ProjectController extends Controller
                 }
             }
         }
-
         return $this->render('create', [
             'model' => $model,
+            'quotation' => $quotation ?? null,
+            'customerSelected' => $customerSelected ?? null,
         ]);
     }
 

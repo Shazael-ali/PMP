@@ -1,5 +1,4 @@
 <?php
-
 use app\enums\ContentStatus;
 use app\enums\ProjectStatus;
 use app\enums\QuotationStatus;
@@ -18,7 +17,34 @@ use yii\widgets\ActiveForm;
 /** @var yii\web\View $this */
 /** @var app\models\Project $model */
 /** @var yii\widgets\ActiveForm $form */
+
+if (isset($customerSelected) && !empty($customerSelected)) {
+    $model->customer_id = $customerSelected;
+}
+
+if (isset($quotation) && !empty($quotation)) {
+    $model->quotation_id = $quotation->id;
+}
+
+// Add JavaScript to initialize the dependent dropdowns
+$script = <<<JS
+$(document).ready(function() {
+    // Trigger change on the customer dropdown to load quotations
+    if ($('#cus-id').val()) {
+        $('#cus-id').trigger('change');
+        
+        // If we have a quotation ID, select it after a short delay
+        setTimeout(function() {
+            if ($('#subcust-id').find("option[value='{$model->quotation_id}']").length) {
+                $('#subcust-id').val('{$model->quotation_id}').trigger('change');
+            }
+        }, 500);
+    }
+});
+JS;
+$this->registerJs($script);
 ?>
+
 
 <div class="project-form">
 
@@ -29,32 +55,32 @@ use yii\widgets\ActiveForm;
         'language' => 'en',
         'options' => [
             'placeholder' => 'Select a Customer ...',
-            'id' => 'cus-id'
+            'id' => 'cus-id',
         ],
         'pluginOptions' => [
             'allowClear' => true,
-            'disabled' => !empty($model->customer_id) ? true : false,
-
         ],
     ]) ?>
-
+    
     <?= $form->field($model, 'quotation_id')->widget(DepDrop::classname(), [
         'type' => DepDrop::TYPE_SELECT2,
-         'data' => Quotation::getQuotationProject($model->customer_id),
-        'options' => ['id' => 'subcust-id', 'placeholder' => 'Select a quotation...',
-        'disabled' => !empty($model->quotation_id) ? true : false],
+        'data' => [], // We'll load this via AJAX
+        'options' => [
+            'id' => 'subcust-id', 
+            'placeholder' => 'Select a quotation...',
+        ],
         'pluginOptions' => [
             'depends' => ['cus-id'],
             'url' => Url::to(['/project/quotation-list']),
             'loadingText' => 'Loading quotations...',
             'allowClear' => true,
-
+            'initialize' => true,
         ],
     ]) ?>
 
     <?= $form->field($model, 'curn_phase')->widget(DepDrop::classname(), [
-         'type' => DepDrop::TYPE_SELECT2,
-          'data' => Quotation::getPhaseQuotation($model->customer_id,$model->quotation_id),
+        'type' => DepDrop::TYPE_SELECT2,
+        'data' => Quotation::getPhaseQuotation($model->customer_id,$model->quotation_id),
         'options' => ['id' => 'cus-phase', 'placeholder' => 'Select a Phase...'],
         'pluginOptions' => [
             'depends' => ['cus-id','subcust-id'],
@@ -62,7 +88,6 @@ use yii\widgets\ActiveForm;
             'url' => Url::to(['/project/phases']),
              'loadingText' => 'Loading quotations...',
              'allowClear' => true,
-
         ]
     ]); ?>
 

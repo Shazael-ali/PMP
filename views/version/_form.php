@@ -45,7 +45,7 @@ use yii\widgets\ActiveForm;
             </div>
         </div>
         <?= $form->field($model, 'description')->textarea(['rows' => '6']) ?>
-        <?= $form->field($model, 'reference')->textInput(['disabled' => 'disabled']) ?>
+        <?= $form->field($model, 'reference') ?>
     <?php endif; ?>
 
 
