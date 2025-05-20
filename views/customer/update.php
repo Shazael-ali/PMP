@@ -16,8 +16,8 @@ $this->params['breadcrumbs'][] = 'Update';
 
     <?= $this->render('_form', [
         'model' => $model,
-         'isUpdate' => true,
-          'isCreated' =>false
+        'isUpdate' => true,
+        'isCreated' =>false
     ]) ?>
 
 </div>

@@ -101,7 +101,7 @@ php yii serve
 
 ## Contributors
 - Shaza El Ali - Original Developer
-- Youssef Al Mostafa - Frontend Developer
+- Youssef Al Mostafa - Make some updates and fixes
 
 ---
 Made with ❤️ by Shaza El Ali

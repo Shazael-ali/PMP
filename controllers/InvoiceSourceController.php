@@ -14,8 +14,6 @@ use yii\web\NotFoundHttpException;
  */
 class InvoiceSourceController extends Controller
 {
-
-
     public function actionIndex()
     {
         $searchModel = new InvoiceSourceSearch();
@@ -26,16 +24,12 @@ class InvoiceSourceController extends Controller
             'dataProvider' => $dataProvider,
         ]);
     }
-
-
     public function actionView($id)
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
         ]);
     }
-
-
     public function actionCreate()
     {
         $model = new InvoiceSource();
@@ -63,8 +57,6 @@ class InvoiceSourceController extends Controller
             'model' => $model,
         ]);
     }
-
-
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
@@ -101,22 +93,6 @@ class InvoiceSourceController extends Controller
             'model' => $model,
         ]);
     }
-
-    private function upload($model)
-    {
-        if ($model->image === null) {
-            return false;
-        }
-
-        $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
-        if ($url) {
-            $model->file_image = $url;
-            return true;
-        }
-        return false;
-    }
-
-
     public function actionDelete($id)
     {
          $model=$this->findModel($id);
@@ -125,7 +101,6 @@ class InvoiceSourceController extends Controller
          Yii::$app->session->setFlash('success', $model->name.' '.'is successfly Deleted !!');
          return $this->redirect(['index']);
     }
-
     /**
      * Finds the InvoiceSource model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -141,16 +116,17 @@ class InvoiceSourceController extends Controller
 
         throw new NotFoundHttpException('The requested page does not exist.');
     }
+    private function upload($model)
+    {
+        if ($model->image === null) {
+            return false;
+        }
 
-
-   //Uplode Image For each invoice resource
-
-//    private function upload($model)
-//     {
-
-//         $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
-
-//             $model->file_image = $url;
-//             $model->save();
-//     }
+        $url = Yii::$app->uploader->uploadModel($model, 'image', ['InvoiceSource', date('Y'), date('m'), date('d')]);
+        if ($url) {
+            $model->file_image = $url;
+            return true;
+        }
+        return false;
+    }
 }

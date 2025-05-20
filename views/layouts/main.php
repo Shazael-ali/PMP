@@ -105,13 +105,13 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                         <span>Customers</span>
                                     </a>
                                 </li>
-                                <li class="nav-item">
+                                <!--<li class="nav-item">
                                     <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'contact' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/contact/index']) ?>">
                                         <i class="bi bi-person-lines-fill me-2"></i>
                                         <span>Contacts</span>
                                     </a>
-                                </li>
+                                </li>-->
                                 <li class="nav-item">
                                     <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'quotation' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/quotation/index']) ?>">

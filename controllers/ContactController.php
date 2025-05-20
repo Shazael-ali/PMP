@@ -54,10 +54,8 @@ class ContactController extends Controller
                     Yii::$app->session->setFlash('success', 'Contact is created successfly');
 
                     if (!empty($id)) {
-                        // if the user create contact on customer page
                         return $this->redirect(['customer/view', 'id' => $id]);
                     } else {
-                        // if user create contact on contact normal page
                         return $this->redirect(['view', 'id' => $model->id]);
                     }
                 } else {

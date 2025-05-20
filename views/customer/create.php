@@ -3,6 +3,7 @@ use yii\helpers\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\Customer $model */
+/** @var app\models\Contact $modelContact */
 
 $this->title = 'Create Customer';
 $this->params['breadcrumbs'][] = ['label' => 'Customers', 'url' => ['index']];
@@ -20,6 +21,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="col-md-12">
             <?= $this->render('_form', [
                 'model' => $model,
+                'modelContact' => $modelContact,
                 'isUpdate' => false,
                 'isCreated' => true
             ]) ?>
