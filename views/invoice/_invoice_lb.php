@@ -169,7 +169,7 @@
         <div class='right'>
             <p>Sub Total : <?php echo htmlspecialchars(number_format($model->sub_total ?? 0))  ?> (<?php echo $model->currency?>)</p>
 
-            <p>VAT <?php  echo '('.$model->invoiceSource->tax.' % )'?> : <?php echo htmlspecialchars(number_format($model->tax?? 0)) ?> (<?php echo $model->currency?>)</p>
+            <p>TAX <?php  echo '('.$model->invoiceSource->tax.' % )'?> : <?php echo htmlspecialchars(number_format($model->tax?? 0)) ?> (<?php echo $model->currency?>)</p>
 
             <p>Discount : <?php echo htmlspecialchars(number_format($model->discount ?? 0)) ?> (<?php echo $model->currency?>)</p>
             <div>---------------------------------------</div>

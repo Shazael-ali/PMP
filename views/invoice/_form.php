@@ -1,6 +1,7 @@
 <?php
 
 use app\enums\ContentStatus;
+use app\enums\DiscountRate;
 use app\enums\InvoiceStatus;
 use app\models\Customer;
 use app\models\Invoice;
@@ -27,11 +28,11 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin(); ?>
     <div class='row pull-right'>
         <div class='col-lg-3 '>
-              <div class="row">
+            <div class="row">
                 <div class='col-md-4 fs-3 fw-bolder'>Invoice# </div>
                 <div class='col-md-1'></div>
                 <div class='col-md-7'><?= $form->field($model, 'invoice_number')->textInput()->label(false) ?></div>
-              </div>
+            </div>
             <div>
                 <?= $form->field($model, 'invoice_date')->widget(DatePicker::classname(), [
                     'type' => DateTimePicker::TYPE_COMPONENT_PREPEND,
@@ -42,7 +43,7 @@ use yii\widgets\ActiveForm;
 
                     ],
                     'options' => [
-                    // 'disabled' => $model->invoice_date ? 'disabled': null,
+                        // 'disabled' => $model->invoice_date ? 'disabled': null,
                     ],
                     'convertFormat' => true,
 
@@ -69,15 +70,15 @@ use yii\widgets\ActiveForm;
                 ]); ?>
             </div>
             <div>
-                    <?= $form->field($model, 'po')->textInput(['maxlength' => true]) ?>
+                <?= $form->field($model, 'po')->textInput(['maxlength' => true]) ?>
             </div>
 
         </div>
     </div>
     <div class="row">
-      <div class="col-lg-3">
-         <?= $form->field($model, 'invoice_source_id')->widget(Select2::classname(), [
-                 'data' => ArrayHelper::map(InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
+        <div class="col-lg-3">
+            <?= $form->field($model, 'invoice_source_id')->widget(Select2::classname(), [
+                'data' => ArrayHelper::map(InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE])->all(), 'id', 'name'),
                 'language' => 'en',
                 'options' => [
                     'placeholder' => 'Select a source ...',
@@ -88,7 +89,7 @@ use yii\widgets\ActiveForm;
                     //'disabled' => !empty($model->invoice_source_id) ? true : false,
                 ],
             ]); ?>
-      </div>
+        </div>
     </div>
 
     <div class="row">
@@ -134,79 +135,93 @@ use yii\widgets\ActiveForm;
 
 
 
- <div id="services-container">
+    <div id="services-container">
 
- </div>
-
-
-  <div class='row'>
-    <div class="col-md-5">
-        <?= $form->field($model, 'note')->textarea() ?>
     </div>
-    <div class="col-md-7">
-        <div class="bg-white rounded p-4 mt-4">
-            <div class="row">
-                 <div class="col-md-6"> Sub Total: </div>
-                   <div class="col-md-6">
-                     <?= $form->field($model, 'sub_total', ['template' => '{input}'])->textInput([
-                      'readonly' => true,
-                      'class' => 'invoice_Subtotal hidden_inputs text-warning fw-bold fst-italic',
-                      'id' =>"sub-total",
-                      'value' => !empty($model->sub_total) ? number_format($model->sub_total) : 0.0, // assuming you want to display the current value
-                      ])->label(false); ?>
-                   </div>
 
-                </p>
-            </div>
+
+    <div class='row'>
+        <div class="col-md-5">
+            <?= $form->field($model, 'note')->textarea() ?>
+        </div>
+        <div class="col-md-7">
+            <div class="bg-white rounded p-4 mt-4">
+                <div class="row">
+                    <div class="col-md-6"> Sub Total: </div>
+                    <div class="col-md-6">
+                        <?= $form->field($model, 'sub_total', ['template' => '{input}'])->textInput([
+                            'readonly' => true,
+                            'class' => 'invoice_Subtotal hidden_inputs text-warning fw-bold fst-italic',
+                            'id' => "sub-total",
+                            'value' => !empty($model->sub_total) ? number_format($model->sub_total) : 0.0, // assuming you want to display the current value
+                        ])->label(false); ?>
+                    </div>
+
+                    </p>
+                </div>
 
                 <div class="row">
                     <div class="col-md-6">
                         Discount :
-                     </div>
-                       <div class="col-md-6">
-
-
-                           <?= $form->field($model, 'discount')->textInput([
-                               'oninput' => 'positiveNumber(this);updateTotalAmount();',
-                               'type' => 'number',
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <?= $form->field($model, 'discount')->textInput([
+                                'oninput' => 'positiveNumber(this);updateTotalAmount();',
+                                'type' => 'number',
                                 'class' => 'invoice_discount form-control',
-                                 'placeholder'=>'only positive number'
+                                'placeholder' => 'only positive number',
+                                'min' => '0',
+                                'step' => 'any'
+                            ])->label(false) ?>
+                            <select
+                                class="form-select ms-1 unit"
+                                name="Invoice[discount_rate]"
+                                style="width: 75px; height:fit-content;"
+                                onchange="updateTotalAmount()">
+                                <?php
+                                $SelectedDiscountRate = $model->discount_rate ?? '%';
+                                foreach (DiscountRate::cases() as $rate): ?>
+                                    <option
+                                        value="<?= $rate->value ?>"
+                                        <?= ($SelectedDiscountRate == $rate->value) ? 'selected' : '' ?>>
+                                        <?= $rate->value ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                </div>
 
-                         ])->label(false) ?>
+                <div class="row">
+                    <div class="col-md-6"> TAX: </div>
+                    <div class="col-md-6">
+                        <?= $form->field($model, 'tax', ['template' => '{input}'])->textInput([
+                            'readonly' => true,
+                            'class' => 'invoice_tax hidden_inputs text-warning fw-bold fst-italic',
+                            'id' => 'ta_tax',
+                            'value' => !empty($model->tax) ? number_format($model->tax) : 0.0, // assuming you want to display the current value
+                        ])->label(false); ?>
+                    </div>
 
-                     </div>
-               </div>
-
-            <div class="row">
-                 <div class="col-md-6"> TAX: </div>
-                 <div class="col-md-6">
-                     <?= $form->field($model, 'tax', ['template' => '{input}'])->textInput([
-                      'readonly' => true,
-                      'class' => 'invoice_tax hidden_inputs text-warning fw-bold fst-italic',
-                      'id' => 'ta_tax',
-                      'value' => !empty($model->tax) ? number_format($model->tax) : 0.0, // assuming you want to display the current value
-                      ])->label(false); ?>
-                 </div>
-
-            </div>
-            <div class=" border-top">
-                <div class="row mt-2">
-                     <div class="col-md-6"> Total: </div>
-                     <div class="col-md-6">
-                     <?= $form->field($model, 'total_amount', ['template' => '{input}'])->textInput([
-                      'readonly' => true,
-                      'class' => 'invoice_total hidden_inputs text-warning fw-bold fst-italic',
-                      'value' => !empty($model->total_amount)? number_format($model->total_amount) : 0.0
-                      , // assuming you want to display the current value
-                      ])->label(false); ?>
-                     </div>
+                </div>
+                <div class=" border-top">
+                    <div class="row mt-2">
+                        <div class="col-md-6"> Total: </div>
+                        <div class="col-md-6">
+                            <?= $form->field($model, 'total_amount', ['template' => '{input}'])->textInput([
+                                'readonly' => true,
+                                'class' => 'invoice_total hidden_inputs text-warning fw-bold fst-italic',
+                                'value' => !empty($model->total_amount) ? number_format($model->total_amount) : 0.0, // assuming you want to display the current value
+                            ])->label(false); ?>
+                        </div>
 
 
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
 
     <?php if ($isUpdate) : ?>

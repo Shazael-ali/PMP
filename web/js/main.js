@@ -166,23 +166,22 @@ const updateTotalAmount = () => {
 	let totalAmount = 0
 	let subTotal = 0
 	let invoiceTax = 0
-	let invoiceDiscount =
-		parseFloat(document.querySelector(".invoice_discount").value) || 0
+	let invoiceDiscount = parseFloat(document.querySelector(".invoice_discount").value) || 0
+	let discountRateType = document.querySelector("select[name='Invoice[discount_rate]']").value
 
-	let rows = document.querySelectorAll("tr") // Select all rows
+	let rows = document.querySelectorAll("tr") 
 
 	let anyCheckboxChecked = Array.from(rows).some(
 		(row) => row.querySelector(".checkbox")?.checked,
-	) // Check if any checkbox is checked
+	) 
 
 	if (!anyCheckboxChecked) {
-        // If no checkbox is checked, reset all fields
 		document.querySelector(".invoice_tax").value = "0.0"
 		document.querySelector(".invoice_discount").value = ""
 		document.querySelector(".invoice_total").value = "0.0"
 		document.querySelector(".invoice_Subtotal").value = "0.0"
 
-		return // Exit early
+		return 
 	}
 
 	rows.forEach((row) => {
@@ -195,64 +194,47 @@ const updateTotalAmount = () => {
 		const amountInput = row.querySelector(".amount")
 
         if (checkbox && checkbox.checked) {
-
-            // console.log('row amount', amountInput.value);
-
             let qty = parseFloat(qtyInput.value) || 0
             let rate = parseFloat(rateInput.value) || 0
 
-            // Calculate row subtotal (before discount)
             let rowSubtotal = rate * qty
 
-            // Handle discount
             if (discountInput && unitEl) {
                 const discountValue = discountInput.value.trim()
                 let discount = parseFloat(discountValue) || 0
 
-                // Check if discount is percentage or flat
                 if (unitEl.value === "%") {
                     discount = (discount / 100) * rowSubtotal
                     rowSubtotal -= discount
-                    // console.log(`row rate :${rowSubtotal}`)
-                    // console.log(`discount:${discount}`)
                 } else {
-                    //if is amount
                     rowSubtotal += discount
                 }
-
-
             }
 
-            // Add the row subtotal to the total subtotal
             subTotal += rowSubtotal
-            // console.log("subTotal", subTotal)
 
-            // Calculate tax only if tax rate is greater than 0
             let tax = 0
             const taxRate = parseFloat(taxInput?.value) || 0
             if (taxRate > 0) {
                 tax = (rowSubtotal * taxRate) / 100
-                invoiceTax +=  tax // Add tax for this row to the total tax
+                invoiceTax +=  tax
             }
 
-            // Add the subtotal + tax to the total amount
             totalAmount += rowSubtotal + tax
         }
 	})
 
-	// Update subtotal and total fields
 	document.querySelector(".invoice_Subtotal").value = subTotal.toLocaleString()
 
-	// Update invoice-level tax field
 	document.querySelector(".invoice_tax").value = invoiceTax.toLocaleString()
 
-
-	// Apply invoice-level discount (if any)
 	if (invoiceDiscount) {
-		totalAmount -= invoiceDiscount
+		if (discountRateType === "%") {
+			invoiceDiscount = (invoiceDiscount / 100) * subTotal;
+		}
+		totalAmount -= invoiceDiscount;
 	}
 
-	// Update the total amount field
 	document.querySelector(".invoice_total").value = totalAmount.toLocaleString()
 }
 

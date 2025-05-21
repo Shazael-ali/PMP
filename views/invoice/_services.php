@@ -92,7 +92,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 name="Invoice[project][rate]"
                                 value="<?= $project->quotation->getLatestVersion()->amount ?>" />
                         </td>
-                        <td>
+                        <td>  
                             <div class="row">
                                 <div class="d-flex">
                                     <input
@@ -177,8 +177,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     class="form-check-input checkbox"
                                     type="checkbox"
                                     name="Invoice[services][<?= $service['name'] ?>][target]"
-                                       value="service:<?= $service['id'] ?>"
-
+                                    value="service:<?= $service['id'] ?>"
                                     oninput="calculateAmount(this.closest('tr'))"
                                     onclick="clearItem(this.closest('tr'))"
                                     id="service-<?= $service['id'] ?>"
@@ -187,7 +186,6 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     type="hidden"
                                     name="Invoice[services][<?= $service['name'] ?>][name]"
                                     value="<?= $service['name'] ?>">
-
                             </td>
                             <td>
                                 <label class="form-check-label" for="service-<?= htmlspecialchars($service['name']) ?>">
