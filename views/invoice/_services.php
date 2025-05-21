@@ -243,13 +243,13 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     <div class='col-md-6'>
 
                                         <input
-                                            readonly
                                             class="form-control tax"
+                                            style="width: 75px;"
                                             name="Invoice[services][<?= $service['name'] ?>][tax]"
                                            value="<?= $invoiceDetails['service:' . $service['id']]['tax'] ?? $tax ?>"
                                             >
                                     </div>
-                                    <div class='col-md-6'>
+                                    <!--<div class='col-md-6'>
                                         <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
 
                                            <button
@@ -260,7 +260,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
 
 
                                         <?php endif ?>
-                                    </div>
+                                    </div>-->
                                 </div>
                             </td>
                             <td>

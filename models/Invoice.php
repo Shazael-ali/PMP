@@ -171,44 +171,16 @@ class Invoice extends \yii\db\ActiveRecord
     }
 
 
-   public static function generateInvoiceNumber($countryCode)
-   {
-
-   if (!$countryCode) {
-   return null;
-   }
-
-   $currentYear = date('y');
-
-   // Retrieve the last invoice number based on the country code
-   $lastInvoice = self::find()
-   ->innerJoin('invoice_source', 'invoice.invoice_source_id = invoice_source.id')
-   ->innerJoin('country', 'invoice_source.country_id = country.id')
-   ->where(['country.code' => $countryCode])
-   ->orderBy(['invoice.id' => SORT_DESC])
-   ->one();
-
-   if ($lastInvoice === null) {
-   $newNumber = 1;
-   } else {
-   if ($countryCode === 'UAE') {
-    // $number = $lastInvoice->invoice_number
-     $sequenceNumberString = substr($lastInvoice->invoice_number, 4, -3);
-     $newNumber = intval($sequenceNumberString);
-     $newNumber +=1;
-
-   } else {
-   $lastNumber = substr($lastInvoice->invoice_number, 4);
-   $newNumber = (int)$lastNumber + 1;
-   }
-   }
-
-   if ($countryCode === 'UAE') {
-   return 'INV-' . str_pad($newNumber, 5, '0', STR_PAD_LEFT) .'-'. $currentYear;
-   } else {
-   return 'INV-' . str_pad($newNumber, 5, '0', STR_PAD_LEFT);
-   }
-   }
+    public static function generateInvoiceNumber($countryCode = null)
+    {
+        $year = date('y');
+        
+        $count = self::find()->count() + 1;
+        
+        $invoiceNumber = sprintf("INV-%05d-%s", $count, $year);
+        
+        return $invoiceNumber;
+    }
 
 
 }

@@ -42,18 +42,38 @@ class InvoiceController extends Controller
     }
 
 
-    public function actionCreate()
+    public function actionCreate($id = null)
     {
         $model = new Invoice();
         $model->created_by = Yii::$app->user->identity->firstname;
         // $model->invoice_number = $model->generateInvoiceNumber();
         // $model->invoice_number = 1;
+        $model->invoice_number = $model->generateInvoiceNumber();
         $model->invoice_date = date("Y-m-d");
         $model->terms = 'Due on receipt';
         $model->status = 'draft';
-
-
-
+        if ($id !== null) {
+            $project = Project::findOne($id);
+            
+            if ($project) {
+                $model->customer_id = $project->customer_id;
+                $model->project_id = $project->id;
+                
+                $customer = Customer::findOne($project->customer_id);
+                if ($customer && $customer->country_id) {
+                    $invoiceSource = InvoiceSource::find()
+                        ->where(['country_id' => $customer->country_id])
+                        ->one();
+                    
+                    if ($invoiceSource) {
+                        $model->invoice_source_id = $invoiceSource->id;
+                        if ($invoiceSource->country) {
+                            $model->invoice_number = $model->generateInvoiceNumber($invoiceSource->country->code);
+                        }
+                    }
+                }
+            }
+        }
         if ($this->request->isPost) {
             if ($model->load($this->request->post())) {
 

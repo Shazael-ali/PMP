@@ -42,7 +42,7 @@ use yii\widgets\ActiveForm;
 
                     ],
                     'options' => [
-                    'disabled' => $model->invoice_date ? 'disabled': null,
+                    // 'disabled' => $model->invoice_date ? 'disabled': null,
                     ],
                     'convertFormat' => true,
 
@@ -51,7 +51,7 @@ use yii\widgets\ActiveForm;
 
             </div>
             <div>
-                <?= $form->field($model, 'terms')->textInput(['disabled' => !empty($model->terms) ? true : false]) ?>
+                <?= $form->field($model, 'terms')->textInput() ?>
             </div>
             <div>
                 <?= $form->field($model, 'due_date')->widget(DatePicker::classname(), [
@@ -85,7 +85,7 @@ use yii\widgets\ActiveForm;
                 ],
                 'pluginOptions' => [
                     'allowClear' => true,
-                    'disabled' => !empty($model->invoice_source_id) ? true : false,
+                    //'disabled' => !empty($model->invoice_source_id) ? true : false,
                 ],
             ]); ?>
       </div>
@@ -100,7 +100,7 @@ use yii\widgets\ActiveForm;
                 'options' => [
                     'id' => 'cus-id',
                     'placeholder' => 'Select a customer...',
-                    'disabled' => !empty($model->customer_id) ? true : false
+                    //'disabled' => !empty($model->customer_id) ? true : false
                 ],
                 'pluginOptions' => [
                     'depends' => ['source-id'],
@@ -118,7 +118,7 @@ use yii\widgets\ActiveForm;
                 'options' => [
                     'id' => 'sub_project',
                     'placeholder' => 'Select a Project...',
-                    'disabled' => !empty($model->project_id) ? true : false
+                    //'disabled' => !empty($model->project_id) ? true : false
                 ],
                 'pluginOptions' => [
                     'depends' => ['cus-id'],
