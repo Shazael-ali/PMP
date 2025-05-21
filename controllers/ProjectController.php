@@ -38,10 +38,10 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function actionCreate($quotationId = null)
+    public function actionCreate($id = null)
     {
         $model = new Project();
-        $quotation = Quotation::findOne($quotationId);
+        $quotation = Quotation::findOne($id);
         if ($quotation) {
            $customerSelected = Customer::findOne($quotation->customer_id);
         }

@@ -1,12 +1,9 @@
 <?php
 
 use app\models\ProjectHistorySearch;
-use app\models\ProjectService;
 use app\models\ProjectServiceSearch;
 use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
-use yii\data\ActiveDataProvider;
-use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -15,11 +12,11 @@ use yii\widgets\Pjax;
 
 /** @var yii\web\View $this */
 /** @var app\models\Project $model */
- Pjax::begin([
-            'id' => 'grid-pjax',
-            'timeout' => 10000,
-            'enablePushState' => false, // Disable browser URL change
-        ]);
+Pjax::begin([
+    'id' => 'grid-pjax',
+    'timeout' => 10000,
+    'enablePushState' => false, // Disable browser URL change
+]);
 $this->title = $model->name;
 $customer = yii::$app->request->get('customer');
 if ($customer) {
@@ -60,22 +57,23 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
             'end_date',
             'status',
             [
-            'attribute' => 'created_at',
-            'value' => function ($model) {
-            if(!empty($model->created_at)){
-                $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                return $datetime?$datetime->format('Y-m-d H:i:s'):'';
-            }return '';
-            },
+                'attribute' => 'created_at',
+                'value' => function ($model) {
+                    if (!empty($model->created_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }
+                    return '';
+                },
             ],
             [
-            'attribute' => 'updated_at',
-            'value' => function ($model) {
-                if(!empty($model->updated_at)){
-                     $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-                     return $datetime?$datetime->format('Y-m-d H:i:s'):'';
-                }
-            },
+                'attribute' => 'updated_at',
+                'value' => function ($model) {
+                    if (!empty($model->updated_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }
+                },
             ],
             'created_by',
             'updated_by',
@@ -145,26 +143,26 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
 
     </div>
 
-        <div class="project-view my-5">
-            <?php
+    <div class="project-view my-5">
+        <?php
         $searchModel = new ProjectServiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
         ?>
-            <div class="col-md-12">
-                <h2> <i class="bi bi-sliders2 text-info"></i> Services: <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)</h2>
-                <div class='pull-right'>
-                    <p>
-                         <?= Html::a(
+        <div class="col-md-12">
+            <h2> <i class="bi bi-sliders2 text-info"></i> Services: <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)</h2>
+            <div class='pull-right'>
+                <p>
+                    <?= Html::a(
                         'Create Service',
                         ['/project-service/create', 'project' => $model->id],
                         ['class' => 'btn btn-primary']
                     ) ?>
-                    </p>
+                </p>
 
-                </div>
+            </div>
 
-                <div>
-                    <?= GridView::widget([
+            <div>
+                <?= GridView::widget([
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
                     'pager' => [
@@ -172,55 +170,54 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
                     ],
                     'columns' => [
 
-                         'id',
-                         [
-                         'attribute'=>'service_id',
-                         'value'=>'service.name'
-                         ],
+                        'id',
+                        [
+                            'attribute' => 'service_id',
+                            'value' => 'service.name'
+                        ],
 
-                         [
-                         'attribute' => 'price',
-                         'format' => ['decimal', 0],
-                         'value' => 'price',
-                         ],
-                         [
-                         'attribute'=> 'currency_id',
-                         'value'=>'currency.name'
-                         ],
-                         'duration',
-                         'status',
-                         [
-                         'header'=>'',
-                         'format' => 'raw',
-                         'value'=> function ($dataProvider){
-                         return ButtonDropdown::widget([
-                         'label' => 'Action',
-                         'dropdown' => [
-                         'items'=>[
-                         ['label' => 'View', 'url' => Url::to(['/project-service/view', 'id' => $dataProvider->id,'project'=>$dataProvider->project->id])],
-                         ['label' => 'Update', 'url' => Url::to(['/project-service/update', 'id' => $dataProvider->id,'project'=>$dataProvider->project->id])],
-                         ['label'=>'Cancel','url' => Url::to(['/project-service/cancel','id'=>$dataProvider->id,'project'=>$dataProvider->project->id])]
-                         ],
-                         'options' => ['class' => 'dropdown-menu'],
-                         ],
-                         'options' => [
-                         'class' => ['action-button', 'small-button'],
+                        [
+                            'attribute' => 'price',
+                            'format' => ['decimal', 0],
+                            'value' => 'price',
+                        ],
+                        [
+                            'attribute' => 'currency_id',
+                            'value' => 'currency.name'
+                        ],
+                        'duration',
+                        'status',
+                        [
+                            'header' => '',
+                            'format' => 'raw',
+                            'value' => function ($dataProvider) {
+                                return ButtonDropdown::widget([
+                                    'label' => 'Action',
+                                    'dropdown' => [
+                                        'items' => [
+                                            ['label' => 'View', 'url' => Url::to(['/project-service/view', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])],
+                                            ['label' => 'Update', 'url' => Url::to(['/project-service/update', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])],
+                                            ['label' => 'Cancel', 'url' => Url::to(['/project-service/cancel', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])]
+                                        ],
+                                        'options' => ['class' => 'dropdown-menu'],
+                                    ],
+                                    'options' => [
+                                        'class' => ['action-button', 'small-button'],
 
-                         ],
-                         ]);
-
-                         }
-                         ]
+                                    ],
+                                ]);
+                            }
+                        ]
 
 
                     ],
                 ]);
                 Pjax::end();
                 ?>
-                </div>
-
             </div>
 
-
         </div>
+
+
+    </div>
 </div>

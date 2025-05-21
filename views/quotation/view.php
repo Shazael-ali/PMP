@@ -42,6 +42,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p class="text-end">
+        <?= Html::a('Create The Project', ['/project/create', 'id' => $model->id, 'customer' => $customer], ['class' => 'btn btn-success']) ?>
         <?= Html::a('Update', ['update', 'id' => $model->id, 'customer' => $customer], ['class' => 'btn btn-primary']) ?>
     </p>
 
@@ -74,19 +75,21 @@ $this->params['breadcrumbs'][] = $this->title;
             [
                 'attribute' => 'created_at',
                 'value' => function ($model) {
-                    if(!empty($model->created_at)){
-                    $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                    return $datetime?$datetime->format('Y-m-d H:i:s'):'';
-                    }return '';
+                    if (!empty($model->created_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }
+                    return '';
                 },
             ],
             [
                 'attribute' => 'updated_at',
                 'value' => function ($model) {
-                    if(!empty($model->update_at)){
-                    $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-                    return $datetime?$datetime->format('Y-m-d H:i:s'):'';
-                   }return '';
+                    if (!empty($model->update_at)) {
+                        $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
+                        return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                    }
+                    return '';
                 },
             ],
             'created_by',
@@ -117,8 +120,10 @@ $this->params['breadcrumbs'][] = $this->title;
         ]);
         ?>
         <div class="col-md-12">
-
-            <h2> <i class="bi bi-journal-bookmark text-info"></i> Versions : <?= $this->title ?></h2>
+            <h2>
+                <i class="bi bi-journal-bookmark text-info"></i>
+                Versions : <?= $this->title ?>
+            </h2>
             <?php if (!$model->LatestVersion || $model->LatestVersion->status !== 'accepted'): ?>
                 <div class='pull-right'>
                     <?= Html::a(
@@ -159,21 +164,18 @@ $this->params['breadcrumbs'][] = $this->title;
                             'value' => 'currency.name',
                         ],
                         'description',
-
-
                         [
                             'attribute' => 'quotation_id',
                             'label' => 'PDF',
                             'format' => 'raw',
                             'value' => function ($model) {
-                            if ($model->pdf_file) {
-                            $url = $model->pdf_file;
-                            return Html::a('<div class="pdf_image"></div>', $url, ['target' => '_blank', 'data-pjax' => '0']);
-                            }
-                            return '';
+                                if ($model->pdf_file) {
+                                    $url = $model->pdf_file;
+                                    return Html::a('<div class="pdf_image"></div>', $url, ['target' => '_blank', 'data-pjax' => '0']);
+                                }
+                                return '';
                             },
                         ],
-
                         'status',
                         [
                             'header' => '',
@@ -187,62 +189,62 @@ $this->params['breadcrumbs'][] = $this->title;
                             'header' => '',
                             'format' => 'raw',
                             'value' => function ($model) {
-                                if ($model->status === 'pending') {
+                                // if ($model->status === 'pending') {
                                     $dropdownButton = '
                                     <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         Change Status
                                     </button>';
-                                    
-                                    return '<div class="dropdown">' . $dropdownButton . 
+
+                                    return '<div class="dropdown">' . $dropdownButton .
                                         Nav::widget([
                                             'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
                                             'encodeLabels' => false,
                                             'items' => [
                                                 [
-                                                    'label' => 'Accepted', 
+                                                    'label' => 'Accepted',
                                                     'url' => [
-                                                        '/version/update', 
-                                                        'id' => $model->id, 
-                                                        'quotation' => $model->quotation_id, 
-                                                        'customer' => $model->quotation->customer->id, 
+                                                        '/version/update',
+                                                        'id' => $model->id,
+                                                        'quotation' => $model->quotation_id,
+                                                        'customer' => $model->quotation->customer->id,
                                                         'status' => 'accepted'
                                                     ]
                                                 ],
                                                 [
-                                                    'label' => 'Rejected', 
+                                                    'label' => 'Rejected',
                                                     'url' => [
-                                                        '/version/update', 
-                                                        'id' => $model->id, 
-                                                        'quotation' => $model->quotation_id, 
-                                                        'customer' => $model->quotation->customer->id, 
+                                                        '/version/update',
+                                                        'id' => $model->id,
+                                                        'quotation' => $model->quotation_id,
+                                                        'customer' => $model->quotation->customer->id,
                                                         'status' => 'rejected'
                                                     ]
                                                 ],
                                                 [
-                                                    'label' => 'Draft', 
+                                                    'label' => 'Draft',
                                                     'url' => [
-                                                        '/version/update', 
-                                                        'id' => $model->id, 
-                                                        'quotation' => $model->quotation_id, 
-                                                        'customer' => $model->quotation->customer->id, 
-                                                        'status' => 'rejected'
+                                                        '/version/update',
+                                                        'id' => $model->id,
+                                                        'quotation' => $model->quotation_id,
+                                                        'customer' => $model->quotation->customer->id,
+                                                        'status' => 'draft'
                                                     ]
                                                 ],
                                                 [
-                                                    'label' => 'Sent', 
+                                                    'label' => 'Sent',
                                                     'url' => [
-                                                        '/version/update', 
-                                                        'id' => $model->id, 
-                                                        'quotation' => $model->quotation_id, 
-                                                        'customer' => $model->quotation->customer->id, 
-                                                        'status' => 'rejected'
+                                                        '/version/update',
+                                                        'id' => $model->id,
+                                                        'quotation' => $model->quotation_id,
+                                                        'customer' => $model->quotation->customer->id,
+                                                        'status' => 'sent'
                                                     ]
                                                 ],
                                             ],
                                         ]) . '</div>';
-                                } else {
-                                    return '';
-                                }
+                                // } else {
+                                //     return '';
+                                // }
                             },
                         ],
                     ],
@@ -250,61 +252,56 @@ $this->params['breadcrumbs'][] = $this->title;
                         'style' => 'overflow-x: visible;',
                     ],
                 ]); ?>
-
             </div>
-
         </div>
-
-
     </div>
 
 
-    <?php if($model->LatestVersion) :?>
-    <?php if (!$model->LatestVersion || $model->LatestVersion->status == 'accepted' ): ?>
+    <?php if ($model->LatestVersion) : ?>
+        <?php if (!$model->LatestVersion || $model->LatestVersion->status == 'accepted'): ?>
 
+            <div class="Phases-view my-5">
 
-        <div class="Phases-view my-5">
+                <div class="col-md-12">
+                    <h2> <i class="bi bi-list-check text-info"></i> Versions Phases : <?= $this->title ?>
+                        <?php if ($model->curn_reference): ?>
+                            <span class="text-warning fst-italic fs-5">(<?= $model->curn_reference ?>)</span>
+                        <?php endif; ?>
+                    </h2>
+                    <?php
+                    $searchModel = new VersionPhaseSearch();
+                    $dataProvider = $searchModel->searchbyQuotation(Yii::$app->request->queryParams, $model->id);
+                    ?>
+                    <div>
 
-            <div class="col-md-12">
-                <h2> <i class="bi bi-list-check text-info"></i> Versions Phases : <?= $this->title ?>
-                    <?php if ($model->curn_reference): ?>
-                        <span class="text-warning fst-italic fs-5">(<?= $model->curn_reference ?>)</span>
-                    <?php endif; ?>
-                </h2>
-                <?php
-                $searchModel = new VersionPhaseSearch();
-                $dataProvider = $searchModel->searchbyQuotation(Yii::$app->request->queryParams, $model->id);
-                ?>
-                <div>
+                        <?= GridView::widget([
+                            'dataProvider' => $dataProvider,
+                            'filterModel' => $searchModel,
+                            'columns' => [
 
-                    <?= GridView::widget([
-                        'dataProvider' => $dataProvider,
-                        'filterModel' => $searchModel,
-                        'columns' => [
+                                [
+                                    'attribute' => 'phase_id',
+                                    'value' => 'phase.name',
+                                    'label' => 'Phase Name'
+                                ],
+                                [
+                                    'attribute' => 'duration',
+                                    'label' => 'Duration (Weeks)'
+                                ],
 
-                            [
-                                'attribute' => 'phase_id',
-                                'value' => 'phase.name',
-                                'label' => 'Phase Name'
+                                'created_at',
+                                'status'
+
                             ],
-                            [
-                                'attribute' => 'duration',
-                                'label' => 'Duration (Weeks)'
-                            ],
+                        ]); ?>
 
-                            'created_at',
-                            'status'
-
-                        ],
-                    ]); ?>
+                    </div>
 
                 </div>
 
+
             </div>
-
-
-        </div>
-    <?php endif ?>
+        <?php endif ?>
     <?php endif ?>
 </div>
 

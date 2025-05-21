@@ -21,10 +21,11 @@ use yii\widgets\Pjax;
 
 /** @var yii\web\View $this */
 /** @var app\models\Customer $model */
- Pjax::begin([
+Pjax::begin([
 
- 'timeout' => 10000,
- 'enablePushState' => false, ]);
+    'timeout' => 10000,
+    'enablePushState' => false,
+]);
 $this->title = $model->name;
 $this->params['breadcrumbs'][] = ['label' => 'Customers', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
@@ -71,9 +72,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'created_at',
                         'value' => function ($model) {
-                            if(!empty($model->created_at)){
-                            $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                            return  $datetime->format('Y-m-d H:i:s');
+                            if (!empty($model->created_at)) {
+                                $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                                return  $datetime->format('Y-m-d H:i:s');
                             }
                             return '';
                         },
@@ -81,12 +82,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'updated_at',
                         'value' => function ($model) {
-                             if (!empty($model->updated_at)) {
-                             $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
-                             return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
-                             }
-                             return '';
-
+                            if (!empty($model->updated_at)) {
+                                $datetime = DateTime::createFromFormat('YmdHis', $model->updated_at);
+                                return $datetime ? $datetime->format('Y-m-d H:i:s') : '';
+                            }
+                            return '';
                         }
                     ],
                     'created_by',
@@ -96,7 +96,6 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="contact-view my-5">
-
 
             <?php
             $searchModel = new ContactSearch();
@@ -121,9 +120,6 @@ $this->params['breadcrumbs'][] = $this->title;
                             'class' => LinkPager::class,
                         ],
                         'columns' => [
-
-
-
                             'name',
                             'job_position',
                             'email:email',
@@ -163,19 +159,13 @@ $this->params['breadcrumbs'][] = $this->title;
                                     ]);
                                 },
                             ],
-
-
                         ],
                     ]); ?>
                 </div>
-
             </div>
-
-
         </div>
 
         <div class="quotation-view my-5">
-
             <div class="col-md-12">
                 <h2> <i class="bi bi-journal-bookmark text-info"></i> Quotation : <?= $this->title ?></h2>
                 <div class='pull-right'>
@@ -193,9 +183,6 @@ $this->params['breadcrumbs'][] = $this->title;
                     $dataProvider = $searchModel->searchQuotationbyCustomer(Yii::$app->request->queryParams, $model->id);
                     ?>
 
-
-
-
                     <?= GridView::widget([
                         'dataProvider' => $dataProvider,
                         'filterModel' => $searchModel,
@@ -203,68 +190,56 @@ $this->params['breadcrumbs'][] = $this->title;
                             'class' => LinkPager::class,
                         ],
                         'columns' => [
-
                             'id',
-
                             [
                                 'attribute' => 'quotation_type_id',
                                 'value' => 'quotationType.name'
                             ],
-
-
-
                             [
-                            'attribute' => 'curn_reference',
-                            'format' => 'raw',
-                            'value' => function($model) {
-                            return empty($model->curn_reference) ? '<b><i>(Waiting to create a version)</i></b>' : $model->curn_reference;
-                            },
+                                'attribute' => 'curn_reference',
+                                'format' => 'raw',
+                                'value' => function ($model) {
+                                    return empty($model->curn_reference) ? '<b><i>(Waiting to create a version)</i></b>' : $model->curn_reference;
+                                },
                             ],
                             [
-                            'attribute' => 'amount',
-                            'format' => 'raw',
-                            'label' => 'Amount',
-                            'value' => function($model){
-                            return empty($model->amount) ? '<b><i>(Waiting to create a version)</i></b>' : Yii::$app->formatter->asDecimal($model->amount, 0);
-                            },
+                                'attribute' => 'amount',
+                                'format' => 'raw',
+                                'label' => 'Amount',
+                                'value' => function ($model) {
+                                    return empty($model->amount) ? '<b><i>(Waiting to create a version)</i></b>' : Yii::$app->formatter->asDecimal($model->amount, 0);
+                                },
                             ],
-                             'status',
+                            'status',
+                            [
+                                'header' => '',
+                                'format' => 'raw',
+                                'value' => function ($dataProvider) {
+                                    $items = [
+                                        ['label' => 'View', 'url' => Url::to(['quotation/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
+                                    ];
 
-                           [
-                           'header' => '',
-                           'format' => 'raw',
-                           'value' => function ($dataProvider) {
-                           $items = [
-                           ['label' => 'View', 'url' => Url::to(['quotation/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
-                           ];
-
-                           if (empty($dataProvider->curn_reference)) {
-                           $items[] = ['label' => 'Update', 'url' => Url::to(['quotation/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
-                           }
-                           return ButtonDropdown::widget([
-                           'label' => 'Action',
-                           'dropdown' => [
-                           'items' => $items,
-                           'options' => ['class' => 'dropdown-menu'],
-                           ],
-                           'options' => [
-                           'class' => 'action-button',
-                           'onclick' => 'redirectDropdown(event)',
-                           ],
-                           ]);
-                           },
-                           ],
+                                    if (empty($dataProvider->curn_reference)) {
+                                        $items[] = ['label' => 'Update', 'url' => Url::to(['quotation/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                    }
+                                    return ButtonDropdown::widget([
+                                        'label' => 'Action',
+                                        'dropdown' => [
+                                            'items' => $items,
+                                            'options' => ['class' => 'dropdown-menu'],
+                                        ],
+                                        'options' => [
+                                            'class' => 'action-button',
+                                            'onclick' => 'redirectDropdown(event)',
+                                        ],
+                                    ]);
+                                },
+                            ],
                         ],
                     ]);
-
                     ?>
-
-
                 </div>
-
             </div>
-
-
         </div>
 
         <div class="project-view my-5">
@@ -284,9 +259,6 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
                 <div>
 
-                    <?php // echo $this->render('_search', ['model' => $searchModel]);
-                    ?>
-
                     <?= GridView::widget([
                         'dataProvider' => $dataProvider,
                         'filterModel' => $searchModel,
@@ -302,45 +274,44 @@ $this->params['breadcrumbs'][] = $this->title;
 
                             'name',
                             'curn_phase',
-                             [
-                             'attribute' => 'created_at',
-                             'value' => function ($model) {
-                             $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
-                             return $datetime->format('Y-m-d H:i:s');
-                             },
-                             ],
+                            [
+                                'attribute' => 'created_at',
+                                'value' => function ($model) {
+                                    $datetime = DateTime::createFromFormat('YmdHis', $model->created_at);
+                                    return $datetime->format('Y-m-d H:i:s');
+                                },
+                            ],
                             'created_by',
                             'status',
 
-                             [
-                             'header' => '',
-                             'format' => 'raw',
-                             'value' => function ($dataProvider) {
-                             $items = [
-                             [ 'label' => '<i class="bi bi-clock-history text-info"></i> History', 'url' => Url::to(['project-history/index','project'=>$dataProvider->id,'customer'=>$dataProvider->customer->id])],
-                             ['label' => 'View', 'url' => Url::to(['project/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
-                             ];
+                            [
+                                'header' => '',
+                                'format' => 'raw',
+                                'value' => function ($dataProvider) {
+                                    $items = [
+                                        ['label' => '<i class="bi bi-clock-history text-info"></i> History', 'url' => Url::to(['project-history/index', 'project' => $dataProvider->id, 'customer' => $dataProvider->customer->id])],
+                                        ['label' => 'View', 'url' => Url::to(['project/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
+                                    ];
 
-                             if ($dataProvider->status !== ProjectStatus::CANCLED->value && $dataProvider->status !== ProjectStatus::CLOSED->value) {
-                             $items[] = ['label' => 'Update', 'url' => Url::to(['project/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
-                             $items[] = ['label' => 'Cancel', 'url' => Url::to(['project/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                    if ($dataProvider->status !== ProjectStatus::CANCLED->value && $dataProvider->status !== ProjectStatus::CLOSED->value) {
+                                        $items[] = ['label' => 'Update', 'url' => Url::to(['project/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                        $items[] = ['label' => 'Cancel', 'url' => Url::to(['project/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                    }
+                                    return ButtonDropdown::widget([
+                                        'label' => 'Action',
+                                        'dropdown' => [
+                                            'items' => $items,
+                                            'encodeLabels' => false,
+                                            'options' => ['class' => 'dropdown-menu'],
+                                        ],
 
-                             }
-                             return ButtonDropdown::widget([
-                             'label' => 'Action',
-                             'dropdown' => [
-                             'items' => $items,
-                             'encodeLabels' => false,
-                             'options' => ['class' => 'dropdown-menu'],
-                             ],
-
-                             'options' => [
-                             'class' => 'action-button',
-                             'onclick' => 'redirectDropdown(event)',
-                             ],
-                             ]);
-                             },
-                             ],
+                                        'options' => [
+                                            'class' => 'action-button',
+                                            'onclick' => 'redirectDropdown(event)',
+                                        ],
+                                    ]);
+                                },
+                            ],
 
                         ],
                     ]); ?>
@@ -357,4 +328,4 @@ $this->params['breadcrumbs'][] = $this->title;
 
 
     </div>
-      <?php Pjax::end(); ?>
+    <?php Pjax::end(); ?>

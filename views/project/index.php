@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'filterModel' => $searchModel,
             'tableOptions' => ['class' => 'table table-striped table-hover'],
             'summary' => '<div class="summary-info mb-3">Showing <b>{begin}-{end}</b> of <b>{totalCount}</b> projects</div>',
-            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column;'],
+            'options' => ['class' => 'grid-view', 'style' => 'display: flex; flex-direction: column; overflow: visible;'],
             'columns' => [
                 [
                     'attribute' => 'id',

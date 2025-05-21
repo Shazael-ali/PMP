@@ -77,7 +77,7 @@ class Project extends \yii\db\ActiveRecord
             'name' => 'Project Name',
             'curn_phase' => 'Current Phase',
             'description' => 'Description',
-            'start_date' => 'Start Date',
+            'start_date' => 'Date',
             'end_date' => 'End Date',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',

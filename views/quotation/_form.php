@@ -40,6 +40,15 @@ use yii\widgets\ActiveForm;
         ]
     ]); ?>
 
+<?= $form->field($model, 'status')->widget(Select2::classname(), [
+    'data' => QuotationStatus::listData(),
+    'language' => 'en',
+    'options' => ['placeholder' => 'Select a Status ...'],
+    'pluginOptions' => [
+        'allowClear' => true
+    ]
+]); ?>
+
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
     </div>

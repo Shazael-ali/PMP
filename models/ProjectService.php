@@ -77,7 +77,7 @@ class ProjectService extends \yii\db\ActiveRecord
             'duration' => 'Duration',
             'status' => 'Status',
             'currency_id' => 'Currency',
-            'start_date' => 'Start Date',
+            'start_date' => 'Date',
             'next_due_date' => 'Next due Date',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',

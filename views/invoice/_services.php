@@ -76,6 +76,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                             <input
                                 type="number"
                                 id="typeNumber"
+                                style="width: 65px;"
                                 class="form-control qty"
                                 name="Invoice[project][qty]"
                                 min="1"
@@ -96,13 +97,15 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 <div class="d-flex">
                                     <input
                                         type="number"
-                                        class="form-control w-50 discount"
+                                        class="form-control  discount"
+                                        style="width: 75px;"
                                         name="Invoice[project][discount]"
                                         value="<?= $invoiceDetails['project:' . $project->id]['discount'] ?? '' ?>"
                                         oninput="calculateAmount(this.closest('tr'))" />
                                     <select
-                                        class="form-select w-50 ms-1 unit"
+                                        class="form-select ms-1 unit"
                                         name="Invoice[project][discount_rate]"
+                                        style="width: 75px;"
                                         oninput="calculateAmount(this.closest('tr'))">
                                         <?php
                                         $SelectedDiscountRate = $invoiceDetails['project:' . $project->id]['discount_rate'] ?? '%';
@@ -122,22 +125,19 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 <div class='col-md-6'>
 
                                     <input
-                                        readonly
                                         class="form-control tax"
+                                        style="width: 75px;"
                                         name="Invoice[project][tax]"
-                                        value="<?= $invoiceDetails['project:' . $project->id]['tax']??$invoiceDetails['project:' . $project->id]['tax']?? $tax ?>"
-
-                                        >
+                                        value="<?= $invoiceDetails['project:' . $project->id]['tax']??$invoiceDetails['project:' . $project->id]['tax']?? $tax ?>">
                                 </div>
-                                <div class='col-md-6'>
+                                <!--<div class='col-md-6'>
                                     <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
                                         <button
                                             type="button"
                                             class="btn btn-success clear-tax-btn"
                                             onclick="clearUndoInput(this.closest('tr'))">Clear</button>
                                     <?php endif ?>
-
-                                </div>
+                                </div>-->
                             </div>
                         </td>
                         <td>

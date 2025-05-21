@@ -215,7 +215,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     </div>
                 </div>
 
-                <div class='col-xl-9 col-8 mt-5 pt-3'>
+                <div class='col-xl-9 col-8 pt-3'>
                     <?php if (!empty($this->params['breadcrumbs'])) : ?>
                         <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
                     <?php endif ?>
