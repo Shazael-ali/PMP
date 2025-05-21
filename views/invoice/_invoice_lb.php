@@ -140,6 +140,7 @@
             <th>Item & Description</th>
             <th>Qty</th>
             <th>Rate</th>
+            <th>Tax</th>
             <th>Amount</th>
         </tr>
 
@@ -158,6 +159,7 @@
             </td>
             <td><?php echo htmlspecialchars($item->qty); ?></td>
             <td><?php echo htmlspecialchars(number_format($item->rate)); ?></td>
+            <td><?php echo htmlspecialchars(number_format($item->tax ?? 0))?></td>
             <td><?php echo htmlspecialchars(number_format($item->amount)); ?></td>
             <?php } ?>
         </tr>

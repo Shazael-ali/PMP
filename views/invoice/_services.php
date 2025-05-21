@@ -251,14 +251,11 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     </div>
                                     <!--<div class='col-md-6'>
                                         <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
-
                                            <button
                                                type="button"
                                                class="btn btn-success clear-tax-btn"
                                                onclick="clearUndoInput(this.closest('tr'))"
                                              >Clear</button>
-
-
                                         <?php endif ?>
                                     </div>-->
                                 </div>

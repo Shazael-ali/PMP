@@ -20,8 +20,6 @@ use Mpdf\Mpdf;
  */
 class InvoiceController extends Controller
 {
-
-
     public function actionIndex()
     {
         $searchModel = new InvoiceSearch();
@@ -32,16 +30,12 @@ class InvoiceController extends Controller
             'dataProvider' => $dataProvider,
         ]);
     }
-
-
     public function actionView($id)
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
         ]);
     }
-
-
     public function actionCreate($id = null)
     {
         $model = new Invoice();
@@ -54,17 +48,17 @@ class InvoiceController extends Controller
         $model->status = 'draft';
         if ($id !== null) {
             $project = Project::findOne($id);
-            
+
             if ($project) {
                 $model->customer_id = $project->customer_id;
                 $model->project_id = $project->id;
-                
+
                 $customer = Customer::findOne($project->customer_id);
                 if ($customer && $customer->country_id) {
                     $invoiceSource = InvoiceSource::find()
                         ->where(['country_id' => $customer->country_id])
                         ->one();
-                    
+
                     if ($invoiceSource) {
                         $model->invoice_source_id = $invoiceSource->id;
                         if ($invoiceSource->country) {
@@ -147,10 +141,6 @@ class InvoiceController extends Controller
             'model' => $model,
         ]);
     }
-
-
-
-
     public function actionUpdate($id)
     {
 
@@ -189,15 +179,12 @@ class InvoiceController extends Controller
             'model' => $model,
         ]);
     }
-
-
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
 
         return $this->redirect(['index']);
     }
-
     protected function findModel($id)
     {
         if (($model = Invoice::findOne(['id' => $id])) !== null) {
@@ -206,27 +193,16 @@ class InvoiceController extends Controller
 
         throw new NotFoundHttpException('The requested page does not exist.');
     }
-
-
-
-    public function createInvoiceItem($newItems, $model)
-    {
-
-
+    public function createInvoiceItem($newItems, $model) {
         foreach ($newItems as $item) {
-
-
             \Yii::$app->db->createCommand()->delete('invoice_details', [
                 'invoice_id' => $model->id,
                 'item' => $item['name']
             ])->execute();
         }
-
         foreach ($newItems as $item) {
 
             if (isset($item['target'])) {
-
-
                 $invoiceDetail = new InvoiceDetails();
 
                 $invoiceDetail->invoice_id = $model->id;
@@ -251,8 +227,7 @@ class InvoiceController extends Controller
         }
     }
     // drop dep project
-    public function actionProjectList()
-    {
+    public function actionProjectList() {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $out = [];
 
@@ -267,7 +242,6 @@ class InvoiceController extends Controller
 
         return ['output' => '', 'selected' => ''];
     }
-
     // customer filtered by country
     public function actionCustomerFilter()
     {
@@ -286,8 +260,6 @@ class InvoiceController extends Controller
 
         return ['output' => '', 'selected' => ''];
     }
-
-
     // ajax requests
     public function actionGetServices($project_id, $customer_id, $source_id)
     {
@@ -304,7 +276,6 @@ class InvoiceController extends Controller
 
         ]);
     }
-
     public function getTax($customer_id, $source_id)
     {
 
@@ -325,8 +296,6 @@ class InvoiceController extends Controller
         // Default return if country names are not available
         return ['tax' => 0, 'omit_tax' => null];
     }
-
-
     public function actionGetInvoiceDetails($invoice_id, $project_id, $customer_id, $source_id)
     {
         $project = Project::findOne($project_id);
@@ -370,9 +339,9 @@ class InvoiceController extends Controller
 
         $items = InvoiceDetails::find()->where(['invoice_id' => $model->id])->all();
 
-       $image = (!empty($model->invoiceSource) && !empty($model->invoiceSource->file_image))
-       ? $model->invoiceSource->getRelativeImagePath($model->invoiceSource->file_image)
-       : '';
+        $image = (!empty($model->invoiceSource) && !empty($model->invoiceSource->file_image))
+            ? $model->invoiceSource->getRelativeImagePath($model->invoiceSource->file_image)
+            : '';
 
         $content = $this->renderPartial('_invoice_lb', [
             'model' => $model,
