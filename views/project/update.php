@@ -14,7 +14,6 @@ if($customer){
 $this->params['breadcrumbs'][] = ['label' => 'Projects', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->name, 'url' => ['view', 'id' => $model->id]];
 }
-print_r($model->getErrorSummary(true));
 
 $this->params['breadcrumbs'][] = 'Update';
 ?>

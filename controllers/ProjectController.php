@@ -67,7 +67,7 @@ class ProjectController extends Controller
                     if ($model->save()) {
                         $this->setprojectHistory($model);
                         Yii::$app->session->setFlash('success', 'Successfully Created!!');
-                        return $this->redirect(['..\customer\view', 'id' => $model->customer->id]);
+                        return $this->redirect(['..\project\view', 'id' => $model->customer->id]);
                     }
                 }
             }

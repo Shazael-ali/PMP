@@ -79,7 +79,6 @@ class QuotationController extends Controller
     {
         $model = new Quotation();
 
-        //for dropdown in customer page
         $customer = yii::$app->request->get('customer');
         $model->created_by = Yii::$app->user->identity->firstname;
         $model->status = QuotationStatus::PENDING;

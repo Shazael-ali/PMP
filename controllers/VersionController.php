@@ -49,7 +49,7 @@ class VersionController extends SController
                             Yii::$app->session->setFlash('success', 'Your Version Quotation is Created!!,
                              <b> YOU Can Now Create YOUR PHASES </b>');
 
-                            return $this->redirect(['view', 'id' => $model->id, 'quotation' => $quotation, 'customer' => $customer]);
+                            return $this->redirect(['/quotation/view', 'id' => $model->quotation_id]);
                         }
                     } else {
                         Yii::$app->session->setFlash('error', 'Failed to create Quotation Version.');

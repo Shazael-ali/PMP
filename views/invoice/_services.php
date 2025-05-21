@@ -18,11 +18,10 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
 
 ?>
 
- <input
-     type="hidden"
-     class="original_tax"
-     value=<?= $tax ?>
- >
+<input
+    type="hidden"
+    class="original_tax"
+    value=<?= $tax ?>>
 <div class='my-3'>
     <p>
     <h1>Invoice Details :</h1>
@@ -58,12 +57,11 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 type="checkbox"
                                 name="Invoice[project][target]"
                                 value="<?= $invoiceDetails['target'] ?? 'project:' . $project->id ?>"
-                                <?= (isset($invoiceDetails['project:' . $project->id])) ? 'checked' : ''; ?>
-                                >
+                                <?= (isset($invoiceDetails['project:' . $project->id])) ? 'checked' : ''; ?>>
 
                             <input
                                 type="hidden"
-                                 name="Invoice[project][name]"
+                                name="Invoice[project][name]"
                                 value="<?= $project->name ?>">
 
                         </td>
@@ -92,7 +90,7 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 name="Invoice[project][rate]"
                                 value="<?= $project->quotation->getLatestVersion()->amount ?>" />
                         </td>
-                        <td>  
+                        <td>
                             <div class="row">
                                 <div class="d-flex">
                                     <input
@@ -120,24 +118,23 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                 </div>
                             </div>
                         </td>
-                        <td>
-                            <div class="row">
-                                <div class='col-md-6'>
-
+                        <td style="padding-inline: 24px;">
+                            <div class="row" style="width: 118px;">
+                                <div class='col-md-6 p-0'>
                                     <input
                                         class="form-control tax"
-                                        style="width: 75px;"
+                                        style="width: 50px;"
                                         name="Invoice[project][tax]"
-                                        value="<?= $invoiceDetails['project:' . $project->id]['tax']??$invoiceDetails['project:' . $project->id]['tax']?? $tax ?>">
+                                        value="<?= $invoiceDetails['project:' . $project->id]['tax'] ?? $invoiceDetails['project:' . $project->id]['tax'] ?? $tax ?>">
                                 </div>
-                                <!--<div class='col-md-6'>
+                                <div class='col-md-6 p-0'>
                                     <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
                                         <button
                                             type="button"
                                             class="btn btn-success clear-tax-btn"
                                             onclick="clearUndoInput(this.closest('tr'))">Clear</button>
                                     <?php endif ?>
-                                </div>-->
+                                </div>
                             </div>
                         </td>
                         <td>
@@ -236,26 +233,23 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td style="padding-inline: 24px;">
                                 <div class="row">
-                                    <div class='col-md-6'>
-
+                                    <div class='col-md-6 p-0'>
                                         <input
                                             class="form-control tax"
-                                            style="width: 75px;"
+                                            style="width: 50px;"
                                             name="Invoice[services][<?= $service['name'] ?>][tax]"
-                                           value="<?= $invoiceDetails['service:' . $service['id']]['tax'] ?? $tax ?>"
-                                            >
+                                            value="<?= $invoiceDetails['service:' . $service['id']]['tax'] ?? $tax ?>">
                                     </div>
-                                    <!--<div class='col-md-6'>
+                                    <div class='col-md-6 p-0'>
                                         <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
-                                           <button
-                                               type="button"
-                                               class="btn btn-success clear-tax-btn"
-                                               onclick="clearUndoInput(this.closest('tr'))"
-                                             >Clear</button>
+                                            <button
+                                                type="button"
+                                                class="btn btn-success clear-tax-btn"
+                                                onclick="clearUndoInput(this.closest('tr'))">Clear</button>
                                         <?php endif ?>
-                                    </div>-->
+                                    </div>
                                 </div>
                             </td>
                             <td>

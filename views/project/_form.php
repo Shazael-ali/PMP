@@ -26,14 +26,11 @@ if (isset($quotation) && !empty($quotation)) {
     $model->quotation_id = $quotation->id;
 }
 
-// Add JavaScript to initialize the dependent dropdowns
 $script = <<<JS
 $(document).ready(function() {
-    // Trigger change on the customer dropdown to load quotations
     if ($('#cus-id').val()) {
         $('#cus-id').trigger('change');
         
-        // If we have a quotation ID, select it after a short delay
         setTimeout(function() {
             if ($('#subcust-id').find("option[value='{$model->quotation_id}']").length) {
                 $('#subcust-id').val('{$model->quotation_id}').trigger('change');
@@ -64,7 +61,7 @@ $this->registerJs($script);
     
     <?= $form->field($model, 'quotation_id')->widget(DepDrop::classname(), [
         'type' => DepDrop::TYPE_SELECT2,
-        'data' => [], // We'll load this via AJAX
+        'data' => [], 
         'options' => [
             'id' => 'subcust-id', 
             'placeholder' => 'Select a quotation...',
