@@ -64,6 +64,9 @@ class QuotationSearch extends Quotation
             'pagination' => [
                 'pageSize' => 20, 
             ],
+            'sort' => [
+                'defaultOrder' => ['id' => SORT_DESC],
+            ]
         ]);
 
         $this->load($params);

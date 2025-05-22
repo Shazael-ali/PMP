@@ -66,7 +66,7 @@ class ProjectSearch extends Project
             ],
             'sort' => [
                 'defaultOrder' => ['id' => SORT_DESC],
-            ],
+            ]
         ]);
 
         $this->load($params);

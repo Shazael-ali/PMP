@@ -88,10 +88,6 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
         <?php
         $searchModel = new ProjectHistorySearch();
         $dataProvider = $searchModel->searchByOneProject(Yii::$app->request->queryParams, $model->id);
-
-
-
-
         ?>
         <div class="col-md-12">
             <h2> <i class="bi bi-folder2-open text-info"></i> History : <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)</h2>
@@ -104,8 +100,6 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
                         'class' => LinkPager::class,
                     ],
                     'columns' => [
-
-
                         'id',
 
                         // [
@@ -138,10 +132,7 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
 
                 ?>
             </div>
-
         </div>
-
-
     </div>
 
     <div class="project-view my-5">

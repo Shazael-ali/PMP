@@ -1,41 +1,29 @@
 <?php
 
 use app\enums\ProjectStatus;
-use app\enums\QuotationStatus;
-use app\models\Contact;
 use app\models\ContactSearch;
-use app\models\Project;
-use app\models\ProjectHistorySearch;
 use app\models\ProjectSearch;
-use app\models\Quotation;
 use app\models\QuotationSearch;
-use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
-use yii\bootstrap5\Progress;
-use yii\data\ArrayDataProvider;
+use yii\bootstrap5\Nav;
 use yii\grid\GridView;
 use yii\helpers\Html;
-use yii\helpers\Url;
+use yii\web\YiiAsset;
 use yii\widgets\DetailView;
 use yii\widgets\Pjax;
 
-/** @var yii\web\View $this */
-/** @var app\models\Customer $model */
 Pjax::begin([
-
     'timeout' => 10000,
     'enablePushState' => false,
 ]);
-$this->title = $model->name;
-$this->params['breadcrumbs'][] = ['label' => 'Customers', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
-\yii\web\YiiAsset::register($this);
+   $this->title = $model->name;
+   $this->params['breadcrumbs'][] = ['label' => 'Customers', 'url' => ['index']];
+   $this->params['breadcrumbs'][] = $this->title;
+   YiiAsset::register($this);
 ?>
 
 <div class="customer-view">
-
     <h1><?= Html::encode($this->title) ?></h1>
-
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
         <?= Html::a('Delete', ['delete', 'id' => $model->id], [
@@ -96,13 +84,10 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="contact-view my-5">
-
             <?php
-            $searchModel = new ContactSearch();
-            $dataProvider = $searchModel->searchContactByoneCustomer(Yii::$app->request->queryParams, $model->id);
-
+                $searchModel = new ContactSearch();
+                $dataProvider = $searchModel->searchContactByoneCustomer(Yii::$app->request->queryParams, $model->id);
             ?>
-
             <div class="col-md-12">
                 <h2> <i class="bi bi-person-lines-fill text-info"></i> Contacts : <?= $this->title ?></h2>
                 <div class='pull-right'>
@@ -133,33 +118,31 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                             ],
                             'created_by',
-
                             [
                                 'header' => '',
                                 'format' => 'raw',
                                 'value' => function ($dataProvider) {
-                                    return ButtonDropdown::widget([
-                                        'label' => 'Action',
-                                        'dropdown' => [
+                                    $dropdownButton = '
+                                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Action
+                                    </button>';
+
+                                    return '<div class="dropdown">' . $dropdownButton .
+                                        Nav::widget([
+                                            'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
+                                            'encodeLabels' => false,
                                             'items' => [
-                                                ['label' => 'View', 'url' => Url::to(['contact/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
-                                                ['label' => 'Update', 'url' => Url::to(['contact/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
-
-                                                ['label' => 'Delete', 'url' => Url::to(['contact/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
-
-
-
+                                                ['label' => 'View', 'url' => ['contact/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]],
+                                                ['label' => 'Update', 'url' => ['contact/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]],
+                                                ['label' => 'Delete', 'url' => ['contact/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]],
                                             ],
-                                            'options' => ['class' => 'dropdown-menu'],
-                                        ],
-                                        'options' => [
-                                            'class' => 'action-button',
-                                            'onclick' => 'redirectDropdown(event)',
-                                        ],
-                                    ]);
-                                },
+                                        ]) . '</div>';
+                                }
                             ],
                         ],
+                        'options' => [
+                            'style' => 'overflow: visible;'
+                        ]
                     ]); ?>
                 </div>
             </div>
@@ -169,20 +152,17 @@ $this->params['breadcrumbs'][] = $this->title;
             <div class="col-md-12">
                 <h2> <i class="bi bi-journal-bookmark text-info"></i> Quotation : <?= $this->title ?></h2>
                 <div class='pull-right'>
-
                     <?= Html::a(
                         'Create Quotation',
                         ['/quotation/create', 'customer' => $model->id],
                         ['class' => 'btn btn-primary']
                     ) ?>
-
                 </div>
                 <div>
                     <?php
-                    $searchModel = new QuotationSearch();
-                    $dataProvider = $searchModel->searchQuotationbyCustomer(Yii::$app->request->queryParams, $model->id);
+                        $searchModel = new QuotationSearch();
+                        $dataProvider = $searchModel->searchQuotationbyCustomer(Yii::$app->request->queryParams, $model->id);
                     ?>
-
                     <?= GridView::widget([
                         'dataProvider' => $dataProvider,
                         'filterModel' => $searchModel,
@@ -215,27 +195,31 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'header' => '',
                                 'format' => 'raw',
                                 'value' => function ($dataProvider) {
+                                    $dropdownButton = '
+                                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Action
+                                    </button>';
+
                                     $items = [
-                                        ['label' => 'View', 'url' => Url::to(['quotation/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
+                                        ['label' => 'View', 'url' => ['quotation/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]],
                                     ];
 
                                     if (empty($dataProvider->curn_reference)) {
-                                        $items[] = ['label' => 'Update', 'url' => Url::to(['quotation/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                        $items[] = ['label' => 'Update', 'url' => ['quotation/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]];
                                     }
-                                    return ButtonDropdown::widget([
-                                        'label' => 'Action',
-                                        'dropdown' => [
+
+                                    return '<div class="dropdown">' . $dropdownButton .
+                                        Nav::widget([
+                                            'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
+                                            'encodeLabels' => false,
                                             'items' => $items,
-                                            'options' => ['class' => 'dropdown-menu'],
-                                        ],
-                                        'options' => [
-                                            'class' => 'action-button',
-                                            'onclick' => 'redirectDropdown(event)',
-                                        ],
-                                    ]);
-                                },
+                                        ]) . '</div>';
+                                }
                             ],
                         ],
+                        'options' => [
+                            'style' => 'overflow: visible;'
+                        ]
                     ]);
                     ?>
                 </div>
@@ -244,9 +228,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="project-view my-5">
             <?php
-            $searchModel = new ProjectSearch();
-            $dataProvider = $searchModel->searchbyCustomer(Yii::$app->request->queryParams, $model->id);
-
+                $searchModel = new ProjectSearch();
+                $dataProvider = $searchModel->searchbyCustomer(Yii::$app->request->queryParams, $model->id);
             ?>
             <div class="col-md-12">
                 <h2> <i class="bi bi-folder2-open text-info"></i> Project : <?= $this->title ?></h2>
@@ -258,20 +241,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     ) ?>
                 </div>
                 <div>
-
                     <?= GridView::widget([
                         'dataProvider' => $dataProvider,
                         'filterModel' => $searchModel,
                         'columns' => [
-
-
                             'id',
-
                             [
                                 'attribute' => 'quotation_id',
                                 'value' => 'quotation.curn_reference'
                             ],
-
                             'name',
                             'curn_phase',
                             [
@@ -283,49 +261,44 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             'created_by',
                             'status',
-
                             [
                                 'header' => '',
                                 'format' => 'raw',
                                 'value' => function ($dataProvider) {
+                                    $dropdownButton = '
+                                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Action
+                                    </button>';
+
                                     $items = [
-                                        ['label' => '<i class="bi bi-clock-history text-info"></i> History', 'url' => Url::to(['project-history/index', 'project' => $dataProvider->id, 'customer' => $dataProvider->customer->id])],
-                                        ['label' => 'View', 'url' => Url::to(['project/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])],
+                                        ['label' => '<i class="bi bi-clock-history text-info"></i> History', 'url' => ['project-history/index', 'project' => $dataProvider->id, 'customer' => $dataProvider->customer->id]],
+                                        ['label' => 'View', 'url' => ['project/view', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]],
                                     ];
 
                                     if ($dataProvider->status !== ProjectStatus::CANCLED->value && $dataProvider->status !== ProjectStatus::CLOSED->value) {
-                                        $items[] = ['label' => 'Update', 'url' => Url::to(['project/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
-                                        $items[] = ['label' => 'Cancel', 'url' => Url::to(['project/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id])];
+                                        $items[] = ['label' => 'Update', 'url' => ['project/update', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]];
+                                        $items[] = ['label' => 'Cancel', 'url' => ['project/delete', 'id' => $dataProvider->id, 'customer' => $dataProvider->customer_id]];
                                     }
-                                    return ButtonDropdown::widget([
-                                        'label' => 'Action',
-                                        'dropdown' => [
-                                            'items' => $items,
+
+                                    return '<div class="dropdown">' . $dropdownButton .
+                                        Nav::widget([
+                                            'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
                                             'encodeLabels' => false,
-                                            'options' => ['class' => 'dropdown-menu'],
-                                        ],
-
-                                        'options' => [
-                                            'class' => 'action-button',
-                                            'onclick' => 'redirectDropdown(event)',
-                                        ],
-                                    ]);
-                                },
+                                            'items' => $items,
+                                        ]) . '</div>';
+                                }
                             ],
-
                         ],
+                        'options' => [
+                            'style' => 'overflow: visible;'
+                        ]
                     ]); ?>
-
-
                 </div>
-
             </div>
-
-
         </div>
-
-
-
-
     </div>
-    <?php Pjax::end(); ?>
+</div>
+
+<?php 
+Pjax::end(); 
+?>

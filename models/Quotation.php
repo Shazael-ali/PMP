@@ -55,9 +55,6 @@ class Quotation extends \yii\db\ActiveRecord
         return [
             [['customer_id', 'quotation_type_id','status'], 'required'],
             [['curn_reference'], 'string'],
-
-
-
         ];
     }
 
@@ -145,7 +142,7 @@ class Quotation extends \yii\db\ActiveRecord
     $quotations = self::find()
 
     ->leftJoin('project', 'project.quotation_id = quotation.id')
-    ->where(['quotation.customer_id' => $customer_id, 'quotation.status' => QuotationStatus::PENDING])
+    ->where(['quotation.customer_id' => $customer_id, 'quotation.status' =>[ QuotationStatus::PENDING , QuotationStatus::SENT]])
     ->andWhere(['not', ['curn_reference' => null]])
     ->andWhere(['project.id' => null])
     ->select(['quotation.id', 'quotation.curn_reference AS name'])
@@ -164,7 +161,7 @@ class Quotation extends \yii\db\ActiveRecord
              ->select(['curn_reference','id'])->indexBy('id')->column();
        }
        elseif(yii::$app->request->get('customer')){
-         return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'pending'])
+         return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> ['pending', 'sent']])
          ->andWhere(['not', ['curn_reference' => null]])
          ->select(['curn_reference','id'])->indexBy('id')->column();
        }elseif(yii::$app->request->get('id')){
