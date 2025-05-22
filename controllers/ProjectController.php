@@ -86,14 +86,13 @@ class ProjectController extends Controller
         $model = $this->findModel($id);
         $model->setScenario('update');
         $customer = yii::$app->request->get('customer');
-
+        $quotation = Quotation::findOne($model->quotation_id);
         if ($customer !== null) {
             $model->customer_id = $customer;
         }
         $model->updated_by = yii::$app->user->identity->firstname;
 
         if ($this->request->isPost && $model->load($this->request->post())) {
-            // Check the status and update the dates
             $this->checkDates($model);
             if ($model->validate()) {
                 if ($model->save()) {
@@ -104,13 +103,13 @@ class ProjectController extends Controller
                     yii::$app->session->setFlash('error', 'Unsuccessfully Updated ');
                 }
             } else {
-                // Check the validation errors
                 yii::$app->session->setFlash('error', 'Unsuccessfully Updated ');
             }
         }
 
         return $this->render('update', [
             'model' => $model,
+            'quotation' => $quotation,
         ]);
     }
 

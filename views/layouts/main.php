@@ -105,13 +105,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                         <span>Customers</span>
                                     </a>
                                 </li>
-                                <!--<li class="nav-item">
-                                    <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'contact' ? 'active' : '' ?>"
-                                        href="<?= Yii::$app->urlManager->createUrl(['/contact/index']) ?>">
-                                        <i class="bi bi-person-lines-fill me-2"></i>
-                                        <span>Contacts</span>
-                                    </a>
-                                </li>-->
+                                <!---->
                                 <li class="nav-item">
                                     <a class="nav-link d-flex align-items-center <?= Yii::$app->controller->id == 'quotation' ? 'active' : '' ?>"
                                         href="<?= Yii::$app->urlManager->createUrl(['/quotation/index']) ?>">
@@ -150,6 +144,13 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                                         <span>More</span>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-start w-100" aria-labelledby="moreDropdown">
+                                        <li>
+                                            <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'contact' ? 'active' : '' ?>"
+                                                href="<?= Yii::$app->urlManager->createUrl(['/contact/index']) ?>">
+                                                <i class="bi bi-person-lines-fill me-2"></i>
+                                                <span>Contacts</span>
+                                            </a>
+                                        </li>
                                         <li>
                                             <a class="dropdown-item d-flex align-items-center <?= Yii::$app->controller->id == 'currency' ? 'active' : '' ?>"
                                                 href="<?= Yii::$app->urlManager->createUrl(['/currency/index']) ?>">

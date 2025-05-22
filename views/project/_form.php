@@ -1,4 +1,5 @@
 <?php
+
 use app\enums\ContentStatus;
 use app\enums\ProjectStatus;
 use app\enums\QuotationStatus;
@@ -47,46 +48,48 @@ $this->registerJs($script);
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'customer_id')->widget(Select2::classname(), [
-        'data' => Customer::getCustomers(),
-        'language' => 'en',
-        'options' => [
-            'placeholder' => 'Select a Customer ...',
-            'id' => 'cus-id',
-        ],
-        'pluginOptions' => [
-            'allowClear' => true,
-        ],
-    ]) ?>
-    
-    <?= $form->field($model, 'quotation_id')->widget(DepDrop::classname(), [
-        'type' => DepDrop::TYPE_SELECT2,
-        'data' => [], 
-        'options' => [
-            'id' => 'subcust-id', 
-            'placeholder' => 'Select a quotation...',
-        ],
-        'pluginOptions' => [
-            'depends' => ['cus-id'],
-            'url' => Url::to(['/project/quotation-list']),
-            'loadingText' => 'Loading quotations...',
-            'allowClear' => true,
-            'initialize' => true,
-        ],
-    ]) ?>
+    <?php if (!$isUpdate) : ?>
+        <?= $form->field($model, 'customer_id')->widget(Select2::classname(), [
+            'data' => Customer::getCustomers(),
+            'language' => 'en',
+            'options' => [
+                'placeholder' => 'Select a Customer ...',
+                'id' => 'cus-id',
+            ],
+            'pluginOptions' => [
+                'allowClear' => true,
+            ],
+        ]) ?>
 
-    <?= $form->field($model, 'curn_phase')->widget(DepDrop::classname(), [
-        'type' => DepDrop::TYPE_SELECT2,
-        'data' => Quotation::getPhaseQuotation($model->customer_id,$model->quotation_id),
-        'options' => ['id' => 'cus-phase', 'placeholder' => 'Select a Phase...'],
-        'pluginOptions' => [
-            'depends' => ['cus-id','subcust-id'],
-            'placeholder' => 'Select your current Phase',
-            'url' => Url::to(['/project/phases']),
-             'loadingText' => 'Loading quotations...',
-             'allowClear' => true,
-        ]
-    ]); ?>
+        <?= $form->field($model, 'quotation_id')->widget(DepDrop::classname(), [
+            'type' => DepDrop::TYPE_SELECT2,
+            'data' => [],
+            'options' => [
+                'id' => 'subcust-id',
+                'placeholder' => 'Select a quotation...',
+            ],
+            'pluginOptions' => [
+                'depends' => ['cus-id'],
+                'url' => Url::to(['/project/quotation-list']),
+                'loadingText' => 'Loading quotations...',
+                'allowClear' => true,
+                'initialize' => true,
+            ],
+        ]) ?>
+
+        <?= $form->field($model, 'curn_phase')->widget(DepDrop::classname(), [
+            'type' => DepDrop::TYPE_SELECT2,
+            'data' => Quotation::getPhaseQuotation($model->customer_id, $model->quotation_id),
+            'options' => ['id' => 'cus-phase', 'placeholder' => 'Select a Phase...'],
+            'pluginOptions' => [
+                'depends' => ['cus-id', 'subcust-id'],
+                'placeholder' => 'Select your current Phase',
+                'url' => Url::to(['/project/phases']),
+                'loadingText' => 'Loading quotations...',
+                'allowClear' => true,
+            ]
+        ]); ?>
+    <?php endif ?>
 
     <?= $form->field($model, 'name')->textInput() ?>
 
@@ -98,7 +101,7 @@ $this->registerJs($script);
     </div>
 
     <?php if ($isUpdate) : ?>
-    <?= $form->field($model, 'status')->dropDownList(
+        <?= $form->field($model, 'status')->dropDownList(
             ArrayHelper::map(ProjectStatus::cases(), 'value', function ($row) {
                 return Inflector::titleize($row->value);
             }),

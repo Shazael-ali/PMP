@@ -48,7 +48,6 @@ class InvoiceController extends Controller
         $model->status = 'draft';
         if ($id !== null) {
             $project = Project::findOne($id);
-
             if ($project) {
                 $model->customer_id = $project->customer_id;
                 $model->project_id = $project->id;
@@ -106,8 +105,6 @@ class InvoiceController extends Controller
                     }
 
                     foreach ($services as $serviceName => $serviceDetails) {
-
-
                         if (isset($serviceDetails['target'])) {
 
                             $invoiceDetails = new InvoiceDetails();
@@ -204,7 +201,6 @@ class InvoiceController extends Controller
 
             if (isset($item['target'])) {
                 $invoiceDetail = new InvoiceDetails();
-
                 $invoiceDetail->invoice_id = $model->id;
                 $invoiceDetail->item = $item['name'];
                 $invoiceDetail->rate = $item['rate'];
@@ -278,22 +274,36 @@ class InvoiceController extends Controller
     }
     public function getTax($customer_id, $source_id)
     {
-
         $customer = Customer::findOne($customer_id);
         $InvoiceSource = InvoiceSource::findOne($source_id);
-
-
-        if (!empty($InvoiceSource->country->name) && !empty($customer->country->name)) {
-
-            return ($InvoiceSource->country->name === $customer->country->name)
-                ? [
-                    'tax' => $InvoiceSource->tax,
-                    'omit_tax' => $InvoiceSource->omit_tax
-                ]
-                : ['tax' => 0, 'omit_tax' => null];
+        if (!empty($InvoiceSource->country->code) && 
+            !empty($customer->country->code) && 
+            ($InvoiceSource->country->code === $customer->country->code)) {
+            
+            $countryCode = $InvoiceSource->country->code;
+            switch ($countryCode) {
+                case 'LEB':
+                    return [
+                        'tax' => 11, 
+                        'omit_tax' => $InvoiceSource->omit_tax
+                    ];
+                    break;
+                    
+                case 'UAE':
+                    return [
+                        'tax' => 5, 
+                        'omit_tax' => $InvoiceSource->omit_tax
+                    ];
+                    break;
+                    
+                default:
+                    return [
+                        'tax' => $InvoiceSource->tax,
+                        'omit_tax' => $InvoiceSource->omit_tax
+                    ];
+            }
         }
-
-        // Default return if country names are not available
+    
         return ['tax' => 0, 'omit_tax' => null];
     }
     public function actionGetInvoiceDetails($invoice_id, $project_id, $customer_id, $source_id)

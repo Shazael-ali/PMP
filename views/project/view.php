@@ -2,21 +2,19 @@
 
 use app\models\ProjectHistorySearch;
 use app\models\ProjectServiceSearch;
-use yii\bootstrap5\ButtonDropdown;
 use yii\bootstrap5\LinkPager;
 use yii\grid\GridView;
 use yii\helpers\Html;
-use yii\helpers\Url;
+use yii\web\YiiAsset;
 use yii\widgets\DetailView;
 use yii\widgets\Pjax;
 
-/** @var yii\web\View $this */
-/** @var app\models\Project $model */
 Pjax::begin([
     'id' => 'grid-pjax',
     'timeout' => 10000,
-    'enablePushState' => false, // Disable browser URL change
+    'enablePushState' => false, 
 ]);
+
 $this->title = $model->name;
 $customer = yii::$app->request->get('customer');
 if ($customer) {
@@ -26,11 +24,10 @@ if ($customer) {
 }
 
 $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
-\yii\web\YiiAsset::register($this);
+YiiAsset::register($this);
 ?>
 
 <div class="project-view">
-
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p class="text-end">
@@ -80,17 +77,18 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
             'updated_by',
         ],
     ]) ?>
-
 </div>
 <div>
-
     <div class="project-view my-5">
         <?php
         $searchModel = new ProjectHistorySearch();
         $dataProvider = $searchModel->searchByOneProject(Yii::$app->request->queryParams, $model->id);
         ?>
         <div class="col-md-12">
-            <h2> <i class="bi bi-folder2-open text-info"></i> History : <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)</h2>
+            <h2> 
+                <i class="bi bi-folder2-open text-info"></i> 
+                History : <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)
+            </h2>
 
             <div>
                 <?= GridView::widget([
@@ -128,8 +126,10 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
 
 
                     ],
+                    'options' => [
+                        'style' => 'overflow : visible ;'
+                    ]
                 ]);
-
                 ?>
             </div>
         </div>
@@ -137,11 +137,14 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
 
     <div class="project-view my-5">
         <?php
-        $searchModel = new ProjectServiceSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
+           $searchModel = new ProjectServiceSearch();
+           $dataProvider = $searchModel->search(Yii::$app->request->queryParams, $model->id);
         ?>
         <div class="col-md-12">
-            <h2> <i class="bi bi-sliders2 text-info"></i> Services: <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)</h2>
+            <h2> 
+                <i class="bi bi-sliders2 text-info"></i> 
+                Services: <?= $this->title ?> (<?= $model->quotation->curn_reference ?>)
+            </h2>
             <div class='pull-right'>
                 <p>
                     <?= Html::a(
@@ -150,9 +153,7 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
                         ['class' => 'btn btn-primary']
                     ) ?>
                 </p>
-
             </div>
-
             <div>
                 <?= GridView::widget([
                     'dataProvider' => $dataProvider,
@@ -183,33 +184,31 @@ $this->params['breadcrumbs'][] = 'Project : ' . $this->title;
                             'header' => '',
                             'format' => 'raw',
                             'value' => function ($dataProvider) {
-                                return ButtonDropdown::widget([
-                                    'label' => 'Action',
-                                    'dropdown' => [
+                                $dropdownButton = '
+                                <button class="btn btn-outline-secondary btn-sm small-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Action
+                                </button>';
+                                
+                                return '<div class="dropdown">' . $dropdownButton . 
+                                    \yii\bootstrap5\Nav::widget([
+                                        'options' => ['class' => 'dropdown-menu dropdown-menu-end'],
+                                        'encodeLabels' => false,
                                         'items' => [
-                                            ['label' => 'View', 'url' => Url::to(['/project-service/view', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])],
-                                            ['label' => 'Update', 'url' => Url::to(['/project-service/update', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])],
-                                            ['label' => 'Cancel', 'url' => Url::to(['/project-service/cancel', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id])]
+                                            ['label' => 'View', 'url' => ['/project-service/view', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id]],
+                                            ['label' => 'Update', 'url' => ['/project-service/update', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id]],
+                                            ['label' => 'Cancel', 'url' => ['/project-service/cancel', 'id' => $dataProvider->id, 'project' => $dataProvider->project->id]]
                                         ],
-                                        'options' => ['class' => 'dropdown-menu'],
-                                    ],
-                                    'options' => [
-                                        'class' => ['action-button', 'small-button'],
-
-                                    ],
-                                ]);
+                                    ]) . '</div>';
                             }
                         ]
-
-
                     ],
+                    'options' => [
+                        'style' => 'overflow : visible ; '
+                    ]
                 ]);
                 Pjax::end();
                 ?>
             </div>
-
         </div>
-
-
     </div>
 </div>

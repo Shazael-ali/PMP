@@ -94,7 +94,6 @@ use yii\widgets\ActiveForm;
 
     <div class="row">
         <div class="col-md-6">
-
             <?= $form->field($model, 'customer_id')->widget(DepDrop::classname(), [
                 'type' => DepDrop::TYPE_SELECT2,
                 'data' => Customer::getCustomers(),
@@ -129,17 +128,11 @@ use yii\widgets\ActiveForm;
 
                 ],
             ]) ?>
-
         </div>
     </div>
-
-
-
     <div id="services-container">
 
     </div>
-
-
     <div class='row'>
         <div class="col-md-5">
             <?= $form->field($model, 'note')->textarea() ?>
@@ -155,9 +148,7 @@ use yii\widgets\ActiveForm;
                             'id' => "sub-total",
                             'value' => !empty($model->sub_total) ? number_format($model->sub_total) : 0.0, // assuming you want to display the current value
                         ])->label(false); ?>
-                    </div>
-
-                    </p>
+                    </div> 
                 </div>
 
                 <div class="row">

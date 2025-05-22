@@ -53,7 +53,7 @@ class Quotation extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['customer_id', 'quotation_type_id','status'], 'required'],
+            [['customer_id', 'quotation_type_id', 'status'], 'required'],
             [['curn_reference'], 'string'],
         ];
     }
@@ -99,18 +99,20 @@ class Quotation extends \yii\db\ActiveRecord
     {
         return $this->hasMany(Version::class, ['quotation_id' => 'id']);
     }
-    public function getLatestVersion(){
+    public function getLatestVersion()
+    {
 
-       return $this->hasOne(Version::className(), ['quotation_id' => 'id'])->orderBy(['id' => SORT_DESC])->one();
+        return $this->hasOne(Version::className(), ['quotation_id' => 'id'])->orderBy(['id' => SORT_DESC])->one();
     }
     public function getProjects()
-      {
-      return $this->hasMany(Project::class, ['quotation_id' => 'id']);
-      }
+    {
+        return $this->hasMany(Project::class, ['quotation_id' => 'id']);
+    }
 
-  public function generateReference(){
-  return $this->id.'-'.$this->customer->code.'-'.$this->quotationType->code.'-'.date('my');
-  }
+    public function generateReference()
+    {
+        return $this->id . '-' . $this->customer->code . '-' . $this->quotationType->code . '-' . date('my');
+    }
 
     public function getVersionPhase($Quotation)
     {
@@ -126,7 +128,7 @@ class Quotation extends \yii\db\ActiveRecord
             ->innerJoin(['VP' => 'version_phase'], 'P.id = VP.phase_id')
             ->innerJoin(['V' => 'version'], 'V.id = VP.version_id')
             ->where([
-                'V.status' => ['in','accepted','pending'],
+                'V.status' => ['in', 'accepted', 'pending'],
                 'V.quotation_id' => $Quotation,
                 'VP.status' => 'active'
             ])
@@ -134,66 +136,64 @@ class Quotation extends \yii\db\ActiveRecord
         return $query;
     }
 
+    // Quotation Filtering
+    public static function getQuotationListByCustomer($customer_id)
+    {
+        $quotations = self::find()
+            ->leftJoin('project', 'project.quotation_id = quotation.id')
+            ->where(['quotation.customer_id' => $customer_id, 'quotation.status' => [QuotationStatus::PENDING, QuotationStatus::SENT]])
+            ->andWhere(['not', ['curn_reference' => null]])
+            ->andWhere(['project.id' => null])
+            ->select(['quotation.id', 'quotation.curn_reference AS name'])
+            ->asArray()
+            ->all();
+        return $quotations;
+    }
 
 
-  // Quotation Filtering
-   public static function getQuotationListByCustomer($customer_id)
-   {
-    $quotations = self::find()
+    //just for set the data while update (form array helper)
+    public static function getQuotationProject($customer_id)
+    {
 
-    ->leftJoin('project', 'project.quotation_id = quotation.id')
-    ->where(['quotation.customer_id' => $customer_id, 'quotation.status' =>[ QuotationStatus::PENDING , QuotationStatus::SENT]])
-    ->andWhere(['not', ['curn_reference' => null]])
-    ->andWhere(['project.id' => null])
-    ->select(['quotation.id', 'quotation.curn_reference AS name'])
-    ->asArray()
-    ->all();
-    return $quotations;
-   }
+        if (yii::$app->request->get('customer') && yii::$app->request->get('id')) {
+            return self::find()
+                ->where(['customer_id' => $customer_id, 'quotation.status' => 'accepted'])
+                ->select(['curn_reference', 'id'])->indexBy('id')->column();
+        } elseif (yii::$app->request->get('customer')) {
+            return self::find()->where(['customer_id' => $customer_id, 'quotation.status' => ['pending', 'sent']])
+                ->andWhere(['not', ['curn_reference' => null]])
+                ->select(['curn_reference', 'id'])->indexBy('id')->column();
+        } elseif (yii::$app->request->get('id')) {
+            return self::find()->where(['customer_id' => $customer_id, 'quotation.status' => 'accepted'])->select(['curn_reference', 'id'])->indexBy('id')->column();
+        }
+    }
+    //phase project filtering
+    public static function getQuotationPhaseList($customer_id, $quotation_id)
+    {
+        $phases = self::find()
+            ->innerJoin('version', 'version.quotation_id = quotation.id')
+            ->innerJoin('version_phase', 'version_phase.version_id = version.id')
+            ->innerJoin('phase', 'phase.id = version_phase.phase_id')
+            ->where(['quotation.id' => $quotation_id, 'quotation.customer_id' => $customer_id, 'quotation.status' => 'pending', 'version_phase.status' => 'active'])
+            ->select(['phase.name AS id', 'phase.name'])
+            ->asArray()
+            ->all();
 
+        return $phases;
+    }
+    // for update project phase
+    public static function getPhaseQuotation($customer_id, $quotation_id)
+    {
+        $phases = self::find()
+            ->innerJoin('version', 'version.quotation_id = quotation.id')
+            ->innerJoin('version_phase', 'version_phase.version_id = version.id')
+            ->innerJoin('phase', 'phase.id = version_phase.phase_id')
+            ->where(['quotation.id' => $quotation_id, 'quotation.customer_id' => $customer_id, 'quotation.status' => 'accepted', 'version_phase.status' => 'active'])
+            ->select(['phase.name AS id', 'phase.name'])
+            ->asArray()
+            ->all();
 
-   //just for set the data while update (form array helper)
-   public static function getQuotationProject($customer_id){
-
-       if(yii::$app->request->get('customer') && yii::$app->request->get('id')){
-             return self::find()
-             ->where(['customer_id'=>$customer_id,'quotation.status'=> 'accepted'])
-             ->select(['curn_reference','id'])->indexBy('id')->column();
-       }
-       elseif(yii::$app->request->get('customer')){
-         return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> ['pending', 'sent']])
-         ->andWhere(['not', ['curn_reference' => null]])
-         ->select(['curn_reference','id'])->indexBy('id')->column();
-       }elseif(yii::$app->request->get('id')){
-          return self::find()->where(['customer_id'=>$customer_id,'quotation.status'=> 'accepted'])->select(['curn_reference','id'])->indexBy('id')->column();
-       }
-
-   }
-//phase project filtering
-public static function getQuotationPhaseList($customer_id,$quotation_id){
-$phases = self::find()
-->innerJoin('version', 'version.quotation_id = quotation.id')
-->innerJoin('version_phase', 'version_phase.version_id = version.id')
-->innerJoin('phase', 'phase.id = version_phase.phase_id')
-->where(['quotation.id' => $quotation_id ,'quotation.customer_id'=>$customer_id,'quotation.status'=> 'pending','version_phase.status'=>'active'])
-->select(['phase.name AS id', 'phase.name'])
-->asArray()
-->all();
-
-return $phases;
-}
-// for update project phase
-public static function getPhaseQuotation($customer_id,$quotation_id){
-$phases = self::find()
-->innerJoin('version', 'version.quotation_id = quotation.id')
-->innerJoin('version_phase', 'version_phase.version_id = version.id')
-->innerJoin('phase', 'phase.id = version_phase.phase_id')
-->where(['quotation.id' => $quotation_id ,'quotation.customer_id'=>$customer_id,'quotation.status'=> 'accepted','version_phase.status'=>'active'])
-->select(['phase.name AS id', 'phase.name'])
-->asArray()
-->all();
-
-$formattedData = ArrayHelper::map($phases, 'id', 'name');
-return $formattedData;
-}
+        $formattedData = ArrayHelper::map($phases, 'id', 'name');
+        return $formattedData;
+    }
 }

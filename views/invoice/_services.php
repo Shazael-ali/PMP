@@ -4,18 +4,10 @@
 use yii\helpers\Json;
 //    use app\enums\TaxValue;
 use app\enums\DiscountRate;
-
-
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 
 $services = Json::decode($services ?? "[]");
-
-
-
 $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'target', fn($row) => $row);
-
-
 ?>
 
 <input
