@@ -128,12 +128,16 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                         value="<?= $invoiceDetails['project:' . $project->id]['tax'] ?? $invoiceDetails['project:' . $project->id]['tax'] ?? $tax ?>">
                                 </div>
                                 <div class='col-md-6 p-0'>
-                                    <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
+                                    <?php 
+                                    // if (!empty($omit_tax) || $omit_tax ==  true) : 
+                                    ?>
                                         <button
                                             type="button"
                                             class="btn btn-success clear-tax-btn"
                                             onclick="clearUndoInput(this.closest('tr'))">Clear</button>
-                                    <?php endif ?>
+                                    <?php 
+                                    // endif 
+                                    ?>
                                 </div>
                             </div>
                         </td>
@@ -243,12 +247,16 @@ $invoiceDetails = ArrayHelper::map(Json::decode($invoiceDetails ?? '[]'), 'targe
                                             value="<?= $invoiceDetails['service:' . $service['id']]['tax'] ?? $tax ?>">
                                     </div>
                                     <div class='col-md-6 p-0'>
-                                        <?php if (!empty($omit_tax) || $omit_tax ==  true) : ?>
+                                        <?php
+                                        //  if (!empty($omit_tax) || $omit_tax ==  true) : 
+                                         ?>
                                             <button
                                                 type="button"
                                                 class="btn btn-success clear-tax-btn"
                                                 onclick="clearUndoInput(this.closest('tr'))">Clear</button>
-                                        <?php endif ?>
+                                        <?php 
+                                        // endif
+                                        ?>
                                     </div>
                                 </div>
                             </td>

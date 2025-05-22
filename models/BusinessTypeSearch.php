@@ -47,7 +47,7 @@ class BusinessTypeSearch extends BusinessType
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => 10, 
+                'pageSize' => 20, 
             ],
         ]);
 

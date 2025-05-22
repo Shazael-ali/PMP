@@ -102,7 +102,7 @@ $this->params['breadcrumbs'][] = $this->title;
         $dataProvider = new ArrayDataProvider([
             'allModels' => $model->versions,
             'pagination' => [
-                'pageSize' => 10,
+                'pageSize' => 20,
             ],
             'sort' => [
                 'attributes' => [

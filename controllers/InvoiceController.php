@@ -330,8 +330,6 @@ class InvoiceController extends Controller
         $invoiceUaeNumber = Invoice::generateInvoiceNumber($invoice_source->country->code);
         return $this->asJson(['invoiceNumber' => $invoiceUaeNumber]);
     }
-
-
     public function actionGeneratePdf($id)
     {
 
@@ -349,18 +347,14 @@ class InvoiceController extends Controller
             'image' => $image,
         ]);
 
-        // Create an instance of Mpdf
         $pdf = new Mpdf(
             [
-                // 'debug' => true,
                 'margin_left' => 5,
                 'margin_right' => 5,
                 'margin_top' => 10,
                 'margin_bottom' => 10,
                 'margin_header' => 0,
                 'margin_footer' => 0,
-
-
             ]
         );
 
@@ -377,8 +371,6 @@ class InvoiceController extends Controller
 
         // Output the PDF to browser or save it to a file
         $pdf->Output('InvoiceDocument.pdf', \Mpdf\Output\Destination::INLINE); // INLINE to display in browser, or FILE to save it
-
-
 
         // Disable Yii's layout rendering
         return $this->renderPartial('_invoice_lb', ['model' => $model]);

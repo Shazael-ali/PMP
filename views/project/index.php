@@ -41,6 +41,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'attribute' => 'id',
                     'headerOptions' => ['style' => 'width: 60px;'],
+                    'contentOptions' => ['class' => 'text-center'],
+                    'label' => 'ID',
+                    'encodeLabel' => false,
                 ],
                 [
                     'attribute' => 'customer_id',
@@ -126,17 +129,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 'lastPageLabel' => '<i class="bi bi-chevron-double-right"></i>',
                 'prevPageLabel' => '<i class="bi bi-chevron-left"></i>',
                 'nextPageLabel' => '<i class="bi bi-chevron-right"></i>',
-            ],
+            ]
         ]); ?>
         
         <?php Pjax::end(); ?>
     </div>
 </div>
-
-<?php 
-$this->registerJs("
-function redirectDropdown(event) {
-    event.stopPropagation();
-}
-", \yii\web\View::POS_HEAD);
-?>

@@ -62,7 +62,7 @@ class QuotationSearch extends Quotation
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => 10, 
+                'pageSize' => 20, 
             ],
         ]);
 
