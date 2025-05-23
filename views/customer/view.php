@@ -151,7 +151,7 @@ Pjax::begin([
         <div class="quotation-view my-5">
             <div class="col-md-12">
                 <h2> <i class="bi bi-journal-bookmark text-info"></i> Quotation : <?= $this->title ?></h2>
-                <div class='pull-right'>
+                <div class='pull-right mb-2'>
                     <?= Html::a(
                         'Create Quotation',
                         ['/quotation/create', 'customer' => $model->id],
@@ -233,7 +233,7 @@ Pjax::begin([
             ?>
             <div class="col-md-12">
                 <h2> <i class="bi bi-folder2-open text-info"></i> Project : <?= $this->title ?></h2>
-                <div class='pull-right'>
+                <div class='pull-right mb-2'>
                     <?= Html::a(
                         'Create Project',
                         ['/project/create', 'customer' => $model->id],

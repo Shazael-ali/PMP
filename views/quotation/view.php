@@ -125,7 +125,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 Versions : <?= $this->title ?>
             </h2>
             <?php if (!$model->LatestVersion || $model->LatestVersion->status !== 'accepted'): ?>
-                <div class='pull-right'>
+                <div class='pull-right mb-2'>
                     <?= Html::a(
                         'Create Version',
                         ['/version/create', 'quotation' => $model->id, 'customer' => $model->customer_id],

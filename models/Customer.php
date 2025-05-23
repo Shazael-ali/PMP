@@ -47,13 +47,10 @@ class Customer extends \yii\db\ActiveRecord
         return 'customer';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function rules()
     {
         return [
-            [['name', 'business_id', 'code', 'status','country_id'], 'required'],
+            [['name', 'business_id', 'code', 'status', 'country_id'], 'required'],
             ['name', 'uppercaseFirstLetter'],
             ['code', 'uppercaseLetter'],
 
@@ -62,9 +59,6 @@ class Customer extends \yii\db\ActiveRecord
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function attributeLabels()
     {
         return [
@@ -116,28 +110,27 @@ class Customer extends \yii\db\ActiveRecord
     {
         $this->$attribute = strtoupper($this->$attribute);
     }
-    //dep drop function
     public static function getCustomers()
     {
         return self::find()->where(['status' => ContentStatus::ACTIVE])->select(['name', 'id'])->indexBy('id')->column();
     }
-    public static function getCustomersByCountry($source_id){
+    public static function getCustomersByCountry($source_id)
+    {
 
-      $country = InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE, 'id' => $source_id])->select(['country_id'])->one();
+        $country = InvoiceSource::find()->where(['status' => ContentStatus::ACTIVE, 'id' => $source_id])->select(['country_id'])->one();
 
-      $customers = self::find()->where(['status' => ContentStatus::ACTIVE])
-      ->select(['id', 'name'])
-      ->asArray()
-      ->all();
+        $customers = self::find()->where(['status' => ContentStatus::ACTIVE])
+            ->select(['id', 'name'])
+            ->asArray()
+            ->all();
 
-      $output = [];
-      foreach ($customers as $customer) {
-      $output[] = ['id' => $customer['id'], 'name' => $customer['name']];
-      }
+        $output = [];
+        foreach ($customers as $customer) {
+            $output[] = ['id' => $customer['id'], 'name' => $customer['name']];
+        }
 
-      return $output;
-      var_dump($output); // or print_r($output);
-      exit;
-
+        return $output;
+        var_dump($output);
+        exit;
     }
 }

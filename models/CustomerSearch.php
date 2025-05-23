@@ -56,13 +56,14 @@ class CustomerSearch extends Customer
     {
         $query = $this->filtering();
 
-        // add conditions that should always apply here
-
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => 20, 
             ],
+            'sort' => [
+                'defaultOrder' => ['id' => SORT_DESC],
+            ]
         ]);
 
         $this->load($params);
